@@ -163,7 +163,7 @@
   display: flex; flex-direction: column; padding: 0 0 24px; overflow-y: auto;
 }
 .menu--abierto { transform: none; visibility: visible; transition-delay: 0s; }
-.menu__cab { display: flex; align-items: center; justify-content: space-between; padding: 0 12px 0 20px; min-height: 76px; padding-top: 10px; padding-bottom: 6px; flex-shrink: 0; }
+.menu__cab { display: flex; align-items: center; justify-content: space-between; padding: 0 12px 0 20px; min-height: 64px; flex-shrink: 0; }
 .menu__cab .marca { font-size: 19px; }
 .menu nav { display: grid; gap: 2px; padding: 8px 12px; }
 .menu__link {
@@ -519,9 +519,9 @@ body.ocupado .modal__acciones .btn { pointer-events: none; opacity: .6; }
 .lista-simple { display: grid; gap: 8px; padding-left: 18px; list-style: disc; line-height: 1.45; }
 
 /* ---------- Marca de Ancap: el logo amarillo va sobre un fondo azul ---------- */
-.marca__ancap { display: inline-flex; align-items: center; height: 36px; padding: 0 12px; border-radius: 11px; background: var(--azul-oscuro, #00305A); box-shadow: 0 1px 2px rgba(0, 48, 90, .28), 0 6px 14px -6px rgba(0, 69, 124, .55); }
-.marca__ancap img { display: block; height: 16px; width: auto; }
-.marca__sm { font-size: 15px; font-weight: 700; letter-spacing: -.01em; color: var(--texto); }
+.marca__ancap { display: inline-flex; align-items: center; }
+.marca__ancap img { display: block; height: 22px; width: auto; }
+.marca__sm { font-size: 17px; font-weight: 800; letter-spacing: -.015em; color: var(--acento); line-height: 1; }
 .marca--ancap { gap: 10px; }
 
 /* ---------- Detalle de pedido y consulta (dentro de la ventana) ---------- */
@@ -560,6 +560,8 @@ body.ocupado .modal__acciones .btn { pointer-events: none; opacity: .6; }
 .fila-cant input { width: 92px; flex-shrink: 0; text-align: right; }
 
 /* Menú: el logo va arriba y «Santa María» debajo, para que entre en el ancho del menú */
-.menu__cab .marca--ancap { flex-direction: column; align-items: flex-start; gap: 7px; }
-.menu__cab .marca__sm { font-size: 13px; letter-spacing: .01em; padding-left: 2px; }
+.menu__cab .marca--ancap { flex-direction: row; align-items: center; gap: 8px; }
+.app__marca .marca__sm { display: none; }
+.menu__cab .marca__sm { font-size: 14px; }
+.menu__cab .marca__ancap img { height: 17px; }
 .entrada--q { min-width: 0; }

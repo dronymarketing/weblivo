@@ -28,7 +28,7 @@
 .app { display: block; }
 .menu { inset: 0 auto 0 0; width: var(--menu-ancho); transform: none; visibility: visible; z-index: 40; transition: none; padding-top: 0; box-shadow: 1px 0 0 var(--linea); }
 .menu__cerrar { display: none; }
-.menu__cab { min-height: 84px; padding: 14px 22px 8px; }
+.menu__cab { min-height: 68px; padding: 0 16px 0 20px; }
 .menu__link { min-height: 42px; font-size: 14.5px; }
 .menu__link:hover { background: var(--velo); color: var(--texto); }
 .menu__link[aria-current="page"]:hover { background: var(--marco); }
