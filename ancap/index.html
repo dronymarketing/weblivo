@@ -12,22 +12,22 @@
 <meta property="og:title" content="Ancap Santa María · Estación de servicio y tienda en Goes">
 <meta property="og:description" content="Estación de servicio en Goes, abierta las 24 horas. Pedí el súper desde el celular y consultá por cubiertas, alineación, balanceo y taller mecánico.">
 <meta property="og:url" content="https://livo.com.uy/ancap/index.html">
-<meta property="og:image" content="https://livo.com.uy/ancap/img/og-ancap.jpg?v=7">
+<meta property="og:image" content="https://livo.com.uy/ancap/img/og-ancap.jpg?v=8">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="1200">
 <meta property="og:image:alt" content="Logo de ANCAP y Santa María sobre fondo azul">
 <meta property="og:locale" content="es_UY">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://livo.com.uy/ancap/img/og-ancap.jpg?v=7">
+<meta name="twitter:image" content="https://livo.com.uy/ancap/img/og-ancap.jpg?v=8">
 <link rel="icon" href="img/favicon.png">
-<link rel="stylesheet" href="css/tokens.css?v=7">
-<link rel="stylesheet" href="css/tokens-proyecto.css?v=7">
-<link rel="stylesheet" href="css/base.css?v=7">
-<link rel="stylesheet" href="css/movil.css?v=7">
-<link rel="stylesheet" href="css/escritorio.css?v=7" media="(min-width: 768px)">
+<link rel="stylesheet" href="css/tokens.css?v=8">
+<link rel="stylesheet" href="css/tokens-proyecto.css?v=8">
+<link rel="stylesheet" href="css/base.css?v=8">
+<link rel="stylesheet" href="css/movil.css?v=8">
+<link rel="stylesheet" href="css/escritorio.css?v=11" media="(min-width: 768px)">
 </head>
 <body data-pagina="inicio">
-<script src="js/iconos.js?v=7"></script>
+<script src="js/iconos.js?v=8"></script>
 <noscript><p class="sinjs">La tienda necesita JavaScript para mostrar los productos. Podés llamarnos al <a href="tel:+59822034196">2203 4196</a>: estamos abiertos las 24 horas.</p></noscript>
 
 <main>
@@ -61,29 +61,38 @@
     </section>
   </div>
 
-  <section class="sec" id="destacados-sec">
-    <div class="cont sec__cab rev"><h2>Para el día a día</h2><a class="ver" href="tienda.html">Ver toda la tienda</a></div>
-    <div class="cont"><div class="grilla rev" id="destacados" data-i="1"></div></div>
-  </section>
-
-  <div class="cinta" aria-hidden="true">
-    <div class="cinta__pista">
-      <span>Abierto las 24 horas</span><i></i><span>Envío a tu barrio</span><i></i><span>Cubiertas · alineación · taller</span><i></i><span>Pedí desde el celular</span><i></i>
-      <span>Abierto las 24 horas</span><i></i><span>Envío a tu barrio</span><i></i><span>Cubiertas · alineación · taller</span><i></i><span>Pedí desde el celular</span><i></i>
+  <section class="sec sec--pantalla" id="destacados-sec">
+    <div class="cont pcuerpo">
+      <header class="encabezado rev">
+        <p class="antetitulo"><span class="antetitulo__linea"></span>Tienda</p>
+        <div class="sec__cab"><h2 class="titulo">Para el día a día</h2><a class="ver" href="tienda.html">Ver toda la tienda</a></div>
+        <p class="bajada">Productos de uso diario, con envío a tu barrio y pago online.</p>
+      </header>
+      <div class="grilla rev" id="destacados" data-i="1"></div>
+      <div class="sec__pie rev"><a class="btn" href="tienda.html">Ver toda la tienda</a></div>
     </div>
-  </div>
-
-  <section class="sec sec--tinte" id="ofertas-sec">
-    <div class="cont sec__cab rev"><h2>Ofertas de la semana</h2><a class="ver" href="tienda.html?oferta=1">Ver todas</a></div>
-    <div class="carril-wrap"><div class="carril rev" id="ofertas" data-i="1"></div></div>
   </section>
 
-  <section class="sec vehiculo" id="vehiculo">
-    <div class="cont vehiculo__g">
-      <div class="vehiculo__t rev">
-        <p class="micro etiqueta">Para el vehículo</p>
-        <h2>Taller y gomería</h2>
-        <p>Cubiertas, alineación y balanceo, y taller mecánico. Contanos qué necesita tu vehículo y lo vemos con calma.</p>
+  <section class="sec sec--pantalla sec--tinte" id="ofertas-sec">
+    <div class="cont pcuerpo pcuerpo--inv">
+      <header class="encabezado rev">
+        <p class="antetitulo"><span class="antetitulo__linea"></span>Ofertas</p>
+        <div class="sec__cab"><h2 class="titulo">Ofertas de la semana</h2><a class="ver" href="tienda.html?oferta=1">Ver todas</a></div>
+        <p class="bajada">Productos con precio rebajado, listos para pedir.</p>
+      </header>
+      <div class="carril-wrap rev" data-i="1"><div class="carril" id="ofertas"></div></div>
+      <div class="sec__pie rev"><a class="btn" href="tienda.html?oferta=1">Ver todas las ofertas</a></div>
+    </div>
+  </section>
+
+  <section class="sec sec--pantalla vehiculo" id="vehiculo">
+    <div class="cont pcuerpo">
+      <header class="encabezado rev">
+        <p class="antetitulo"><span class="antetitulo__linea"></span>Para el vehículo</p>
+        <h2 class="titulo">Taller y gomería</h2>
+        <p class="bajada">Cubiertas, alineación y balanceo, y taller mecánico. Contanos qué necesita tu vehículo y lo vemos con calma.</p>
+      </header>
+      <div class="sec__pie rev">
         <ul class="vehiculo__l" id="serv-mini"></ul>
         <a class="btn" href="servicios.html#consulta">Hacer una consulta</a>
       </div>
@@ -91,30 +100,35 @@
     </div>
   </section>
 
-  <section class="sec sec--tinte" id="envios">
-    <div class="cont envios">
-      <div class="envios__t rev">
-        <p class="micro etiqueta">Envíos</p>
-        <h2>Llegamos a tu barrio</h2>
-        <p>Elegís tu zona al hacer el pedido y el costo del envío se suma al total. Desde cierto monto, el envío es gratis.</p>
-      </div>
+  <section class="sec sec--pantalla sec--tinte envios" id="envios">
+    <div class="cont pcuerpo pcuerpo--inv">
+      <header class="encabezado rev">
+        <p class="antetitulo"><span class="antetitulo__linea"></span>Envíos</p>
+        <h2 class="titulo">Llegamos a tu barrio</h2>
+        <p class="bajada">Elegís tu zona al hacer el pedido y el costo del envío se suma al total. Desde cierto monto, el envío es gratis.</p>
+      </header>
       <div class="envios__tabla rev" data-i="1">
         <table>
           <thead><tr><th scope="col">Zona</th><th scope="col">Envío</th><th scope="col">Mínimo</th><th scope="col">Gratis desde</th></tr></thead>
           <tbody id="tabla-zonas"></tbody>
         </table>
       </div>
+      <div class="sec__pie rev"><a class="btn" href="tienda.html">Hacer mi pedido</a></div>
     </div>
   </section>
 
-  <section class="sec sec--azul" id="donde">
-    <div class="cont donde rev">
-      <div>
-        <p class="micro etiqueta">Cómo llegar</p>
-        <h2>Estamos en Goes</h2>
-        <p>Av. Gral. José Garibaldi 1902, esquina José L. Terra, Montevideo.<br>Abierto las 24 horas, todos los días.</p>
+  <section class="sec sec--pantalla sec--azul donde" id="donde">
+    <div class="cont pcuerpo">
+      <header class="encabezado rev">
+        <p class="antetitulo"><span class="antetitulo__linea"></span>Cómo llegar</p>
+        <h2 class="titulo">Estamos en Goes</h2>
+        <p class="dato"><svg class="icon" aria-hidden="true"><use href="#i-map-pin"/></svg><span>Av. Gral. José Garibaldi 1902, esquina José L. Terra, Montevideo</span></p>
+        <p class="dato"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span>Abierto las 24 horas, todos los días</span></p>
+      </header>
+      <div class="mapa rev" data-i="1">
+        <iframe src="https://maps.google.com/maps?q=Av.+Gral.+Garibaldi+1902,+Montevideo&amp;z=16&amp;hl=es&amp;output=embed" title="Mapa: Ancap Santa María en Av. Gral. Garibaldi 1902" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
       </div>
-      <div class="donde__b">
+      <div class="sec__pie rev">
         <a class="btn btn--amarillo" href="tel:+59822034196">Llamar al 2203 4196</a>
         <a class="btn btn--fantasma" href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Gral.+Garibaldi+1902+Montevideo" target="_blank" rel="noopener">Ver en el mapa</a>
       </div>
@@ -122,8 +136,8 @@
   </section>
 </main>
 
-<script src="js/catalogo.js?v=7"></script>
-<script src="js/datos.js?v=7"></script>
-<script src="js/tienda.js?v=7"></script>
+<script src="js/catalogo.js?v=8"></script>
+<script src="js/datos.js?v=8"></script>
+<script src="js/tienda.js?v=9"></script>
 </body>
 </html>

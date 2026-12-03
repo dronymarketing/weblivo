@@ -35,11 +35,19 @@ El nombre en pantalla es **Ancap Santa María**, que es como figura en directori
 - **Cuenta del visitante:** ícono de usuario a la izquierda del carrito. Abre «Mi cuenta»: guarda nombre, celular, dirección y zona **en este navegador** (sin contraseña), completa el checkout solo y lista los pedidos
   hechos con ese celular. **PENDIENTE (base real):** registro e ingreso con mail y contraseña, cuentas por aparato, direcciones múltiples.
 - **Menú de la hamburguesa (celular):** cajón lateral a la manera de Tienda Express: buscador, botón «Ingresar o crear cuenta», Inicio, «Cambiá de sección» (Tienda, Servicios del auto, Mi pedido, con «Estás acá» en la actual),
-  tarjeta «Entregamos en», categorías y accesos. En escritorio el botón MENÚ despliega solo las categorías. Se quitó el ícono de teléfono del encabezado (el número sigue en el menú, el pie y la franja de escritorio).
+  tarjeta «Entregamos en», categorías y accesos. En escritorio no hay hamburguesa: «Categorías» es un link del nav que despliega las categorías. Se quitó el ícono de teléfono del encabezado (el número sigue en el menú, el pie y la franja de escritorio).
 - **Ancap Puntos:** `ancapuntos.com.uy/estaciones-ancap` muestra una verificación anti-robots y no se pudo leer. Es el programa de canje de la tarjeta BROU ANCAP (catálogo de 200+ productos y
   canje por combustible). **PENDIENTE:** que Santi pegue o capture esa página (productos, estaciones) y, si la estación participa, sumar «Sumá ANCAPuntos» a la tienda.
 - **Íconos: Phosphor** (MIT, phosphoricons.com), no Lucide: regular en los grandes, bold en los chicos (más, menos, cerrar, flechas), fill en las pestañas activas; WhatsApp e Instagram de Simple Icons. El envío es una **motocicleta**;
   los servicios usan neumático, volante, motor y llave. Todo en un sprite inline (`js/iconos.js`).
+- **Escritorio con los estándares de diseño de Parking Despegar** (pedido de Santi, 3/12; solo el sistema, no colores ni estética; leídos de `parkingdespegar/web`, `sitio/css/escritorio.css`):
+  contenedor de **1520 px** con margen lateral fluido `clamp(40px, 4.5vw, 88px)` y una sola línea de alineación (`--lado`); letra fluida con `clamp()`; botones de **56 px**, en mayúscula, 13 px;
+  margen vertical de sección de **40 px** siempre; **secciones de pantalla exacta** (`min-height: calc(var(--vh100) - var(--nav-alto))`, `--vh100` medido por JS): encabezado a la izquierda, contenido a la derecha,
+  el botón apoyado abajo, y la sección siguiente invierte los lados (`.pcuerpo` / `.pcuerpo--inv`); la portada del inicio también mide una pantalla exacta; **nav fijo** que arriba mide 124 (franja 36 + fila 88) y al
+  scrollear se achica a **76** (clase `cab-compacta` en `<html>`); **links a la vista, sin hamburguesa** (Tienda · Categorías ▾ · Servicios) con subrayado que crece; en tablet el logo queda solo con la marca
+  y el nav se simplifica; divisores de 1 px en lugar de tarjetas anidadas; resumen **sticky** en el checkout (formulario 1,5fr / resumen 1fr, campos de a dos); pie en **dos columnas** con el logo grande abajo;
+  mapa grande en «Cómo llegar». El celular no cambia.
+  **No se tomó** (es su estética, no su estándar): colores, tipografías, botones cápsula, radios de 24 px, nav transparente→vidrio→sólido, escena 3D.
 - **Márgenes laterales en móvil de 14 px** (antes 24) para que el contenido sea más ancho; en escritorio siguen en 40 px.
 - Paquete de movimiento **«Fundar»** (apariciones al entrar en pantalla, microtransiciones de 0,3 s). Sin glassmorphism. 
 - Pedido de Santi: **que no parezca hecho por IA** → sin degradés decorativos, sin emojis, sin tarjetas de tres íconos, texto concreto y en rioplatense, sin adjetivos de relleno, y datos reales donde los hay.

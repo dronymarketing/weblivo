@@ -49,16 +49,16 @@
     var lnk = function (h, t, k) { return '<a href="' + h + '"' + (pagina === k ? ' aria-current="page"' : '') + '>' + t + '</a>'; };
     var cab = document.createElement('header'); cab.className = 'cab'; cab.id = 'cab';
     cab.innerHTML =
-      '<div class="cab__franja"><div class="cont cab__franja-i"><span>' + ic('clock') + N.horario + ' · ' + ic('map-pin') + esc(N.direccion) + '</span>' +
+      '<div class="cab__franja"><div class="cont cab__franja-i"><span class="cab__franja-l"><span>' + ic('clock') + N.horario + '</span><span class="cab__franja-dir">' + ic('map-pin') + esc(N.direccion) + '</span></span>' +
       '<span class="cab__franja-d"><span>' + ic('motorcycle') + 'Entregamos en Goes y barrios cercanos</span><a href="tel:' + N.telefonoLink + '">' + ic('phone') + esc(N.telefono) + '</a></span></div></div>' +
       '<div class="cont cab__fila">' +
       '<a class="cab__logo" href="index.html" aria-label="ANCAP Santa María, ir al inicio">' + logo() + '</a>' +
       '<button class="cab__menu" id="btn-menu" aria-label="Categorías" aria-expanded="false" aria-controls="hoja-menu">' + ic('list', 'icon--g') + '<span class="cab__menu-t">Menú</span></button>' +
       '<form class="busca" role="search" action="tienda.html" id="form-busca">' + ic('magnifying-glass') + '<label class="sr-only" for="q">Buscar productos</label><input id="q" name="q" type="search" placeholder="Buscar" autocomplete="off"></form>' +
-      '<nav class="cab__links" aria-label="Principal">' + lnk('tienda.html', 'Tienda', 'tienda') + lnk('servicios.html', 'Servicios', 'servicios') + '</nav>' +
+      '<nav class="cab__links" aria-label="Principal">' + lnk('tienda.html', 'Tienda', 'tienda') + '<button type="button" class="cab__cats" id="btn-cats" aria-expanded="false" aria-controls="hoja-menu">Categorías' + ic('caret-down') + '</button>' + lnk('servicios.html', 'Servicios', 'servicios') + '</nav>' +
       '<button class="cab__usuario" id="btn-cuenta" aria-label="Mi cuenta">' + ic('user', 'icon--g') + '<span class="cab__usuario-p" data-perfil-punto hidden></span></button>' +
       '<button class="cab__carrito" id="btn-carrito" aria-label="Abrir el carrito">' + ic('shopping-cart', 'icon--g') + '<span class="cab__carrito-t num" data-total></span><span class="badge num" data-badge hidden></span></button>' +
-      '<a class="btn btn--amarillo cab__pedido" href="pedido.html"' + (pagina === 'pedido' ? ' aria-current="page"' : '') + '>Mi pedido</a>' +
+      '<a class="btn btn--amarillo cab__pedido" href="pedido.html" aria-label="Mi pedido"' + (pagina === 'pedido' ? ' aria-current="page"' : '') + '>' + ic('package') + '<span class="cab__pedido-t">Mi pedido</span></a>' +
       '</div>';
     document.body.insertBefore(cab, document.body.firstChild.nextSibling || null);
 
@@ -91,15 +91,16 @@
     document.body.appendChild(car);
 
     var pie = document.createElement('footer'); pie.className = 'pie';
-    pie.innerHTML = '<div class="pie__raya" aria-hidden="true"></div><div class="cont pie__i"><div class="pie__marca">' + logo() +
+    pie.innerHTML = '<div class="pie__raya" aria-hidden="true"></div><div class="cont"><div class="pie__columnas"><div class="pie__marca">' + logo() +
       '<p>' + esc(N.direccion) + '<br>' + esc(N.barrio) + '</p><p>' + N.horario + '</p></div>' +
-      '<nav class="pie__col" aria-label="Pie"><h3>Comprar</h3><a href="tienda.html">Toda la tienda</a><a href="tienda.html?oferta=1">Ofertas</a><a href="pedido.html">Seguir mi pedido</a></nav>' +
-      '<nav class="pie__col" aria-label="Servicios"><h3>El auto</h3><a href="servicios.html">Servicios</a><a href="servicios.html#consulta">Consultar por mi vehículo</a></nav>' +
-      '<div class="pie__col"><h3>Contacto</h3><a href="tel:' + N.telefonoLink + '">' + ic('phone') + esc(N.telefono) + '</a>' +
+      '<div class="pie__contacto"><nav class="pie__col" aria-label="Comprar"><h3 class="pie__titulo">Comprar</h3><a href="tienda.html">Toda la tienda</a><a href="tienda.html?oferta=1">Ofertas</a><a href="pedido.html">Seguir mi pedido</a></nav>' +
+      '<nav class="pie__col" aria-label="El auto"><h3 class="pie__titulo">El auto</h3><a href="servicios.html">Servicios</a><a href="servicios.html#consulta">Consultar por mi vehículo</a></nav>' +
+      '<div class="pie__col"><h3 class="pie__titulo">Contacto</h3><a href="tel:' + N.telefonoLink + '">' + ic('phone') + esc(N.telefono) + '</a>' +
       (N.whatsapp ? '<a href="' + A.waLink(N.whatsapp, 'Hola, quiero consultar algo.') + '">' + ib('whatsapp') + 'WhatsApp</a>' : '') +
       (N.instagram ? '<a href="https://instagram.com/' + esc(N.instagram) + '">' + ib('instagram') + '@' + esc(N.instagram) + '</a>' : '') +
-      '<a href="' + N.mapa + '" target="_blank" rel="noopener">' + ic('map-pin') + 'Cómo llegar</a></div></div>' +
-      '<div class="cont pie__nota"><p>Productos, precios y zonas de envío de ejemplo, a reemplazar por los reales. Fotos de muestra: <a href="img/CREDITOS.md">créditos</a>. El logo y los colores son de ANCAP. Venta de bebidas alcohólicas prohibida a menores de 18 años.</p></div>';
+      '<a href="' + N.mapa + '" target="_blank" rel="noopener">' + ic('map-pin') + 'Cómo llegar</a></div></div></div>' +
+      '<img class="pie__logo" src="img/ancap-logo.png" alt="" aria-hidden="true" width="500" height="78">' +
+      '<div class="pie__legal"><p>Productos, precios y zonas de envío de ejemplo, a reemplazar por los reales. Fotos de muestra: <a href="img/CREDITOS.md">créditos</a>. El logo y los colores son de ANCAP. Venta de bebidas alcohólicas prohibida a menores de 18 años.</p></div></div>';
     document.body.appendChild(pie);
 
     var meta = $('meta[name="theme-color"]'); if (meta) meta.setAttribute('content', '#00457C');
@@ -112,7 +113,7 @@
     requestAnimationFrame(function () { el.classList.add('abierto'); var f = $('button, a, input', el.querySelector('.hoja__panel, .cart__panel, .sheet__panel')); if (f) foco(f); });
   }
   function cerrar(el) {
-    el.classList.remove('abierto'); var bm = $('#btn-menu'); if (bm) bm.setAttribute('aria-expanded', 'false'); document.documentElement.classList.remove('bloqueado');
+    el.classList.remove('abierto'); $$('#btn-menu, #btn-cats').forEach(function (bm) { bm.setAttribute('aria-expanded', 'false'); }); document.documentElement.classList.remove('bloqueado');
     setTimeout(function () { el.hidden = true; }, 350);
     if (ultimoFoco) foco(ultimoFoco);
   }
@@ -161,7 +162,7 @@
 
   function eventos() {
     document.addEventListener('click', function (e) {
-      var t = e.target.closest('[data-mas],[data-menos],[data-quitar],[data-cerrar],[data-cuenta],[data-cuenta-editar],[data-cuenta-borrar],[data-pedido],#btn-cuenta,#btn-menu,#btn-carrito,#btn-carrito-2'); if (!t) return;
+      var t = e.target.closest('[data-mas],[data-menos],[data-quitar],[data-cerrar],[data-cuenta],[data-cuenta-editar],[data-cuenta-borrar],[data-pedido],#btn-cuenta,#btn-menu,#btn-cats,#btn-carrito,#btn-carrito-2'); if (!t) return;
       if (t.hasAttribute('data-mas')) { A.carrito.sumar(t.getAttribute('data-mas'), 1); rebote(); }
       else if (t.hasAttribute('data-menos')) A.carrito.sumar(t.getAttribute('data-menos'), -1);
       else if (t.hasAttribute('data-quitar')) A.carrito.quitar(t.getAttribute('data-quitar'));
@@ -170,7 +171,7 @@
       else if (t.hasAttribute('data-cuenta-editar')) pintarCuenta(true);
       else if (t.hasAttribute('data-cuenta-borrar')) { A.perfil.borrar(); pintarCuenta(false); marcarPerfil(); }
       else if (t.hasAttribute('data-pedido')) { var pf = A.perfil.get(); try { sessionStorage.setItem('ag_ultimo', JSON.stringify({ n: t.getAttribute('data-pedido'), t: pf && pf.tel })); } catch (x) { } }
-      else if (t.id === 'btn-menu') { var hm = $('#hoja-menu'); if (hm.classList.contains('abierto')) cerrar(hm); else { abrir(hm, t); t.setAttribute('aria-expanded', 'true'); } }
+      else if (t.id === 'btn-menu' || t.id === 'btn-cats') { var hm = $('#hoja-menu'); if (hm.classList.contains('abierto')) cerrar(hm); else { abrir(hm, t); t.setAttribute('aria-expanded', 'true'); } }
       else abrir($('#cart'), t);
     });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { abiertas().forEach(cerrar); var b = $('#btn-menu'); if (b) b.setAttribute('aria-expanded', 'false'); } });
@@ -185,6 +186,20 @@
     A.suscribir(function () { pintarCarrito(); pintarAcciones(document); marcarPerfil(); if (window.__refrescar) window.__refrescar(); });
   }
   function rebote() { $$('[data-badge]').forEach(function (b) { b.classList.remove('rebote'); void b.offsetWidth; b.classList.add('rebote'); }); }
+
+  /* ---------- encabezado: se achica al scrollear (franja afuera, fila de 88 a 76) y alto real de la pantalla ---------- */
+  function cabecera() {
+    var raiz = document.documentElement, compacta = false, pendiente = false;
+    function medir() { raiz.style.setProperty('--vh100', (window.visualViewport ? window.visualViewport.height : window.innerHeight) + 'px'); }
+    var ancho = window.innerWidth;
+    medir();
+    window.addEventListener('resize', function () { if (window.innerWidth !== ancho) { ancho = window.innerWidth; medir(); } });   // la barra del navegador no cambia el ancho: no se vuelve a medir
+    window.addEventListener('orientationchange', medir);
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', medir);
+    function estado() { var y = window.scrollY || window.pageYOffset, c = compacta ? y > 20 : y > 80; if (c !== compacta) { compacta = c; raiz.classList.toggle('cab-compacta', c); } pendiente = false; }
+    window.addEventListener('scroll', function () { if (!pendiente) { pendiente = true; window.requestAnimationFrame(estado); } }, { passive: true });
+    estado();
+  }
 
   /* ---------- apariciones al entrar en pantalla ---------- */
   function reveal() {
@@ -379,7 +394,7 @@
   }
 
   /* ---------- arranque ---------- */
-  chrome(); eventos(); pintarCarrito(); marcarPerfil();
+  chrome(); cabecera(); eventos(); pintarCarrito(); marcarPerfil();
   ({ inicio: inicio, tienda: catalogo, checkout: checkout, pedido: pedido, servicios: servicios }[pagina] || function () { })();
   reveal();
 })();
