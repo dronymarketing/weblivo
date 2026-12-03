@@ -50,7 +50,6 @@ El nombre en pantalla es **Ancap Santa María**, que es como figura en directori
   **No se tomó** (es su estética, no su estándar): colores, tipografías, botones cápsula, radios de 24 px, nav transparente→vidrio→sólido, escena 3D.
 - **Márgenes laterales en móvil de 14 px** (antes 24) para que el contenido sea más ancho; en escritorio siguen en 40 px.
 - Paquete de movimiento **«Fundar»** (apariciones al entrar en pantalla, microtransiciones de 0,3 s). Sin glassmorphism. 
-- Pedido de Santi: **que no parezca hecho por IA** → sin degradés decorativos, sin emojis, sin tarjetas de tres íconos, texto concreto y en rioplatense, sin adjetivos de relleno, y datos reales donde los hay.
 
 ## Estructura
 
@@ -83,7 +82,7 @@ verlos sin JS, pasan a marcado fijo en cada archivo.
 - **Roles** (PIN de ejemplo, visibles en el ingreso del borrador): Administración `1234` (todo), Mostrador `1111` (pedidos, productos con precio/oferta/stock, clientes),
   Taller `2222` (solo consultas). **Los permisos hoy solo los aplica la pantalla**; con Supabase pasan al servidor (funciones `security definer` + RLS, como en La Estrella).
 - **Avisos al dueño por WhatsApp:** simulados (campana del panel). Eventos: pedido nuevo, consulta nueva, stock bajo, pedido cancelado; nunca cada venta.
-  El envío real se arma como en La Estrella / Parking Despegar (Worker de Cloudflare + WhatsApp Business de Meta). Ver `.claude/skills/livo-design/references/asistente-whatsapp.md`.
+  El envío real se arma como en La Estrella / Parking Despegar (Worker de Cloudflare + WhatsApp Business de Meta).
 - Stock: baja al confirmar el pedido, vuelve si se cancela, sube al recibir una compra. «Para reponer» = por debajo del mínimo.
 
 ## PENDIENTES (para cerrar con la clienta)

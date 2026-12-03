@@ -100,7 +100,7 @@
       (N.instagram ? '<a href="https://instagram.com/' + esc(N.instagram) + '">' + ib('instagram') + '@' + esc(N.instagram) + '</a>' : '') +
       '<a href="' + N.mapa + '" target="_blank" rel="noopener">' + ic('map-pin') + 'Cómo llegar</a></div></div></div>' +
       '<img class="pie__logo" src="img/ancap-logo.png" alt="" aria-hidden="true" width="500" height="78">' +
-      '<div class="pie__legal"><p>Productos, precios y zonas de envío de ejemplo, a reemplazar por los reales. Fotos de muestra: <a href="img/CREDITOS.md">créditos</a>. El logo y los colores son de ANCAP. Venta de bebidas alcohólicas prohibida a menores de 18 años.</p></div></div>';
+      '<div class="pie__legal"><p>Ancap Santa María. Todos los derechos reservados 2027.</p><p>Prohibida la venta de alcohol a menores de 18.</p></div></div>';
     document.body.appendChild(pie);
 
     var meta = $('meta[name="theme-color"]'); if (meta) meta.setAttribute('content', '#00457C');
