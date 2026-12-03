@@ -11,6 +11,8 @@ El nombre en pantalla es **Ancap Santa María**, que es como figura en directori
 - **Compra:** pedido dentro de la web, **pago online**. El medio de pago todavía no está definido: hoy es un **pago de muestra**
   (no hay campos de tarjeta; el botón confirma el pedido). Queda preparado para Mercado Pago.
 - **Entrega:** solo **envío a domicilio**, **por zona o barrio**: cada zona tiene costo, pedido mínimo y monto desde el cual el envío es gratis.
+- **Panel de atrás (rehecho el 3/12 igual que el de La Estrella: menú lateral claro + barra con migas, reloj, estado, campana y usuario; rutas `#/vista`; sin caja ni deudores):**
+  PINs de prueba: Administración 1234 · Mostrador 1111 · Taller 2222. Permisos: Mostrador ve Inicio, Pedidos, Productos, Stock y Clientes; Taller solo Inicio y Consultas.
 - **Panel «completo»:** pedidos (aviso en vivo), consultas de vehículos, productos y stock, zonas, ofertas y banners, clientes, reportes,
   compras a proveedores, equipo con roles, registro de movimientos, ajustes y avisos al dueño por WhatsApp.
 - **Servicios del vehículo:** confirmados por la clienta: venta de **cubiertas**, **alineación y balanceo**, **taller mecánico**, abiertos 24 h.
@@ -59,9 +61,11 @@ ancap/
   pedido.html       seguimiento: número + celular → recibido / preparando / en camino / entregado (se actualiza en vivo)
   panel/index.html  panel de atrás (PIN por usuario)
   css/              tokens.css (Livo) · tokens-proyecto.css (paleta Ancap) · base.css · movil.css (sin media queries) · escritorio.css (≥768px)
-                    · alturas.css (solo pantallas bajas, ≤660px de alto) · panel-movil.css · panel-escritorio.css
+                    · alturas.css (solo pantallas bajas, ≤660px de alto)
+                    · panel (misma arquitectura que el de La Estrella): panel-tokens.css (nombres de tokens de La Estrella mapeados a la paleta Ancap) · panel-base.css · panel-movil.css · panel-escritorio.css (≥768px)
   js/               datos.js (datos y reglas, localStorage) · catalogo.js (87 productos) · tienda.js (tienda: arma encabezado, barra inferior, carrito y pie)
-                    · panel.js (núcleo + Inicio, Pedidos, Consultas) · panel-gestion.js (resto de secciones; arranca el panel) · iconos.js (sprite)
+                    · ui.js (ventanas, avisos, gráficos, tablas que pasan a tarjetas en el celular) · panel.js (núcleo, menú, campana, ingreso con PIN, Inicio, Pedidos, Consultas)
+                    · panel-gestion.js (Productos, Stock, Compras, Zonas, Ofertas, Clientes, Reportes, Equipo, Ajustes; arranca el panel con P.iniciar()) · iconos.js (sprite)
   img/              estacion.jpg, tienda.jpg, servicios/, productos/ (fotos de La Estrella), og-blanco.jpg, favicon.png · CREDITOS.md
 ```
 

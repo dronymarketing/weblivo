@@ -1,0 +1,113 @@
+/* ============================================================
+   ANCAP SANTA MARÍA — paleta, capas y medidas del PANEL
+   Mismo método que el panel de La Estrella (cada cosa con un solo trabajo),
+   con los colores de Ancap. Pisa a tokens.css. No lo usa la tienda.
+
+   · Dominante  → la tinta azul oscuro de Ancap (#00305A): títulos, cifras, marca.
+   · Fondo      → tres blancos fríos en capas: marco (lo que rodea), superficie-2
+                  (bandas y cabeceras) y superficie (tarjetas y campos).
+   · Acento     → el azul #00457C es el color principal (botones, foco, enlaces,
+                  lo seleccionado), en gotas. El celeste #0077A2 es el segundo
+                  color: es el hover y la segunda serie de los gráficos.
+   · Alerta     → el amarillo del logo (#F8B810) solo como fondo o punto, nunca como letra.
+   · Texto      → cuatro escalones de la misma tinta (t1 títulos, t2 cuerpo,
+                  t3 rótulos y apoyo, t4 solo decorativo).
+   · Sombras    → difusas y teñidas con la tinta, nunca grises ni negras.
+
+   Contrastes (WCAG, sobre pieza / marco):
+   t1 #00305A 13,4 / 12,3 · t2 #26496B 9,3 / 8,5 · t3 #4F6781 5,9 / 5,4
+   acento #00457C 9,8 / 9,0 · celeste #0077A2 5,1 / 4,7 (solo en negrita o íconos)
+   ============================================================ */
+@font-face {
+  font-family: "Montserrat";
+  src: url("../fonts/montserrat-variable.woff2") format("woff2");
+  font-weight: 100 900; font-style: normal; font-display: swap;
+}
+
+:root {
+  /* Capas de blanco */
+  --marco:        #F1F4F8;
+  --superficie-2: #F8FAFC;
+  --superficie:   #FFFFFF;
+  --fondo:        var(--marco);
+  --velo:         rgba(0, 48, 90, .045);
+  --velo-fuerte:  rgba(0, 48, 90, .08);
+
+  /* Tinta y escalones de texto */
+  --tinta:        #00305A;
+  --texto:        #00305A;
+  --texto-2:      #26496B;
+  --texto-suave:  #4F6781;
+  --texto-muy-suave: #7F93A8;
+  --texto-fino:   var(--texto-suave);
+
+  /* Acento */
+  --primario:     #00457C;
+  --acento:       #00457C;
+  --sobre-acento: #FFFFFF;
+  --acento-suave: #E6EEF5;
+  --acento-hover: #00305A;
+  --amarillo:     #F8B810;
+  --amarillo-suave: #FFF5D3;
+  --rosa:         #0077A2;                     /* segundo color: el celeste de Ancap */
+  --rosa-suave:   #E1F1F7;
+  /* Azul apagado: lo que NO está seleccionado (menú, pestañas, fichas) */
+  --apagado:        #55708B;
+  --apagado-icono:  #7F93A8;
+  --apagado-borde:  #CBD6E2;
+  --apagado-velo:   #F1F4F8;
+  /* Hover y toque: el color secundario (celeste) */
+  --hover:        var(--rosa);
+  --hover-suave:  var(--rosa-suave);
+  --hover-velo:   rgba(0, 119, 162, .06);
+
+  /* Estados con su píldora tintada */
+  --ok:           #1F7A4D;
+  --ok-suave:     #E4F3EA;
+  --ok-texto:     #1F7A4D;
+  --alerta:       #8A5A00;
+  --alerta-suave: #FFF4D6;
+  --alerta-texto: #8A5A00;
+  --error:        #B3261E;
+  --error-suave:  #FBE9E7;
+  --error-texto:  #B3261E;
+  --info-suave:   #EAF0F6;
+
+  /* Líneas */
+  --linea:        rgba(0, 48, 90, .08);
+  --linea-fuerte: rgba(0, 48, 90, .16);
+  --borde:        1px solid var(--linea);
+  --borde-claro:  1px solid rgba(255, 255, 255, .18);
+  --borde-campo:  1px solid var(--apagado-icono);
+  --grilla:       rgba(0, 48, 90, .07);
+
+  /* Sombras teñidas con la tinta */
+  --sombra:       0 0 0 1px rgba(0, 48, 90, .04), 0 0 12px 1px rgba(0, 48, 90, .045), 0 0 26px 2px rgba(0, 48, 90, .03);
+  --sombra-alta:  0 0 0 1px rgba(0, 48, 90, .05), 0 6px 18px -4px rgba(0, 48, 90, .12), 0 0 36px 2px rgba(0, 48, 90, .06);
+  --sombra-cta:   0 1px 2px rgba(0, 48, 90, .24), 0 6px 14px -6px rgba(0, 69, 124, .5);
+
+  --radio:        14px;
+  --radio-chico:  10px;
+  --radio-capsula: 999px;
+
+  --tap:          48px;
+  --alto-boton:   52px;
+  --barra-alto:   56px;
+  --menu-ancho:   244px;
+  --margen-lateral: 14px;
+  --fs-small: 14px;
+  --fs-micro: 12px;
+
+  --fuente: "Montserrat", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --display: var(--fuente);
+  --mono:   ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", Menlo, Consolas, monospace;
+
+  /* Gráficos: azul, amarillo de marca, celeste y verde */
+  --serie-1: #00457C;
+  --serie-2: #E5A700;
+  --serie-3: #0077A2;
+  --serie-4: #1F7A4D;
+}
+@media (min-width: 768px) {
+  :root { --margen-lateral: 28px; --fs-small: 14px; --fs-micro: 12px; }
+}
