@@ -237,7 +237,6 @@ html.cab-compacta { --cab-alto: var(--nav-alto); }
 .prod__desc { font-size: var(--fs-small); }
 .prod__ico { width: 40px; height: 40px; left: 12px; bottom: 12px; }
 .prod--serv .prod__precio strong { font-size: clamp(15px, 1.1vw, 18px); }
-.taller-nota { font-size: var(--fs-small); }
 
 /* ---------- Pie: datos y enlaces a la izquierda, mapa grande a la derecha, un solo logo al medio ---------- */
 .pie { padding-bottom: calc(var(--sp-4) + env(safe-area-inset-bottom)); }

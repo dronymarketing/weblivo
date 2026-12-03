@@ -357,8 +357,6 @@ tbody th { font-weight: 650; }
 .prod--serv .prod__cuerpo { padding-top: 12px; }
 .prod--serv .prod__nombre { min-height: 0; }
 .prod--serv .prod__precio strong { font-size: 14px; color: var(--azul); }
-.taller-nota { grid-column: 1 / -1; display: flex; align-items: flex-start; gap: 10px; margin: 0 0 4px; padding: 12px 14px; border-radius: var(--radio-g); background: var(--azul-claro); color: var(--azul-oscuro); font-size: 13.5px; line-height: 1.45; font-weight: 500; }
-.taller-nota svg { flex: none; margin-top: 1px; }
 
 /* ---------- Pie: datos, mapa, enlaces; un solo logo en el medio ---------- */
 .pie__datos { display: grid; gap: 12px; justify-items: start; align-content: start; }

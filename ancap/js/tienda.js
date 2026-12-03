@@ -338,7 +338,7 @@
       titulo.textContent = estado.oferta ? 'Ofertas' : (estado.cat || (q ? 'Resultados' : 'Toda la tienda'));
       cuenta.textContent = tot + (taller ? (tot === 1 ? ' servicio' : ' servicios') : (sv.length ? (tot === 1 ? ' resultado' : ' resultados') : (tot === 1 ? ' producto' : ' productos')));
       $$('.chip', chips).forEach(function (c) { c.setAttribute('aria-pressed', c.getAttribute('data-cat') === estado.cat ? 'true' : 'false'); });
-      lista.innerHTML = tot ? (taller ? '<p class="taller-nota">' + ic('info') + 'Elegí lo que necesitás y tocá Consultar: te respondemos al celular, sin costo ni compromiso.</p>' : '') + r.map(tarjeta).join('') + sv.map(tarjetaServ).join('') : '<div class="vacio vacio--ancho">' + ic('magnifying-glass', 'icon--xl') + '<p><strong>No encontramos' + (estado.q ? ' «' + esc(estado.q) + '»' : ' productos') + '.</strong></p><p>Probá con otra palabra o mirá todas las categorías.</p><button class="btn btn--borde" id="ver-todo">Ver todo</button></div>';
+      lista.innerHTML = tot ? r.map(tarjeta).join('') + sv.map(tarjetaServ).join('') : '<div class="vacio vacio--ancho">' + ic('magnifying-glass', 'icon--xl') + '<p><strong>No encontramos' + (estado.q ? ' «' + esc(estado.q) + '»' : ' productos') + '.</strong></p><p>Probá con otra palabra o mirá todas las categorías.</p><button class="btn btn--borde" id="ver-todo">Ver todo</button></div>';
       pintarAcciones(lista);
       var u = new URLSearchParams(); if (estado.q) u.set('q', estado.q); if (estado.cat) u.set('cat', estado.cat); if (estado.oferta) u.set('oferta', '1'); if (estado.orden !== 'rel') u.set('orden', estado.orden);
       history.replaceState(null, '', 'tienda.html' + (u.toString() ? '?' + u.toString() : ''));
