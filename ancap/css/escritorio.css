@@ -202,7 +202,7 @@ html.cab-compacta { --cab-alto: var(--nav-alto); }
 .banner h3 { font-size: clamp(34px, 3.4vw, 60px); max-width: 16ch; line-height: 1.08; }
 .banner p { font-size: clamp(16px, 1.3vw, 22px); max-width: 32ch; font-weight: 300; }
 .banner .btn { margin-top: 14px; }
-.banner--azul { background-image: linear-gradient(90deg, rgba(0, 48, 90, .92) 0%, rgba(0, 48, 90, .8) 50%, rgba(0, 48, 90, .55) 100%), url("../img/tienda.jpg"); }
+.banner--azul { background-image: linear-gradient(90deg, rgba(0, 48, 90, .92) 0%, rgba(0, 48, 90, .8) 50%, rgba(0, 48, 90, .55) 100%), url("../img/servicios/herramientas.jpg"); }
 .banner--oscuro { background-image: linear-gradient(90deg, rgba(0, 35, 66, .92) 0%, rgba(0, 35, 66, .74) 55%, rgba(0, 35, 66, .45) 100%), url("../img/servicios/taller-1.jpg"); }
 .banner--estacion { background-image: linear-gradient(90deg, rgba(0, 35, 66, .85) 0%, rgba(0, 35, 66, .5) 60%, rgba(0, 35, 66, .25) 100%), url("../img/estacion.jpg"); }
 .banner--amarillo .banner__t { max-width: none; }

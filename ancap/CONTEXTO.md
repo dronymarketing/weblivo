@@ -66,7 +66,7 @@ ancap/
   js/               datos.js (datos y reglas, localStorage) · catalogo.js (112 productos de estación) · tienda.js (tienda: arma encabezado, barra inferior, carrito y pie)
                     · ui.js (ventanas, avisos, gráficos, tablas que pasan a tarjetas en el celular) · panel.js (núcleo, menú, campana, ingreso con PIN, Inicio, Pedidos, Consultas)
                     · panel-gestion.js (Productos, Stock, Compras, Zonas, Ofertas, Clientes, Reportes, Equipo, Ajustes; arranca el panel con P.iniciar()) · iconos.js (sprite)
-  img/              estacion.jpg, tienda.jpg, servicios/, productos/ (fotos de La Estrella), og-blanco.jpg, favicon.png · CREDITOS.md
+  img/              estacion.jpg, servicios/, productos/ (fotos de bancos libres e ilustraciones propias; ver CREDITOS), og-blanco.jpg, favicon.png · CREDITOS.md
 ```
 
 El encabezado, la barra inferior, el carrito lateral y el pie **se arman por JS** (`tienda.js`) para no repetirlos en cada HTML. Si algún día hay que

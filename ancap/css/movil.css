@@ -152,7 +152,7 @@ html.bloqueado { overflow: hidden; }
 .banner h3 { font-size: 17px; line-height: 1.14; letter-spacing: -.01em; max-width: 16ch; text-wrap: balance; }
 .banner p { font-size: 12.5px; line-height: 1.35; font-weight: 400; max-width: 26ch; color: rgba(255,255,255,.94); }
 .banner .btn { margin-top: 4px; min-height: 36px; padding: 0 14px; font-size: 13.5px; }
-.banner--azul { background-image: linear-gradient(rgba(0, 48, 90, .8), rgba(0, 48, 90, .8)), url("../img/tienda.jpg"); }
+.banner--azul { background-image: linear-gradient(rgba(0, 48, 90, .8), rgba(0, 48, 90, .8)), url("../img/servicios/herramientas.jpg"); }
 .banner--oscuro { background-image: linear-gradient(rgba(0, 35, 66, .74), rgba(0, 35, 66, .74)), url("../img/servicios/taller-1.jpg"); }
 .banner--estacion { background-color: #001a33; background-image: linear-gradient(rgba(0, 35, 66, .5), rgba(0, 35, 66, .5)), url("../img/estacion.jpg"); }
 .banner--amarillo { background: var(--amarillo); color: var(--texto); }
