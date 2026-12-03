@@ -23,8 +23,8 @@
 <link rel="stylesheet" href="css/tokens.css?v=8">
 <link rel="stylesheet" href="css/tokens-proyecto.css?v=8">
 <link rel="stylesheet" href="css/base.css?v=8">
-<link rel="stylesheet" href="css/movil.css?v=13">
-<link rel="stylesheet" href="css/escritorio.css?v=11" media="(min-width: 768px)">
+<link rel="stylesheet" href="css/movil.css?v=16">
+<link rel="stylesheet" href="css/escritorio.css?v=15" media="(min-width: 768px)">
 </head>
 <body data-pagina="inicio">
 <script src="js/iconos.js?v=8"></script>
@@ -35,10 +35,10 @@
     <nav class="promos" aria-label="Accesos rápidos">
       <div class="cont promos__i">
         <a class="promo" href="tienda.html?oferta=1"><svg class="icon" aria-hidden="true"><use href="#i-seal-percent"/></svg>Todas las ofertas</a>
-        <a class="promo" href="#envios"><svg class="icon" aria-hidden="true"><use href="#i-motorcycle"/></svg>Envío a tu barrio</a>
-        <a class="promo" href="servicios.html"><svg class="icon" aria-hidden="true"><use href="#i-tire"/></svg>Cubiertas y alineación</a>
-        <a class="promo" href="servicios.html#servicios"><svg class="icon" aria-hidden="true"><use href="#i-wrench"/></svg>Taller mecánico</a>
-        <a class="promo" href="#donde"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Abierto las 24 horas</a>
+        <a class="promo" href="tienda.html"><svg class="icon" aria-hidden="true"><use href="#i-motorcycle"/></svg>Envío a tu barrio</a>
+        <a class="promo" href="tienda.html?cat=Taller%20y%20gomer%C3%ADa"><svg class="icon" aria-hidden="true"><use href="#i-tire"/></svg>Cubiertas y alineación</a>
+        <a class="promo" href="tienda.html?cat=Taller%20y%20gomer%C3%ADa"><svg class="icon" aria-hidden="true"><use href="#i-wrench"/></svg>Taller mecánico</a>
+        <a class="promo" href="#ubicacion"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Abierto las 24 horas</a>
       </div>
     </nav>
 
@@ -88,56 +88,18 @@
   <section class="sec sec--pantalla vehiculo" id="vehiculo">
     <div class="cont pcuerpo">
       <header class="encabezado rev">
-        <p class="antetitulo"><span class="antetitulo__linea"></span>Para el vehículo</p>
-        <h2 class="titulo">Taller y gomería</h2>
+        <p class="antetitulo"><span class="antetitulo__linea"></span>Taller y gomería</p>
+        <div class="sec__cab"><h2 class="titulo">Para tu vehículo</h2><a class="ver" href="tienda.html?cat=Taller%20y%20gomer%C3%ADa">Ver todo</a></div>
         <p class="bajada">Cubiertas, alineación y balanceo, y taller mecánico. Contanos qué necesita tu vehículo y lo vemos con calma.</p>
       </header>
-      <div class="sec__pie rev">
-        <ul class="vehiculo__l" id="serv-mini"></ul>
-        <a class="btn" href="servicios.html#consulta">Hacer una consulta</a>
-      </div>
-      <figure class="vehiculo__f rev" data-i="1"><img src="img/servicios/taller-1.jpg" alt="Mecánico revisando el motor de un auto con el capó abierto" loading="lazy" width="1200" height="675"></figure>
-    </div>
-  </section>
-
-  <section class="sec sec--pantalla sec--tinte envios" id="envios">
-    <div class="cont pcuerpo pcuerpo--inv">
-      <header class="encabezado rev">
-        <p class="antetitulo"><span class="antetitulo__linea"></span>Envíos</p>
-        <h2 class="titulo">Llegamos a tu barrio</h2>
-        <p class="bajada">Elegís tu zona al hacer el pedido y el costo del envío se suma al total. Desde cierto monto, el envío es gratis.</p>
-      </header>
-      <div class="envios__tabla rev" data-i="1">
-        <table>
-          <thead><tr><th scope="col">Zona</th><th scope="col">Envío</th><th scope="col">Mínimo</th><th scope="col">Gratis desde</th></tr></thead>
-          <tbody id="tabla-zonas"></tbody>
-        </table>
-      </div>
-      <div class="sec__pie rev"><a class="btn" href="tienda.html">Hacer mi pedido</a></div>
-    </div>
-  </section>
-
-  <section class="sec sec--pantalla sec--azul donde" id="donde">
-    <div class="cont pcuerpo">
-      <header class="encabezado rev">
-        <p class="antetitulo"><span class="antetitulo__linea"></span>Cómo llegar</p>
-        <h2 class="titulo">Estamos en Goes</h2>
-        <p class="dato"><svg class="icon" aria-hidden="true"><use href="#i-map-pin"/></svg><span>Av. Gral. José Garibaldi 1902, esquina José L. Terra, Montevideo</span></p>
-        <p class="dato"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span>Abierto las 24 horas, todos los días</span></p>
-      </header>
-      <div class="mapa rev" data-i="1">
-        <iframe src="https://maps.google.com/maps?q=Av.+Gral.+Garibaldi+1902,+Montevideo&amp;z=16&amp;hl=es&amp;output=embed" title="Mapa: Ancap Santa María en Av. Gral. Garibaldi 1902" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-      </div>
-      <div class="sec__pie rev">
-        <a class="btn btn--amarillo" href="tel:+59822034196">Llamar al 2203 4196</a>
-        <a class="btn btn--fantasma" href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Gral.+Garibaldi+1902+Montevideo" target="_blank" rel="noopener">Ver en el mapa</a>
-      </div>
+      <div class="grilla rev" id="servicios-home" data-i="1"></div>
+      <div class="sec__pie rev"><a class="btn" href="tienda.html?cat=Taller%20y%20gomer%C3%ADa">Ver taller y gomería</a></div>
     </div>
   </section>
 </main>
 
 <script src="js/catalogo.js?v=12"></script>
-<script src="js/datos.js?v=8"></script>
-<script src="js/tienda.js?v=12"></script>
+<script src="js/datos.js?v=11"></script>
+<script src="js/tienda.js?v=13"></script>
 </body>
 </html>

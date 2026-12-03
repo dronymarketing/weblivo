@@ -2,7 +2,7 @@
 
 Estación de servicio en **Av. Gral. José Garibaldi 1902, esquina José L. Terra (Goes, Montevideo)**, abierta las 24 horas.
 Es un **sistema**, no una web de presentación: una **tienda** de súper donde la gente compra y paga online con envío a domicilio,
-una sección de **servicios del vehículo** con formulario de consulta, y un **panel de atrás** donde el negocio recibe y gestiona todo.
+un **taller y gomería** que se muestra como una categoría más de la tienda (con consulta por formulario), y un **panel de atrás** donde el negocio recibe y gestiona todo.
 Referencia de estructura (no copia): Parking Despegar, dos paneles sobre la misma base. La carpeta se llama `ancap/` (dirección: **livo.com.uy/ancap**; el proyecto se bautizó «Ancap Garibaldi»).
 El nombre en pantalla es **Ancap Santa María**, que es como figura en directorios.
 
@@ -15,7 +15,7 @@ El nombre en pantalla es **Ancap Santa María**, que es como figura en directori
   compras a proveedores, equipo con roles, registro de movimientos, ajustes y avisos al dueño por WhatsApp.
 - **Servicios del vehículo:** confirmados por la clienta: venta de **cubiertas**, **alineación y balanceo**, **taller mecánico**, abiertos 24 h.
   Salieron de directorios y están **sin confirmar** (marcados `PENDIENTE` en `js/datos.js`): **gomería, lavadero, lubricentro**.
-  Piden por **formulario de consulta** (marca, modelo, año, qué necesita) que entra al panel.
+  **Son parte de la tienda** (decisión del 3/12): la categoría «Taller y gomería» muestra cada servicio como una tarjeta con foto y el botón **Consultar**, que abre una **ventana** con el formulario (marca, modelo, año, qué necesita; el servicio elegido viene marcado) y la consulta entra al panel. Hay una sección «Para tu vehículo» en el inicio, un círculo en las categorías, una tarjeta en el menú de Categorías, un link «Taller» en el nav y una pestaña «Taller» en el celular. Ya no existe `servicios.html`.
 - **Marca:** se usa el **logo oficial de ANCAP** (bajado de ancap.com.uy, con autorización de Santi/la clienta) junto a «Santa María». Colores: **azul `#00457C`** y
   **amarillo `#F8B810`** (el amarillo del logo; solo como fondo con texto `#1A1A1A`, 10,6:1), celeste `#0077A2`, grises de ancap.com.uy. El naranja `#FE7903` del CSS de ANCAP
   quedó solo para avisos. Tipografía: **Montserrat** (variable 100–900, libre y autoalojada) para todo: fina (300) en textos grandes como subtítulos de banners y párrafos de sección, gruesa (800) en títulos, precios y botones
@@ -24,7 +24,6 @@ El nombre en pantalla es **Ancap Santa María**, que es como figura en directori
   sobre el azul, hoja blanca con esquinas redondeadas, banner de ofertas con carrusel, tarjetas de producto asomando, barra inferior con botón central de ofertas);
   **escritorio** como Tienda Inglesa (franja superior, logo + MENÚ + buscador ancho + carrito + «Mi pedido», píldoras de accesos, banner a todo el ancho con flechas, puntos y marco de
   franjas, categorías en círculos celestes con flecha). Tienda Inglesa bloquea la lectura automática (403): se tomó la estructura y los colores de la captura que pasó Santi.
-  El hero a pantalla completa con scroll cue se mantiene solo en `servicios.html`.
 - **Bebidas de Ancap Puntos (26/11):** Santi pasó capturas de `ancapuntos.com.uy/bebidas.html` y se cargaron **8 productos** en la categoría «Vinos y licores» (gin, whiskies, vinos y un set de copas) con su
   **título, foto y precio de VENTA**; los puntos se ignoran a pedido suyo. Son datos reales de ese catálogo (stock y mínimo de ejemplo). Como llevan alcohol, los productos tienen marca **+18** y,
   si el carrito incluye alguno, el checkout exige confirmar que es mayor de 18 (el pedido queda con `mayor18` y el panel avisa que hay que pedir la cédula al entregar).
@@ -34,8 +33,8 @@ El nombre en pantalla es **Ancap Santa María**, que es como figura en directori
   Toros pomelo). Las promos de pack («2x$289», «3x$199») no se cargaron. Los precios son de esa fuente en esa fecha: **PENDIENTE** confirmar los precios propios de la estación. Se **sacaron los 7 genéricos de La Estrella** que repetían los de marca (aguas, colas, refresco de naranja, jugo, papas fritas): el catálogo queda en 122 productos.
 - **Cuenta del visitante:** ícono de usuario a la izquierda del carrito. Abre «Mi cuenta»: guarda nombre, celular, dirección y zona **en este navegador** (sin contraseña), completa el checkout solo y lista los pedidos
   hechos con ese celular. **PENDIENTE (base real):** registro e ingreso con mail y contraseña, cuentas por aparato, direcciones múltiples.
-- **Menú de la hamburguesa (celular):** cajón lateral a la manera de Tienda Express: buscador, botón «Ingresar o crear cuenta», Inicio, «Cambiá de sección» (Tienda, Servicios del auto, Mi pedido, con «Estás acá» en la actual),
-  tarjeta «Entregamos en», categorías y accesos. En escritorio no hay hamburguesa: «Categorías» es un link del nav que despliega las categorías. Se quitó el ícono de teléfono del encabezado (el número sigue en el menú, el pie y la franja de escritorio).
+- **Menú de la hamburguesa (celular):** cajón lateral a la manera de Tienda Express: buscador, botón «Ingresar o crear cuenta», Inicio, «Cambiá de sección» (Tienda, Mi pedido, con «Estás acá» en la actual),
+  tarjeta «Entregamos en», categorías y accesos. En escritorio no hay hamburguesa: «Categorías» es un link del nav que **abre al pasar el mouse** (no al hacer clic) un menú grande con las categorías (miniatura y cantidad), una tarjeta de Ofertas y otra de Taller y gomería. Ese menú no traba el scroll ni cambia el ancho de la página (`scrollbar-gutter: stable`); en pantallas táctiles se abre al tocar. Se quitó el ícono de teléfono del encabezado (el número sigue en el menú, el pie y la franja de escritorio).
 - **Ancap Puntos:** `ancapuntos.com.uy/estaciones-ancap` muestra una verificación anti-robots y no se pudo leer. Es el programa de canje de la tarjeta BROU ANCAP (catálogo de 200+ productos y
   canje por combustible). **PENDIENTE:** que Santi pegue o capture esa página (productos, estaciones) y, si la estación participa, sumar «Sumá ANCAPuntos» a la tienda.
 - **Íconos: Phosphor** (MIT, phosphoricons.com), no Lucide: regular en los grandes, bold en los chicos (más, menos, cerrar, flechas), fill en las pestañas activas; WhatsApp e Instagram de Simple Icons. El envío es una **motocicleta**;
@@ -44,9 +43,8 @@ El nombre en pantalla es **Ancap Santa María**, que es como figura en directori
   contenedor de **1520 px** con margen lateral fluido `clamp(40px, 4.5vw, 88px)` y una sola línea de alineación (`--lado`); letra fluida con `clamp()`; botones de **56 px**, en mayúscula, 13 px;
   margen vertical de sección de **40 px** siempre; **secciones de pantalla exacta** (`min-height: calc(var(--vh100) - var(--nav-alto))`, `--vh100` medido por JS): encabezado a la izquierda, contenido a la derecha,
   el botón apoyado abajo, y la sección siguiente invierte los lados (`.pcuerpo` / `.pcuerpo--inv`); la portada del inicio también mide una pantalla exacta; **nav fijo** que arriba mide 124 (franja 36 + fila 88) y al
-  scrollear se achica a **76** (clase `cab-compacta` en `<html>`); **links a la vista, sin hamburguesa** (Tienda · Categorías ▾ · Servicios) con subrayado que crece; en tablet el logo queda solo con la marca
-  y el nav se simplifica; divisores de 1 px en lugar de tarjetas anidadas; resumen **sticky** en el checkout (formulario 1,5fr / resumen 1fr, campos de a dos); pie en **dos columnas** con el logo grande abajo;
-  mapa grande en «Cómo llegar». El celular no cambia.
+  scrollear se achica a **76** (clase `cab-compacta` en `<html>`); **links a la vista, sin hamburguesa** (Tienda · Categorías ▾ · Taller) con subrayado que crece; en tablet el logo queda solo con la marca
+  y el nav se simplifica; divisores de 1 px en lugar de tarjetas anidadas; resumen **sticky** en el checkout (formulario 1,5fr / resumen 1fr, campos de a dos); pie con los datos y enlaces a la izquierda y el **mapa grande a la derecha** (como Parking Despegar), con **un solo logo** («ANCAP | Santa María») centrado abajo. No hay secciones de «Llegamos a tu barrio» ni «Cómo llegar» en el inicio: las zonas y costos se ven al hacer el pedido y la ubicación está en el pie (`#ubicacion`).
   **No se tomó** (es su estética, no su estándar): colores, tipografías, botones cápsula, radios de 24 px, nav transparente→vidrio→sólido, escena 3D.
 - **Márgenes laterales en móvil de 14 px** (antes 24) para que el contenido sea más ancho; en escritorio siguen en 40 px.
 - Paquete de movimiento **«Fundar»** (apariciones al entrar en pantalla, microtransiciones de 0,3 s). Sin glassmorphism. 
@@ -55,11 +53,10 @@ El nombre en pantalla es **Ancap Santa María**, que es como figura en directori
 
 ```
 ancap/
-  index.html        inicio: hero 100svh con scroll cue, categorías, ofertas, destacados, taller y gomería, envíos, cómo llegar
+  index.html        inicio: promos, banners, categorías, destacados, ofertas, taller y gomería (el pie lleva el mapa)
   tienda.html       catálogo: filtros por categoría, ofertas, orden, búsqueda
   checkout.html     datos, zona (calcula envío y mínimo), pago de muestra
   pedido.html       seguimiento: número + celular → recibido / preparando / en camino / entregado (se actualiza en vivo)
-  servicios.html    servicios del vehículo + formulario de consulta
   panel/index.html  panel de atrás (PIN por usuario)
   css/              tokens.css (Livo) · tokens-proyecto.css (paleta Ancap) · base.css · movil.css (sin media queries) · escritorio.css (≥768px)
                     · alturas.css (solo pantallas bajas, ≤660px de alto) · panel-movil.css · panel-escritorio.css
@@ -73,7 +70,7 @@ verlos sin JS, pasan a marcado fijo en cada archivo.
 
 ## Cómo funciona el borrador
 
-- **Todo vive en el navegador** (`localStorage`, clave `ag_v1`). Tienda y panel comparten datos: un pedido hecho en la tienda **aparece en el panel**
+- **Todo vive en el navegador** (`localStorage`, clave `ag_v6`). Tienda y panel comparten datos: un pedido hecho en la tienda **aparece en el panel**
   abierto en otra pestaña **del mismo navegador** (BroadcastChannel + evento `storage`) con aviso y sonido, y el cambio de estado se ve en el seguimiento.
   Entre aparatos distintos no se comparte nada: para eso hace falta la base real.
 - **Datos de ejemplo** (declarados en pantalla, en el pie): 87 productos de La Estrella con foto (precios, costos y stock inventados), 10 zonas de envío con costos
@@ -88,7 +85,7 @@ verlos sin JS, pasan a marcado fijo en cada archivo.
 ## PENDIENTES (para cerrar con la clienta)
 
 - **WhatsApp** (celular de 9 dígitos) e **Instagram**: se cargan en Panel → Ajustes y aparecen solos. Los celulares que aparecen en directorios vienen con 8 dígitos: no se usaron.
-- **Servicios sin confirmar:** gomería, lavadero, lubricentro.
+- **Servicios sin confirmar:** gomería, lavadero, lubricentro (hoy aparecen igual en el taller; sacarlos desde `SERVICIOS` en `js/datos.js` si la clienta no los ofrece).
 - **Zonas de envío reales** con costo, mínimo y monto de envío gratis (las 10 actuales son de ejemplo).
 - **Productos reales** de la estación (bebidas, snacks, lubricantes, accesorios) y sus fotos; los 87 actuales son de un almacén. Los productos nuevos sin foto muestran «Foto pendiente».
 - **Fotos reales** de la estación y del taller (las de muestra son de banco; la de la estación está recortada para que no se vea la marca de otra petrolera).
