@@ -1,7 +1,7 @@
 # Ancap Santa María — tienda online + panel de atrás
 
 Estación de servicio en **Av. Gral. José Garibaldi 1902, esquina José L. Terra (Goes, Montevideo)**, abierta las 24 horas.
-Es un **sistema**, no una web de presentación: una **tienda** de súper donde la gente compra y paga online con envío a domicilio,
+Es un **sistema**, no una web de presentación: una **tienda** de estación de servicio (lubricantes, accesorios, cafetería, bebidas, kiosco) donde la gente compra y paga online con envío a domicilio,
 un **taller y gomería** que se muestra como una categoría más de la tienda (con consulta por formulario), y un **panel de atrás** donde el negocio recibe y gestiona todo.
 Referencia de estructura (no copia): Parking Despegar, dos paneles sobre la misma base. La carpeta se llama `ancap/` (dirección: **livo.com.uy/ancap**; el proyecto se bautizó «Ancap Garibaldi»).
 El nombre en pantalla es **Ancap Santa María**, que es como figura en directorios.
@@ -63,7 +63,7 @@ ancap/
   css/              tokens.css (Livo) · tokens-proyecto.css (paleta Ancap) · base.css · movil.css (sin media queries) · escritorio.css (≥768px)
                     · alturas.css (solo pantallas bajas, ≤660px de alto)
                     · panel (misma arquitectura que el de La Estrella): panel-tokens.css (nombres de tokens de La Estrella mapeados a la paleta Ancap) · panel-base.css · panel-movil.css · panel-escritorio.css (≥768px)
-  js/               datos.js (datos y reglas, localStorage) · catalogo.js (87 productos) · tienda.js (tienda: arma encabezado, barra inferior, carrito y pie)
+  js/               datos.js (datos y reglas, localStorage) · catalogo.js (112 productos de estación) · tienda.js (tienda: arma encabezado, barra inferior, carrito y pie)
                     · ui.js (ventanas, avisos, gráficos, tablas que pasan a tarjetas en el celular) · panel.js (núcleo, menú, campana, ingreso con PIN, Inicio, Pedidos, Consultas)
                     · panel-gestion.js (Productos, Stock, Compras, Zonas, Ofertas, Clientes, Reportes, Equipo, Ajustes; arranca el panel con P.iniciar()) · iconos.js (sprite)
   img/              estacion.jpg, tienda.jpg, servicios/, productos/ (fotos de La Estrella), og-blanco.jpg, favicon.png · CREDITOS.md
@@ -74,10 +74,10 @@ verlos sin JS, pasan a marcado fijo en cada archivo.
 
 ## Cómo funciona el borrador
 
-- **Todo vive en el navegador** (`localStorage`, clave `ag_v6`). Tienda y panel comparten datos: un pedido hecho en la tienda **aparece en el panel**
+- **Todo vive en el navegador** (`localStorage`, clave `ag_v7`). Tienda y panel comparten datos: un pedido hecho en la tienda **aparece en el panel**
   abierto en otra pestaña **del mismo navegador** (BroadcastChannel + evento `storage`) con aviso y sonido, y el cambio de estado se ve en el seguimiento.
   Entre aparatos distintos no se comparte nada: para eso hace falta la base real.
-- **Datos de ejemplo** (declarados en pantalla, en el pie): 87 productos de La Estrella con foto (precios, costos y stock inventados), 10 zonas de envío con costos
+- **Datos de ejemplo** (declarados en pantalla, en el pie): 112 productos de estación con foto (bancos de imágenes libres) (precios, costos y stock inventados), 10 zonas de envío con costos
   inventados, ~14 días de pedidos y clientes de ejemplo, consultas, compras a proveedores. Los pedidos se generan **relativos a cuando se abre** por primera vez,
   así siempre hay nuevos, en preparación y en camino. «Ajustes → Volver a los datos de ejemplo» los restaura.
 - **Roles** (PIN de ejemplo, visibles en el ingreso del borrador): Administración `1234` (todo), Mostrador `1111` (pedidos, productos con precio/oferta/stock, clientes),
@@ -91,7 +91,7 @@ verlos sin JS, pasan a marcado fijo en cada archivo.
 - **WhatsApp** (celular de 9 dígitos) e **Instagram**: se cargan en Panel → Ajustes y aparecen solos. Los celulares que aparecen en directorios vienen con 8 dígitos: no se usaron.
 - **Servicios sin confirmar:** gomería, lavadero, lubricentro (hoy aparecen igual en el taller; sacarlos desde `SERVICIOS` en `js/datos.js` si la clienta no los ofrece).
 - **Zonas de envío reales** con costo, mínimo y monto de envío gratis (las 10 actuales son de ejemplo).
-- **Productos reales** de la estación (bebidas, snacks, lubricantes, accesorios) y sus fotos; los 87 actuales son de un almacén. Los productos nuevos sin foto muestran «Foto pendiente».
+- **Productos reales** de la estación y sus fotos: el catálogo actual (112) es de muestra, pensado como el de una estación (lubricantes, aditivos, accesorios y limpieza del auto, cafetería, kiosco, mate, gas y carbón, hielo, pilas) con fotos de bancos libres. Hay que reemplazarlo por el real. Los productos nuevos sin foto muestran «Foto pendiente».
 - **Fotos reales** de la estación y del taller (las de muestra son de banco; la de la estación está recortada para que no se vea la marca de otra petrolera).
 - **Medio de pago:** definir (Mercado Pago es lo más usado) y conectar. No hay formulario de tarjeta en el borrador a propósito.
 - **Nombres reales del equipo** (hoy «Administración», «Mostrador», «Taller») y PINs.
