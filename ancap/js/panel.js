@@ -263,7 +263,7 @@
       var puedeP = P.puede('pedidos'), puedeC = P.puede('consultas'), puedeS = P.puede('productos'), puedeR = P.puede('reportes');
       var tiles = [];
       if (puedeP) {
-        tiles.push(tile('#/ventas', 'receipt', 'Ventas de hoy', F.din(RH.total), RH.tickets + (RH.tickets === 1 ? ' pedido' : ' pedidos') + (RH.tickets ? ' · promedio ' + F.din(RH.promedio) : ''), 'Ver detalle', true));
+        tiles.push(tile('#/ventas', 'receipt', 'Ventas de hoy', F.din(RH.total), RH.tickets + (RH.tickets === 1 ? ' pedido' : ' pedidos') + (RH.tickets ? ' · promedio ' + F.din(RH.promedio) : '') + (puedeR ? '<span class="tile__gan"><span>Ganancia bruta</span><strong>' + F.din(RH.margen) + '</strong><small>' + P.pct(RH.margen, RH.total) + ' de lo vendido</small></span>' : ''), 'Ver detalle', true));
         tiles.push(tile('#/pedidos', 'shopping-bag', 'Pedidos', (AV.nuevos || AV.curso) ? '<span class="tile__estados">' + (AV.nuevos ? '<span class="est est--alerta"><strong>' + AV.nuevos + '</strong><small>Nuevos</small></span>' : '') + (AV.curso ? '<span class="est"><strong>' + AV.curso + '</strong><small>En curso</small></span>' : '') + '</span>' : '<span class="tile__ok">Todo al día</span>', '', 'Ver pedidos', false));
       }
       if (puedeC) {
