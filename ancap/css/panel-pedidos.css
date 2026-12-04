@@ -137,15 +137,6 @@
 .ped__pago-pill { padding: 6px 12px; border-radius: 999px; background: var(--ok); color: #fff; font-size: 12.5px; font-weight: 750; }
 .ped__pago--mp { background: var(--rosa-suave); }
 .ped__pago--mp .ped__pago-ic { color: var(--rosa); }
-.ped__pago--efectivo { background: var(--ped-nuevo-suave); box-shadow: inset 0 0 0 2px var(--ped-nuevo); }
-.ped__pago--efectivo .ped__pago-ic { background: var(--ped-nuevo); color: #fff; }
-.ped__pago--efectivo .ped__pago-t strong { font-size: 18px; letter-spacing: -.02em; color: var(--ped-nuevo-texto); }
-.ped__pago--efectivo .ped__pago-t small { color: var(--ped-nuevo-texto); }
-.ped__pago--efectivo .ped__pago-pill { background: var(--ped-nuevo); color: var(--tinta); }
-.ped__pago--efectivo.ok { background: var(--ok-suave); box-shadow: none; }
-.ped__pago--efectivo.ok .ped__pago-ic { background: #fff; color: var(--ok); }
-.ped__pago--efectivo.ok .ped__pago-t strong, .ped__pago--efectivo.ok .ped__pago-t small { color: var(--ok-texto); }
-.ped__pago--efectivo.ok .ped__pago-pill { background: var(--ok); color: #fff; }
 
 .ped__tot { display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 8px; margin: 0; padding: 14px 16px 4px; }
 .ped__tot div { display: grid; gap: 1px; }
@@ -207,7 +198,7 @@
 .kpis--ventas .kpi--error .kpi__sub { color: var(--error-texto); }
 .vb-lista { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 14px; }
 .vb { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: end; --vc: var(--acento); }
-.vb--mercadopago { --vc: var(--rosa); } .vb--efectivo { --vc: var(--ped-nuevo); }
+.vb--mercadopago { --vc: var(--rosa); }
 .vb__t { display: inline-flex; align-items: center; gap: 8px; font-size: 14.5px; font-weight: 650; }
 .vb__t .icon { width: 19px; height: 19px; color: var(--vc); }
 .vb__n { grid-row: 1; grid-column: 2; text-align: right; font-size: 16px; font-weight: 750; font-variant-numeric: tabular-nums; }
@@ -217,7 +208,6 @@
 .pago-celda { display: inline-flex; align-items: center; gap: 9px; }
 .pago-celda .icon { width: 20px; height: 20px; flex-shrink: 0; color: var(--acento); }
 .pago-celda--mercadopago .icon { color: var(--rosa); }
-.pago-celda--efectivo .icon { color: var(--ped-nuevo); }
 .pago-celda small { display: block; color: var(--texto-suave); font-size: 12.5px; }
 
 @media (prefers-reduced-motion: reduce) {

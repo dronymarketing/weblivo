@@ -20,7 +20,7 @@
   function cuando(p, estado) { var h = p.historial.filter(function (x) { return x.estado === estado; })[0]; return h ? h.ts : null; }
   function hhmm(ts) { return F.hora(ts); }
   function mmss(ms) { ms = Math.max(0, ms); var s = Math.floor(ms / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
-  var BADGE_MEDIO = { mercadopago: 'credit-card', tarjeta: 'credit-card', efectivo: 'money' };
+  var BADGE_MEDIO = { mercadopago: 'credit-card', tarjeta: 'credit-card' };
 
   /* Cuenta regresiva (o de espera) de cada pedido. k: esp = espera sin aceptar · prep = hasta que esté listo · ruta = hasta que llega */
   function calcTiempo(k, t) {
@@ -73,17 +73,11 @@
     return '<ul class="ped__items">' + ver.map(filaItem).join('') + '</ul>' +
       (mas.length ? '<details class="ped__mas"><summary>Ver ' + mas.length + (mas.length === 1 ? ' producto más' : ' productos más') + '</summary><ul class="ped__items">' + mas.map(filaItem).join('') + '</ul></details>' : '');
   }
-  /* El recuadro más importante para el repartidor: cobra o no cobra */
+  /* Cómo pagó el cliente (toda la compra es web, siempre pago online) */
   function bloquePago(p) {
     var g = pagoDe(p), tot = F.din(p.total), icono = ico(BADGE_MEDIO[g.medio] || 'credit-card');
     var tit, sub, cls, pill;
-    if (g.medio === 'efectivo') {
-      if (g.estado === 'pagado') { cls = 'efectivo ok'; tit = 'Efectivo'; sub = 'Cobrado al entregar'; pill = 'Cobrado'; }
-      else {
-        cls = 'efectivo'; tit = 'Cobrar ' + tot; pill = 'Efectivo';
-        var paga = g.paga && g.paga > p.total ? g.paga : 0; sub = paga ? 'Paga con ' + F.din(paga) + ' · vuelto <b>' + F.din(paga - p.total) + '</b>' : 'En la puerta · paga justo';
-      }
-    } else if (g.medio === 'tarjeta') { cls = 'tarjeta ok'; tit = 'Tarjeta'; sub = esc(g.detalle || 'Tarjeta'); pill = 'Pagado'; }
+    if (g.medio === 'tarjeta') { cls = 'tarjeta ok'; tit = 'Tarjeta'; sub = esc(g.detalle || 'Tarjeta'); pill = 'Pagado'; }
     else { cls = 'mp ok'; tit = 'Mercado Pago'; sub = 'No cobrar nada al cliente'; pill = 'Pagado'; }
     return '<div class="ped__pago ped__pago--' + cls + '"><span class="ped__pago-ic">' + icono + '</span><div class="ped__pago-t"><strong>' + tit + '</strong><small>' + sub + '</small></div><span class="ped__pago-pill">' + pill + '</span></div>';
   }
@@ -225,14 +219,14 @@
         mapaPedido(p, 2.3) +
         '<section class="det-sec det-sec--c"><h3>Cliente y domicilio</h3>' + bloqueCliente(p, true) + '</section>' +
         '<section class="det-sec"><h3>Productos</h3>' + bloqueItems(p, true) + bloqueTotales(p) + (p.mayor18 ? '<div class="nota nota--alerta">' + ico('warning-circle') + '<span>Lleva bebidas alcohólicas: el cliente confirmó que es mayor de 18. Pedile la cédula al entregar.</span></div>' : '') + '</section>' +
-        '<section class="det-sec"><h3>Pago</h3>' + bloquePago(p) + '<p class="suave" style="font-size:13.5px;margin-top:8px">' + (g.medio === 'efectivo' ? 'El pago en efectivo se cobra en la puerta.' : 'Pago de muestra: no se cobró ningún importe real.') + '</p></section>' +
+        '<section class="det-sec"><h3>Pago</h3>' + bloquePago(p) + '<p class="suave" style="font-size:13.5px;margin-top:8px">Pago de muestra: no se cobró ningún importe real.</p></section>' +
         '<section class="det-sec"><h3>Historial</h3><ul class="hist">' + p.historial.map(function (x) { return '<li><span>' + A.ESTADO_TXT[x.estado] + (x.motivo ? ' · ' + esc(x.motivo) : '') + '</span><small>' + A.fecha(x.ts) + ' · ' + esc(x.quien) + '</small></li>'; }).join('') + '</ul></section>'
     });
   };
 
   /* ============================ VENTAS (listado y control) ============================ */
   var ESTADOS_V = [['', 'Todos'], ['entregado', 'Entregados'], ['curso', 'En curso'], ['cancelado', 'Cancelados']];
-  var MEDIOS_V = [['', 'Todos los pagos'], ['mercadopago', 'Mercado Pago'], ['tarjeta', 'Tarjeta'], ['efectivo', 'Efectivo']];
+  var MEDIOS_V = [['', 'Todos los pagos'], ['mercadopago', 'Mercado Pago'], ['tarjeta', 'Tarjeta']];
   P.rutas.ventas = {
     titulo: 'Ventas',
     entrar: function () {
@@ -253,21 +247,21 @@
     },
     pintar: function () {
       var l = P.rutas.ventas.lista(), val = l.filter(function (p) { return p.estado !== 'cancelado'; }), tot = val.reduce(function (a, p) { return a + p.total; }, 0);
-      var canc = l.filter(function (p) { return p.estado === 'cancelado'; }), cobrar = val.filter(function (p) { return pagoDe(p).medio === 'efectivo' && pagoDe(p).estado !== 'pagado'; });
-      var por = { mercadopago: [0, 0], tarjeta: [0, 0], efectivo: [0, 0] }; val.forEach(function (p) { var m = por[pagoDe(p).medio]; if (m) { m[0] += p.total; m[1]++; } });
-      var barras = ['mercadopago', 'tarjeta', 'efectivo'].map(function (k) {
+      var canc = l.filter(function (p) { return p.estado === 'cancelado'; }), envios = val.reduce(function (a, p) { return a + (p.envio || 0); }, 0), conEnvio = val.filter(function (p) { return p.envio > 0; }).length;
+      var por = { mercadopago: [0, 0], tarjeta: [0, 0] }; val.forEach(function (p) { var m = por[pagoDe(p).medio]; if (m) { m[0] += p.total; m[1]++; } });
+      var barras = ['mercadopago', 'tarjeta'].map(function (k) {
         var pc = tot ? Math.round(por[k][0] * 100 / tot) : 0;
         return '<li class="vb vb--' + k + '"><span class="vb__t">' + ico(BADGE_MEDIO[k]) + A.MEDIOS[k] + '</span><span class="vb__b"><i style="width:' + pc + '%"></i></span><span class="vb__n">' + F.din(por[k][0]) + '<small>' + pc + ' % · ' + por[k][1] + (por[k][1] === 1 ? ' pedido' : ' pedidos') + '</small></span></li>';
       }).join('');
       P.zona('<div class="kpis kpis--ventas">' +
         '<div class="kpi kpi--grande"><div class="kpi__rotulo">Vendido</div><div class="kpi__valor">' + F.din(tot) + '</div><div class="kpi__sub">' + val.length + (val.length === 1 ? ' pedido' : ' pedidos') + ' · ticket promedio ' + (val.length ? F.din(Math.round(tot / val.length)) : '—') + '</div></div>' +
-        '<div class="kpi"><div class="kpi__rotulo">Efectivo por cobrar</div><div class="kpi__valor">' + F.din(cobrar.reduce(function (a, p) { return a + p.total; }, 0)) + '</div><div class="kpi__sub">' + cobrar.length + (cobrar.length === 1 ? ' pedido en la calle' : ' pedidos en la calle') + '</div></div>' +
+        '<div class="kpi"><div class="kpi__rotulo">Envíos cobrados</div><div class="kpi__valor">' + F.din(envios) + '</div><div class="kpi__sub">' + conEnvio + (conEnvio === 1 ? ' pedido con envío' : ' pedidos con envío') + '</div></div>' +
         '<div class="kpi' + (canc.length ? ' kpi--error' : '') + '"><div class="kpi__rotulo">Cancelados</div><div class="kpi__valor">' + canc.length + '</div><div class="kpi__sub">' + F.din(canc.reduce(function (a, p) { return a + p.total; }, 0)) + ' sin vender</div></div>' +
         '<div class="kpi kpi--pagos"><div class="kpi__rotulo">Cómo pagaron</div><ul class="vb-lista">' + barras + '</ul></div></div>' +
         P.tabla([
           { t: 'Pedido', c: 't-titulo', f: function (p) { return '#' + p.num + '<small>' + F.fechaCorta(p.ts) + ' · ' + hhmm(p.ts) + '</small>'; } },
           { t: 'Cliente', f: function (p) { return esc(p.cliente.nombre) + '<small>' + esc(p.cliente.zonaNombre) + ' · ' + esc(p.cliente.direccion) + '</small>'; } },
-          { t: 'Pago', f: function (p) { var g = pagoDe(p); return '<span class="pago-celda pago-celda--' + g.medio + '">' + ico(BADGE_MEDIO[g.medio]) + '<span>' + esc(A.MEDIOS[g.medio]) + '<small>' + (g.estado === 'pagado' ? 'Pagado' : 'Por cobrar') + '</small></span></span>'; } },
+          { t: 'Pago', f: function (p) { var g = pagoDe(p); return '<span class="pago-celda pago-celda--' + g.medio + '">' + ico(BADGE_MEDIO[g.medio]) + '<span>' + esc(A.MEDIOS[g.medio]) + '<small>' + 'Pagado' + '</small></span></span>'; } },
           { t: 'Productos', f: function (p) { return p.items.length + (p.items.length === 1 ? ' producto' : ' productos') + (p.mayor18 ? ' <span class="badge">+18</span>' : ''); } },
           { t: 'Total', c: 't-derecha', f: function (p) { return p.estado === 'cancelado' ? '<s class="suave">' + F.din(p.total) + '</s>' : F.din(p.total); } },
           { t: 'Estado', f: function (p) { return P.badgePedido(p.estado); } },

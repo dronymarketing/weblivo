@@ -8,7 +8,7 @@
    ============================================================ */
 (function () {
   'use strict';
-  var KEY = 'ag_v8', KCART = 'ag_carrito_v1', KSES = 'ag_sesion_v1';
+  var KEY = 'ag_v9', KCART = 'ag_carrito_v1', KSES = 'ag_sesion_v1';
   var TZ = 'America/Montevideo';
   var CAT = window.AG_CATALOGO || { cats: [], prov: [], prods: [] };
 
@@ -82,7 +82,7 @@
   }
   /* km por calle (la recta por 1,3) y minutos en moto (unos 22 km/h con paradas) */
   function trayecto(a, b) { var km = Math.round(distKm(a, b) * 1.3 * 10) / 10; return { km: km, min: Math.max(4, Math.round(km / 22 * 60) + 2) }; }
-  var MEDIOS = { mercadopago: 'Mercado Pago', tarjeta: 'Tarjeta', efectivo: 'Efectivo' };
+  var MEDIOS = { mercadopago: 'Mercado Pago', tarjeta: 'Tarjeta' };
   var NOMBRES = ['Lucía', 'Martín', 'Camila', 'Santiago', 'Valentina', 'Joaquín', 'Florencia', 'Matías', 'Sofía', 'Agustín', 'Carolina', 'Diego', 'Natalia', 'Gonzalo', 'Paula', 'Federico'];
   var APELLIDOS = ['Rodríguez', 'Pereira', 'González', 'Techera', 'Silva', 'Martínez', 'Cabrera', 'Fernández', 'Núñez', 'Píriz', 'Acosta', 'Olivera'];
   var REFS = ['', '', '', 'Tocar timbre 2 veces', 'Portón negro, apto 3', 'Llamar al llegar', 'Casa de rejas verdes', 'Dejar con el portero', 'Sin bolsa, por favor'];
@@ -93,7 +93,7 @@
     var rnd = mulberry32(26112026);
     var ahora = Date.now(), H = 3600000, D = 24 * H;
     var E = {
-      version: 8, sembrado: ahora,
+      version: 9, sembrado: ahora,
       negocio: {
         nombre: 'Ancap Santa María', direccion: 'Av. Gral. José Garibaldi 1902, esq. José L. Terra', barrio: 'Goes, Montevideo',
         horario: 'Abierto las 24 horas, todos los días', telefono: '2203 4196', telefonoLink: '+59822034196',
@@ -155,9 +155,8 @@
         var env = sub >= z.gratisDesde ? 0 : z.costo;
         n++;
         var total = sub + env, md = rnd(), pago;
-        if (md < .55) pago = { medio: 'mercadopago', estado: 'pagado' };
-        else if (md < .75) pago = { medio: 'tarjeta', estado: 'pagado', detalle: ['Visa', 'Mastercard', 'OCA'][Math.floor(rnd() * 3)] + ' •••• ' + (1000 + Math.floor(rnd() * 9000)) };
-        else pago = { medio: 'efectivo', estado: 'pendiente', paga: [500, 1000, 2000, 5000].filter(function (b) { return b >= total; })[0] || Math.ceil(total / 1000) * 1000 };
+        if (md < .7) pago = { medio: 'mercadopago', estado: 'pagado' };
+        else pago = { medio: 'tarjeta', estado: 'pagado', detalle: ['Visa', 'Mastercard', 'OCA'][Math.floor(rnd() * 3)] + ' •••• ' + (1000 + Math.floor(rnd() * 9000)) };
         var ped = { id: 'ped' + n, num: 1000 + n, ts: ts, cliente: { nombre: cl.nombre, tel: cl.tel, direccion: cl.direccion, referencia: REFS[Math.floor(rnd() * REFS.length)], zona: z.id, zonaNombre: z.nombre },
           items: items, subtotal: sub, envio: env, total: total, pago: pago, estado: 'entregado', nota: '', historial: [] };
         ped.cliente.lat = ubicar(z, cl.direccion).lat; ped.cliente.lng = ubicar(z, cl.direccion).lng;
@@ -170,7 +169,7 @@
         ped.historial = [{ estado: 'nuevo', ts: ts, quien: 'Cliente' }];
         if (ped.estado !== 'nuevo' && ped.estado !== 'cancelado') { ped.prep = prep; ped.aceptado = ts + 2 * 60000; ped.historial.push({ estado: 'preparando', ts: ts + 2 * 60000, quien: 'Mostrador' }); }
         if (ped.estado === 'en_camino' || ped.estado === 'entregado') ped.historial.push({ estado: 'en_camino', ts: ts + (2 + prep) * 60000, quien: 'Mostrador' });
-        if (ped.estado === 'entregado') { ped.historial.push({ estado: 'entregado', ts: ts + (2 + prep + viaje) * 60000, quien: 'Mostrador' }); if (pago.medio === 'efectivo') pago.estado = 'pagado'; }
+        if (ped.estado === 'entregado') { ped.historial.push({ estado: 'entregado', ts: ts + (2 + prep + viaje) * 60000, quien: 'Mostrador' }); }
         if (ped.estado === 'cancelado') { ped.historial.push({ estado: 'cancelado', ts: ts + 6 * 60000, quien: 'Administración', motivo: 'Producto sin stock' }); }
         E.pedidos.push(ped);
       }
@@ -205,14 +204,14 @@
   var E = null, subs = [], canal = null, emitiendo = false;
   function cargar() {
     try { E = JSON.parse(localStorage.getItem(KEY)); } catch (e) { E = null; }
-    if (!E || E.version !== 8) { E = sembrar(); guardar(true); }
+    if (!E || E.version !== 9) { E = sembrar(); guardar(true); }
   }
   function guardar(silencioso) {
     try { localStorage.setItem(KEY, JSON.stringify(E)); } catch (e) { /* sin espacio o bloqueado: sigue en memoria */ }
     if (!silencioso) { try { if (canal) canal.postMessage({ t: 'cambio' }); } catch (e2) { } avisar('local'); }
   }
   function avisar(origen) { subs.forEach(function (f) { try { f(origen); } catch (e) { } }); }
-  function recargar() { try { var n = JSON.parse(localStorage.getItem(KEY)); if (n && n.version === 8) E = n; } catch (e) { } }
+  function recargar() { try { var n = JSON.parse(localStorage.getItem(KEY)); if (n && n.version === 9) E = n; } catch (e) { } }
   try { canal = new BroadcastChannel('ag-cambios'); canal.onmessage = function () { recargar(); avisar('otra'); }; } catch (e) { canal = null; }
   window.addEventListener('storage', function (ev) { if (ev.key === KEY) { recargar(); avisar('otra'); } else if (ev.key === KCART) avisar('carrito'); });
 
@@ -289,14 +288,13 @@
     var sub = lineas.reduce(function (a, l) { return a + l.subtotal; }, 0);
     if (sub < z.minimo) return { ok: false, error: 'El pedido mínimo para ' + z.nombre + ' es ' + pesos(z.minimo) + '.' };
     var env = z.gratisDesde > 0 && sub >= z.gratisDesde ? 0 : z.costo;
-    var total = sub + env, efectivo = d.medio === 'efectivo', paga = efectivo ? Math.round(Number(String(d.paga || '').replace(/\./g, '').replace(',', '.')) || 0) : 0;
-    if (efectivo && paga && paga < total) return { ok: false, campos: { paga: 'Con ese billete no alcanza: el total es ' + pesos(total) + '.' }, error: 'Revisá los datos marcados.' };
+    var total = sub + env;
     var ahora = Date.now(), u = ubicar(z, dir);
     E.contador.pedido++;
     var ped = { id: uid('ped'), num: E.contador.pedido, ts: ahora,
       cliente: { nombre: nombre, tel: tel, direccion: dir, referencia: String(d.referencia || '').trim(), zona: z.id, zonaNombre: z.nombre, lat: u.lat, lng: u.lng },
       items: lineas.map(function (l) { return { id: l.p.id, nombre: l.p.nombre, unidad: l.p.unidad, cant: l.cant, precio: l.precio, subtotal: l.subtotal }; }),
-      subtotal: sub, envio: env, total: total, pago: efectivo ? { medio: 'efectivo', estado: 'pendiente', paga: paga || total } : { medio: 'mercadopago', estado: 'pagado' }, estado: 'nuevo', nota: '', mayor18: hayAlcohol,
+      subtotal: sub, envio: env, total: total, pago: { medio: 'mercadopago', estado: 'pagado' }, estado: 'nuevo', nota: '', mayor18: hayAlcohol,
       historial: [{ estado: 'nuevo', ts: ahora, quien: 'Cliente' }] };
     lineas.forEach(function (l) {
       var antes = nivelStock(l.p); l.p.stock = Math.round((l.p.stock - l.cant) * 1000) / 1000;
@@ -354,7 +352,6 @@
     var ahora = Date.now(), h = { estado: estado, ts: ahora, quien: quien };
     if (extra.motivo) h.motivo = String(extra.motivo);
     if (estado === 'preparando') { p.aceptado = ahora; p.prep = Math.max(5, Math.round(Number(extra.prep) || 25)); }
-    if (estado === 'entregado' && p.pago && p.pago.medio === 'efectivo') p.pago.estado = 'pagado';
     p.estado = estado; p.historial.push(h);
     if (estado === 'cancelado') aviso('cancelado', 'Pedido #' + p.num + ' cancelado por ' + quien + (extra.motivo ? ' (' + extra.motivo + ')' : '') + '.');
     reg(quien, 'Pedido #' + p.num + ' pasó a «' + ESTADO_TXT[estado] + '»'); guardar(); return p;

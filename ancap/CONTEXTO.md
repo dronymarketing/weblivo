@@ -74,7 +74,7 @@ verlos sin JS, pasan a marcado fijo en cada archivo.
 
 ## Cómo funciona el borrador
 
-- **Todo vive en el navegador** (`localStorage`, clave `ag_v8`). Tienda y panel comparten datos: un pedido hecho en la tienda **aparece en el panel**
+- **Todo vive en el navegador** (`localStorage`, clave `ag_v9`). Tienda y panel comparten datos: un pedido hecho en la tienda **aparece en el panel**
   abierto en otra pestaña **del mismo navegador** (BroadcastChannel + evento `storage`) con aviso y sonido, y el cambio de estado se ve en el seguimiento.
   Entre aparatos distintos no se comparte nada: para eso hace falta la base real.
 - **Datos de ejemplo** (declarados en pantalla, en el pie): 112 productos de estación con foto (bancos de imágenes libres) (precios, costos y stock inventados), 10 zonas de envío con costos
@@ -115,12 +115,12 @@ aviso en vivo en el panel; permisos por rol; sin JavaScript y con «reducir movi
 ## Pedidos (tablero en vivo) y Ventas
 - **Pedidos** (`js/panel-pedidos.js`, `css/panel-pedidos*.css`) es un tablero al estilo de las apps de delivery: columnas *Nuevos · En preparación · En camino · Listos hoy*
   (en celular y tablet son pestañas con contador). Cada tarjeta muestra hora, cuenta regresiva (espera / listo en / llega en), **mapa del domicilio**, cliente con
-  botones de llamar, WhatsApp y cómo llegar, productos con foto, **recuadro de pago** (Mercado Pago, tarjeta o efectivo con «cobrar $X» y vuelto), totales y el botón del paso
+  botones de llamar, WhatsApp y cómo llegar, productos con foto, **recuadro de pago** (Mercado Pago o tarjeta, siempre pagado online), totales y el botón del paso
   siguiente: elegir 15/25/35/45 min → *Aceptar* → *Listo · sale a reparto* → *Marcar entregado*. *Rechazar* pide un motivo. El interruptor de arriba **pausa la tienda**
   (el checkout avisa que no se toman pedidos). Un aviso naranja con campana indica los pedidos nuevos sin aceptar.
-- **Ventas** es el listado de todo lo vendido (antes era Pedidos): rango (hoy/ayer/7/30 días/mes), estado, forma de pago y búsqueda; indicadores de lo vendido, efectivo por cobrar,
+- **Ventas** es el listado de todo lo vendido (antes era Pedidos): rango (hoy/ayer/7/30 días/mes), estado, forma de pago y búsqueda; indicadores de lo vendido, envíos cobrados,
   cancelados y reparto por forma de pago; descarga CSV; «Ver» abre el detalle con mapa e historial.
-- **Pago:** el checkout deja elegir *Pagar online* (de muestra, no cobra) o *Efectivo al recibir* (con cuánto paga). Cada pedido guarda `pago: {medio, estado, detalle?, paga?}`.
+- **Pago:** **solo compra web, sin efectivo** (decisión provisoria hasta hablar con el cliente: si quisiera efectivo al recibir, habría que sumar la opción en el checkout, `crearPedido` y el recuadro de pago del tablero). El checkout muestra Mercado Pago de muestra. Cada pedido guarda `pago: {medio, estado, detalle?}`.
 - **Mapa** (`UI.mapa`): sin librerías; arma un mosaico de OpenStreetMap con el local, el domicilio, el recorrido en «L» y la moto en los pedidos en camino.
   **Las coordenadas del domicilio son estimadas** (centro del barrio + variación fija por dirección) porque no hay servicio de direcciones; las losetas de OpenStreetMap
   son solo para la muestra: en producción hay que usar un proveedor con contrato (o Google Maps/Mapbox) y geocodificar la dirección.

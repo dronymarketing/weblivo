@@ -22,7 +22,7 @@
 .kpis--ventas .kpi--pagos { grid-column: 1 / -1; }
 .kpis--ventas .kpi--grande .kpi__valor { font-size: 52px; }
 .filtros__fila--rueda { flex-wrap: wrap; overflow: visible; margin-inline: 0; padding-inline: 0; }
-.filtros__fila .entrada { width: 280px; }
+.filtros__fila .entrada, .filtros .filtros__fila .entrada { width: 280px; flex: 0 0 280px; }
 
 @media (min-width: 1100px) {
   .tabs-ped { display: none; }

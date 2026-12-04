@@ -385,15 +385,3 @@ tbody th { font-weight: 650; }
 .sheet--ancha .fila3 .campo:first-child { grid-column: 1 / -1; }
 .sheet__cuerpo .checks { grid-template-columns: 1fr; }
 .sheet__cuerpo textarea { min-height: 76px; height: 76px; }
-
-/* medios de pago del checkout */
-.medios { display: grid; gap: 10px; }
-.medio { display: block; cursor: pointer; }
-.medio input { position: absolute; opacity: 0; pointer-events: none; }
-.medio__c { display: flex; gap: 12px; padding: 14px 16px; border: 2px solid var(--linea); border-radius: var(--radio-g); background: var(--fondo); transition: border-color .15s, background .15s; }
-.medio__c .icon { color: var(--azul); margin-top: 2px; flex-shrink: 0; }
-.medio__c strong { display: block; font-size: 16px; color: var(--texto); }
-.medio__c small { display: block; margin-top: 3px; font-size: 13.5px; line-height: 1.4; color: var(--texto-suave); }
-.medio input:checked + .medio__c { border-color: var(--azul); background: var(--azul-claro); }
-.medio input:focus-visible + .medio__c { outline: 3px solid var(--celeste); outline-offset: 2px; }
-#campo-paga { margin-top: 12px; }
