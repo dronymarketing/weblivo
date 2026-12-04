@@ -263,7 +263,7 @@
       var puedeP = P.puede('pedidos'), puedeC = P.puede('consultas'), puedeS = P.puede('productos'), puedeR = P.puede('reportes');
       var tiles = [];
       if (puedeP) {
-        tiles.push(tile('#/ventas', 'receipt', 'Ventas de hoy', F.din(RH.total), RH.tickets + (RH.tickets === 1 ? ' pedido' : ' pedidos') + (RH.tickets ? ' · promedio ' + F.din(RH.promedio) : '') + (puedeR ? '<span class="tile__gan">Ganancia bruta <strong>' + F.din(RH.margen) + '</strong> · ' + P.pct(RH.margen, RH.total) + '</span>' : ''), 'Ver detalle', true));
+        tiles.push(tile('#/ventas', 'receipt', 'Ventas de hoy', F.din(RH.total), RH.tickets + (RH.tickets === 1 ? ' pedido' : ' pedidos') + (puedeR ? '<span class="tile__gan">Ganancia bruta <strong>' + F.din(RH.margen) + '</strong> · ' + P.pct(RH.margen, RH.total) + '</span>' : ''), 'Ver detalle', true));
         tiles.push(tile('#/pedidos', 'shopping-bag', 'Pedidos', (AV.nuevos || AV.curso) ? '<span class="tile__estados">' + (AV.nuevos ? '<span class="est est--alerta"><strong>' + AV.nuevos + '</strong><small>Nuevos</small></span>' : '') + (AV.curso ? '<span class="est"><strong>' + AV.curso + '</strong><small>En curso</small></span>' : '') + '</span>' : '<span class="tile__ok">Todo al día</span>', '', 'Ver pedidos', false));
       }
       if (puedeC) {
@@ -285,10 +285,10 @@
           '<div class="panel__cifras"><div><span class="cifra">' + F.din(tot) + '</span><span class="cifra-sub">vendido · ' + R7.tickets + ' pedidos</span></div>' +
           '<div class="panel__ref"><div class="leyenda-linea"><span><i style="background:var(--serie-1)"></i>Ventas</span><span><i style="background:var(--serie-2)"></i>Ganancia bruta</span></div>' + P.tablaDatos(etq.map(function (e, i) { return { etq: e, tip: tips[i], v: v[i] }; }), true) + '</div></div>' +
           '<div class="grafico grafico--llenar" id="g-ventas"></div>' +
-          '<div class="mini-kpis"><div class="mini-kpi"><span class="mini-kpi__ic" style="--c:var(--serie-1)">' + ico('shopping-bag') + '</span><div><small>Pedidos</small><strong>' + R7.tickets + '</strong></div></div>' +
+          '<div class="mini-kpis mini-kpis--3"><div class="mini-kpi"><span class="mini-kpi__ic" style="--c:var(--serie-1)">' + ico('shopping-bag') + '</span><div><small>Pedidos</small><strong>' + R7.tickets + '</strong></div></div>' +
           '<div class="mini-kpi"><span class="mini-kpi__ic" style="--c:var(--serie-2)">' + ico('money') + '</span><div><small>Ganancia bruta</small><strong>' + F.din(R7.margen) + '</strong></div></div>' +
           '<div class="mini-kpi"><span class="mini-kpi__ic" style="--c:var(--rosa)">' + ico('motorcycle') + '</span><div><small>Envíos cobrados</small><strong>' + F.din(R7.envios) + '</strong></div></div>' +
-          '<div class="mini-kpi"><span class="mini-kpi__ic" style="--c:var(--apagado)">' + ico('receipt') + '</span><div><small>Ticket promedio</small><strong>' + F.din(R7.promedio) + '</strong></div></div></div></section>');
+          '</div></section>');
       }
       if (puedeP) {
         var ult = E.pedidos.slice().sort(function (a, b) { return b.ts - a.ts; }).slice(0, 6);

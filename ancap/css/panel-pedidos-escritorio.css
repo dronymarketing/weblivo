@@ -40,3 +40,5 @@
 .pausa__t small { display: block; }
 .pausa--si .pausa__sw i { left: 3px; }
 .tabla tbody tr.fila-abre:hover { background: var(--superficie-2); }
+.mini-kpis--3 { grid-template-columns: repeat(3, 1fr); }
+.mini-kpis--3 .mini-kpi:last-child { grid-column: auto; }
