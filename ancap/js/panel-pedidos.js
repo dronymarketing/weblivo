@@ -171,6 +171,19 @@
     if (!nuevo) return hacer();
     UI.confirmar('Pausar los pedidos', 'La tienda va a mostrar que no está tomando pedidos hasta que la reanudes. Los pedidos que ya entraron siguen igual.', { ok: 'Pausar', cancelar: 'Seguir recibiendo', peligro: true }).then(function (si) { if (si) hacer(); });
   };
+  var MOTIVOS = ['No tenemos algún producto', 'El cliente pidió cancelar', 'No se pudo entregar', 'Dirección incorrecta', 'Otro motivo'];
+  P.rechazar = function (id) {
+    var p = pedido(id); if (!p) return;
+    UI.modal({
+      titulo: 'Cancelar el pedido #' + p.num, cuerpo: '<p class="suave" style="margin-bottom:12px">El pedido ya está pagado: si lo cancelás, hay que devolverle el dinero al cliente. El stock vuelve a la tienda y queda anotado a tu nombre.</p><div class="motivos">' +
+        MOTIVOS.map(function (m, i) { return '<label class="motivo"><input type="radio" name="motivo" value="' + esc(m) + '"' + (i === 0 ? ' checked' : '') + '><span>' + esc(m) + '</span></label>'; }).join('') + '</div>',
+      acciones: [{ texto: 'Volver', clase: 'btn--linea' }, { texto: 'Cancelar pedido', clase: 'btn--peligro', cerrar: false, accion: function (ctl) {
+        var m = (ctl.$('input[name=motivo]:checked') || {}).value || 'Otro motivo';
+        UI.hacer(function () { return A.cambiarEstado(id, 'cancelado', P.quien(), { motivo: m }); }, 'Pedido #' + p.num + ' cancelado.'); ctl.cerrar(); P.refrescar(); return false;
+      } }]
+    });
+  };
+
   /* Recibido, en preparación, en camino, entregado: hora de cada paso y cuánto tardó */
   function tiemposPedido(p) {
     function min(a, b) { return Math.max(1, Math.round((b - a) / MIN)); }
@@ -190,6 +203,7 @@
     var sig = { nuevo: ['preparando', 'Empezar a preparar'], preparando: ['en_camino', 'Sale a reparto'], en_camino: ['entregado', 'Marcar entregado'] }[p.estado];
     var acc = [{ texto: 'Cerrar', clase: 'btn--linea' }];
     if (sig) acc.push({ texto: sig[1], clase: 'btn--tinta', cerrar: false, accion: function (ctl) { ctl.cerrar(); P.acciones.avanzar(p.id); return false; } });
+    if (p.estado !== 'cancelado' && p.estado !== 'entregado') acc.unshift({ texto: 'Cancelar pedido', clase: 'btn--peligro', cerrar: false, accion: function (ctl) { ctl.cerrar(); P.rechazar(p.id); return false; } });
     var g = pagoDe(p);
     UI.modal({
       titulo: 'Pedido #' + p.num, ancha: true, acciones: acc,
@@ -204,7 +218,7 @@
   };
 
   /* ============================ VENTAS (listado y control) ============================ */
-  var ESTADOS_V = [['', 'Todos'], ['entregado', 'Entregados'], ['curso', 'En curso']];
+  var ESTADOS_V = [['', 'Todos'], ['entregado', 'Entregados'], ['curso', 'En curso'], ['cancelado', 'Cancelados']];
   var MEDIOS_V = [['', 'Todos los pagos'], ['mercadopago', 'Mercado Pago'], ['tarjeta', 'Tarjeta']];
   /* Ganancia bruta = lo vendido (sin el envío) menos lo que cuestan los productos */
   function gananciaDe(lista) {
@@ -225,14 +239,14 @@
       var S = P.est('ventas'), r = P.rango(S.rango || '7'), q = P.norm(S.q).trim().replace(/^#/, '');
       return A.get().pedidos.filter(function (p) {
         if (p.ts < r[0] || p.ts >= r[1]) return false;
-        if (S.est === 'curso' ? p.estado === 'entregado' : (S.est && p.estado !== S.est)) return false;
+        if (S.est === 'curso' ? (p.estado === 'entregado' || p.estado === 'cancelado') : (S.est && p.estado !== S.est)) return false;
         if (S.medio && pagoDe(p).medio !== S.medio) return false;
         return !q || String(p.num).indexOf(q) >= 0 || P.norm(p.cliente.nombre).indexOf(q) >= 0;
       }).sort(function (a, b) { return b.ts - a.ts; });
     },
     pintar: function () {
-      var l = P.rutas.ventas.lista(), val = l, tot = val.reduce(function (a, p) { return a + p.total; }, 0);
-      var envios = val.reduce(function (a, p) { return a + (p.envio || 0); }, 0), conEnvio = val.filter(function (p) { return p.envio > 0; }).length;
+      var l = P.rutas.ventas.lista(), val = l.filter(function (p) { return p.estado !== 'cancelado'; }), tot = val.reduce(function (a, p) { return a + p.total; }, 0);
+      var canc = l.filter(function (p) { return p.estado === 'cancelado'; }), envios = val.reduce(function (a, p) { return a + (p.envio || 0); }, 0), conEnvio = val.filter(function (p) { return p.envio > 0; }).length;
       var ganancia = P.puede('reportes') ? gananciaDe(val) : 0;
       var por = { mercadopago: [0, 0], tarjeta: [0, 0] }; val.forEach(function (p) { var m = por[pagoDe(p).medio]; if (m) { m[0] += p.total; m[1]++; } });
       var barras = ['mercadopago', 'tarjeta'].map(function (k) {
@@ -241,19 +255,19 @@
       }).join('');
       P.zona('<div class="kpis kpis--ventas">' +
         '<div class="kpi kpi--grande"><div class="kpi__rotulo">Vendido</div><div class="kpi__valor">' + F.din(tot) + '</div><div class="kpi__sub">' + val.length + (val.length === 1 ? ' pedido' : ' pedidos') + ' · ticket promedio ' + (val.length ? F.din(Math.round(tot / val.length)) : '—') + '</div></div>' +
-        '<div class="kpi"><div class="kpi__rotulo">Envíos cobrados</div><div class="kpi__valor">' + F.din(envios) + '</div><div class="kpi__sub">' + conEnvio + (conEnvio === 1 ? ' pedido con envío' : ' pedidos con envío') + '</div></div>' +
         (P.puede('reportes') ? '<div class="kpi"><div class="kpi__rotulo">Ganancia bruta</div><div class="kpi__valor">' + F.din(ganancia) + '</div><div class="kpi__sub">' + P.pct(ganancia, tot) + ' de lo vendido</div></div>'
-          : '<div class="kpi"><div class="kpi__rotulo">Pedidos</div><div class="kpi__valor">' + val.length + '</div><div class="kpi__sub">' + val.filter(function (p) { return p.estado === 'entregado'; }).length + ' entregados</div></div>') +
+          : '<div class="kpi"><div class="kpi__rotulo">Envíos cobrados</div><div class="kpi__valor">' + F.din(envios) + '</div><div class="kpi__sub">' + conEnvio + (conEnvio === 1 ? ' pedido con envío' : ' pedidos con envío') + '</div></div>') +
+        '<div class="kpi' + (canc.length ? ' kpi--error' : '') + '"><div class="kpi__rotulo">Cancelados</div><div class="kpi__valor">' + canc.length + '</div><div class="kpi__sub">' + F.din(canc.reduce(function (a, p) { return a + p.total; }, 0)) + ' sin vender</div></div>' +
         '<div class="kpi kpi--pagos"><div class="kpi__rotulo">Cómo pagaron</div><ul class="vb-lista">' + barras + '</ul></div></div>' +
         P.tabla([
           { t: 'Pedido', c: 't-titulo', f: function (p) { return '#' + p.num + '<small>' + F.fechaCorta(p.ts) + ' · ' + hhmm(p.ts) + '</small>'; } },
           { t: 'Cliente', f: function (p) { return esc(p.cliente.nombre) + '<small>' + esc(p.cliente.zonaNombre) + ' · ' + esc(p.cliente.direccion) + '</small>'; } },
           { t: 'Pago', f: function (p) { var g = pagoDe(p); return '<span class="pago-celda pago-celda--' + g.medio + '">' + ico(BADGE_MEDIO[g.medio]) + '<span>' + esc(A.MEDIOS[g.medio]) + '<small>' + 'Pagado' + '</small></span></span>'; } },
           { t: 'Productos', f: function (p) { return p.items.length + (p.items.length === 1 ? ' producto' : ' productos') + (p.mayor18 ? ' <span class="badge">+18</span>' : ''); } },
-          { t: 'Total', c: 't-derecha', f: function (p) { return F.din(p.total); } },
+          { t: 'Total', c: 't-derecha', f: function (p) { return p.estado === 'cancelado' ? '<s class="suave">' + F.din(p.total) + '</s>' : F.din(p.total); } },
           { t: 'Estado', f: function (p) { return P.badgePedido(p.estado); } },
           { t: '', c: 't-acciones', f: function (p) { return '<button type="button" class="btn btn--chico btn--linea" data-acc="pedido" data-id="' + p.id + '">' + ico('eye') + 'Ver</button>'; } }
-        ], l.slice(0, 200), { vacio: 'No hay ventas con estos filtros.', clase: function () { return 'fila-abre'; }, attrs: function (p) { return 'data-acc="pedido" data-id="' + p.id + '"'; } }));
+        ], l.slice(0, 200), { vacio: 'No hay ventas con estos filtros.', clase: function (p) { return 'fila-abre' + (p.estado === 'cancelado' ? ' is-baja' : ''); }, attrs: function (p) { return 'data-acc="pedido" data-id="' + p.id + '"'; } }));
     },
     csv: function () {
       var f = [['Pedido', 'Fecha', 'Hora', 'Cliente', 'Celular', 'Zona', 'Dirección', 'Productos', 'Envío', 'Total', 'Forma de pago', 'Pago', 'Estado']];

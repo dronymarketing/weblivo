@@ -8,7 +8,7 @@
    ============================================================ */
 (function () {
   'use strict';
-  var KEY = 'ag_v10', KCART = 'ag_carrito_v1', KSES = 'ag_sesion_v1';
+  var KEY = 'ag_v11', KCART = 'ag_carrito_v1', KSES = 'ag_sesion_v1';
   var TZ = 'America/Montevideo';
   var CAT = window.AG_CATALOGO || { cats: [], prov: [], prods: [] };
 
@@ -93,7 +93,7 @@
     var rnd = mulberry32(26112026);
     var ahora = Date.now(), H = 3600000, D = 24 * H;
     var E = {
-      version: 10, sembrado: ahora,
+      version: 11, sembrado: ahora,
       negocio: {
         nombre: 'Ancap Santa María', direccion: 'Av. Gral. José Garibaldi 1902, esq. José L. Terra', barrio: 'Goes, Montevideo',
         horario: 'Abierto las 24 horas, todos los días', telefono: '2203 4196', telefonoLink: '+59822034196',
@@ -161,7 +161,8 @@
           items: items, subtotal: sub, envio: env, total: total, pago: pago, estado: 'entregado', nota: '', historial: [] };
         ped.cliente.lat = ubicar(z, cl.direccion).lat; ped.cliente.lng = ubicar(z, cl.direccion).lng;
         var edad = ahora - ts;
-        if (edad < 8 * 60000) ped.estado = 'nuevo';
+        if (d > 0 && rnd() < 0.05) ped.estado = 'cancelado';
+        else if (edad < 8 * 60000) ped.estado = 'nuevo';
         else if (edad < 35 * 60000) ped.estado = 'preparando';
         else if (edad < 90 * 60000) ped.estado = 'en_camino';
         var viaje = trayecto(E.negocio, ped.cliente).min, prep = ped.estado === 'preparando' ? Math.floor(edad / 60000) + 6 + Math.floor(rnd() * 10) : Math.min(20 + 5 * Math.floor(rnd() * 3), Math.max(10, Math.floor(edad / 60000) - 8));
@@ -203,14 +204,14 @@
   var E = null, subs = [], canal = null, emitiendo = false;
   function cargar() {
     try { E = JSON.parse(localStorage.getItem(KEY)); } catch (e) { E = null; }
-    if (!E || E.version !== 10) { E = sembrar(); guardar(true); }
+    if (!E || E.version !== 11) { E = sembrar(); guardar(true); }
   }
   function guardar(silencioso) {
     try { localStorage.setItem(KEY, JSON.stringify(E)); } catch (e) { /* sin espacio o bloqueado: sigue en memoria */ }
     if (!silencioso) { try { if (canal) canal.postMessage({ t: 'cambio' }); } catch (e2) { } avisar('local'); }
   }
   function avisar(origen) { subs.forEach(function (f) { try { f(origen); } catch (e) { } }); }
-  function recargar() { try { var n = JSON.parse(localStorage.getItem(KEY)); if (n && n.version === 10) E = n; } catch (e) { } }
+  function recargar() { try { var n = JSON.parse(localStorage.getItem(KEY)); if (n && n.version === 11) E = n; } catch (e) { } }
   try { canal = new BroadcastChannel('ag-cambios'); canal.onmessage = function () { recargar(); avisar('otra'); }; } catch (e) { canal = null; }
   window.addEventListener('storage', function (ev) { if (ev.key === KEY) { recargar(); avisar('otra'); } else if (ev.key === KCART) avisar('carrito'); });
 

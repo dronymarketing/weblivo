@@ -74,7 +74,7 @@ verlos sin JS, pasan a marcado fijo en cada archivo.
 
 ## Cómo funciona el borrador
 
-- **Todo vive en el navegador** (`localStorage`, clave `ag_v10`). Tienda y panel comparten datos: un pedido hecho en la tienda **aparece en el panel**
+- **Todo vive en el navegador** (`localStorage`, clave `ag_v11`). Tienda y panel comparten datos: un pedido hecho en la tienda **aparece en el panel**
   abierto en otra pestaña **del mismo navegador** (BroadcastChannel + evento `storage`) con aviso y sonido, y el cambio de estado se ve en el seguimiento.
   Entre aparatos distintos no se comparte nada: para eso hace falta la base real.
 - **Datos de ejemplo** (declarados en pantalla, en el pie): 112 productos de estación con foto (bancos de imágenes libres) (precios, costos y stock inventados), 10 zonas de envío con costos
@@ -118,7 +118,7 @@ aviso en vivo en el panel; permisos por rol; sin JavaScript y con «reducir movi
   cliente con llamar / WhatsApp / cómo llegar, productos con foto, **recuadro de pago** (Mercado Pago o tarjeta), totales y un solo botón para el paso que sigue:
   *Empezar a preparar → Listo · sale a reparto → Marcar entregado*. Lo ya entregado o cancelado sale del tablero y queda en Ventas.
 - **Ventas** es el listado de todo lo vendido (antes era Pedidos): rango (hoy/ayer/7/30 días/mes), estado, forma de pago y búsqueda; indicadores de lo vendido, envíos cobrados,
-  cancelados y reparto por forma de pago; descarga CSV; tocar un pedido abre el detalle completo (mapa, cliente, productos, pago, tiempos de cada paso e historial) ; **no se puede cancelar nada desde el panel** (decisión provisoria: los pedidos entran pagados y la devolución, si hace falta, se resuelve aparte).
+  cancelados y reparto por forma de pago; descarga CSV; tocar un pedido abre el detalle completo (mapa, cliente, productos, pago, tiempos de cada paso e historial) ; **la estación sí puede cancelar un pedido** desde el detalle (pide el motivo; el stock vuelve a la tienda y hay que devolverle el dinero al cliente); **el cliente no puede cancelar** desde la tienda: solo ve el estado de su pedido.
 - **Pago:** **solo compra web, sin efectivo** (decisión provisoria hasta hablar con el cliente: si quisiera efectivo al recibir, habría que sumar la opción en el checkout, `crearPedido` y el recuadro de pago del tablero). El checkout muestra Mercado Pago de muestra. Cada pedido guarda `pago: {medio, estado, detalle?}`.
 - **Mapa** (`UI.mapa`): el mismo mapa incrustado de Google Maps que el del pie de la tienda, con el domicilio marcado y todo el cuadro como enlace que abre ese punto en Google Maps
   (así es como el cliente va a elegir su ubicación). **Las coordenadas del domicilio son estimadas** (centro del barrio + variación fija por dirección) porque hoy el checkout pide
