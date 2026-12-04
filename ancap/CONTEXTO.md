@@ -130,3 +130,8 @@ aviso en vivo en el panel; permisos por rol; sin JavaScript y con «reducir movi
 - `pedido.html` abre solo después de comprar: check verde «Pedido recibido», llegada estimada, mapa con la estación y la casa (Leaflet + OpenStreetMap, `js/leaflet.js` y `css/leaflet.css` locales; la ruta sale del servicio público de OSRM y, si falla, es una línea recta), tarjeta del cadete, línea de tiempo y productos con foto. Se actualiza solo cuando el panel cambia el estado.
 - El cadete aparece en el mapa cuando el panel marca «Listo · sale a reparto» (pide elegir quién lo lleva; la lista de cadetes se edita en Ajustes › El local). Su posición se calcula con el tiempo del trayecto (`A.trayecto`): es una estimación, no un GPS.
 - Para producción: usar un proveedor de mapas con cuenta propia (los mosaicos públicos de OSM no son para tráfico comercial) y guardar la ubicación real que marque el cliente en lugar de la estimada.
+
+## Inicio de la tienda (escritorio y celular)
+- En escritorio: fila de accesos rápidos a lo que más vende la estación (Ofertas, Lubricantes, Cafetería y panificados, Bebidas, Parrilla y gas, Accesorios, Cubiertas y taller), banner con carrusel y debajo un estante por categoría (cinco productos y «Ver todo»). Sin los círculos de categorías ni las secciones de pantalla completa.
+- El carrusel es sin fin: copia la última y la primera a los costados y vuelve al original sin que se vea el salto, así de la última pasa a la primera hacia la derecha. Flechas a los costados (a la altura del margen del contenido) y puntos abajo al medio.
+- En celular se mantienen los círculos de categorías arriba y los estantes pasan a filas con scroll horizontal.

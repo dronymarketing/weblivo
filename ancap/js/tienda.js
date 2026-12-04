@@ -278,27 +278,50 @@
     }
     return '<a class="banner banner--' + esc(tono) + '" href="' + esc(h) + '"><div class="banner__i"><div class="banner__t"><h3>' + esc(b.titulo) + '</h3><p>' + esc(b.texto) + '</p><span class="btn btn--chico btn--claro">' + esc(b.boton || 'Ver más') + '</span></div></div>' + extra + '</a>';
   }
+  /* Carrusel sin fin: se copian la última y la primera a los costados, así al llegar al final sigue hacia la derecha */
   function carrusel() {
-    var pista = $('#banners'), puntos = $('#puntos'), items = $$('.banner', pista); if (!items.length) return;
-    puntos.innerHTML = items.map(function (_, i) { return '<button class="ban__p" aria-label="Ir al banner ' + (i + 1) + '"></button>'; }).join('');
-    var ps = $$('.ban__p', puntos), pausa = false, idx = 0;
+    var pista = $('#banners'), puntos = $('#puntos'), reales = $$('.banner', pista); if (!reales.length) return;
+    var n = reales.length, reducido = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    puntos.innerHTML = reales.map(function (_, i) { return '<button class="ban__p" aria-label="Ir al banner ' + (i + 1) + '"></button>'; }).join('');
+    if (n > 1) {
+      var cu = reales[n - 1].cloneNode(true), cp = reales[0].cloneNode(true);
+      [cu, cp].forEach(function (c) { c.setAttribute('aria-hidden', 'true'); c.setAttribute('tabindex', '-1'); c.classList.add('banner--copia'); });
+      pista.insertBefore(cu, pista.firstChild); pista.appendChild(cp);
+    }
+    var todos = $$('.banner', pista), ps = $$('.ban__p', puntos), pausa = false, cur = n > 1 ? 1 : 0, quieto = 0;
     function pad() { return parseFloat(getComputedStyle(pista).paddingLeft) || 0; }
+    function pos(k) { return todos[k].offsetLeft - pad(); }
+    function saltar(k) { pista.style.scrollSnapType = 'none'; pista.scrollLeft = pos(k); void pista.offsetWidth; pista.style.scrollSnapType = ''; cur = k; marcar(); }
     function marcar() {
       var base = pista.getBoundingClientRect().left + pad(), mejor = 1e9;
-      items.forEach(function (it, i) { var d = Math.abs(it.getBoundingClientRect().left - base); if (d < mejor) { mejor = d; idx = i; } });
-      ps.forEach(function (p, i) { p.setAttribute('aria-current', i === idx ? 'true' : 'false'); });
+      todos.forEach(function (it, i) { var d = Math.abs(it.getBoundingClientRect().left - base); if (d < mejor) { mejor = d; cur = i; } });
+      var real = n > 1 ? (cur - 1 + n) % n : 0;
+      ps.forEach(function (p, i) { p.setAttribute('aria-current', i === real ? 'true' : 'false'); });
     }
-    function ir(i) { i = (i + items.length) % items.length; pista.scrollTo({ left: items[i].offsetLeft - pad(), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
-    pista.addEventListener('scroll', function () { window.requestAnimationFrame(marcar); }, { passive: true });
-    puntos.addEventListener('click', function (e) { var b = e.target.closest('.ban__p'); if (b) ir(ps.indexOf(b)); });
-    $('#ban-ant').addEventListener('click', function () { ir(idx - 1); });
-    $('#ban-sig').addEventListener('click', function () { ir(idx + 1); });
+    function asentar() {   // cuando el scroll termina sobre una copia, se vuelve al original sin que se note
+      if (n < 2) return;
+      if (cur === 0) saltar(n); else if (cur === n + 1) saltar(1);
+    }
+    function ir(k) { k = Math.max(0, Math.min(todos.length - 1, k)); pista.scrollTo({ left: pos(k), behavior: reducido ? 'auto' : 'smooth' }); if (reducido) { cur = k; asentar(); } }
+    pista.addEventListener('scroll', function () { window.requestAnimationFrame(marcar); clearTimeout(quieto); quieto = setTimeout(asentar, 140); }, { passive: true });
+    puntos.addEventListener('click', function (e) { var b = e.target.closest('.ban__p'); if (b) ir(ps.indexOf(b) + (n > 1 ? 1 : 0)); });
+    $('#ban-ant').addEventListener('click', function () { ir(cur - 1); });
+    $('#ban-sig').addEventListener('click', function () { ir(cur + 1); });
+    if (n < 2) { $('#ban-ant').hidden = true; $('#ban-sig').hidden = true; }
     var caja = pista.closest('.ban');
     ['pointerenter', 'focusin', 'touchstart'].forEach(function (ev) { caja.addEventListener(ev, function () { pausa = true; }, { passive: true }); });
     ['pointerleave', 'focusout'].forEach(function (ev) { caja.addEventListener(ev, function () { pausa = false; }); });
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(function () { if (!pausa && !document.hidden) ir(idx + 1); }, 6500);
-    marcar();
+    window.addEventListener('resize', function () { saltar(cur); });
+    saltar(cur);
+    if (n > 1 && !reducido) setInterval(function () { if (!pausa && !document.hidden) ir(cur + 1); }, 6500);
   }
+
+  /* Estantes del inicio: una fila de productos por categoría */
+  var ORDEN_EST = ['Lubricantes', 'Cafetería y panificados', 'Bebidas', 'Parrilla y gas', 'Accesorios para el auto', 'Kiosco y golosinas', 'Aditivos y mantenimiento', 'Mate y termos', 'Helados y hielo', 'Electrónica y pilas', 'Vinos y licores'];
+  function estante(titulo, href, tarjetas, extra) {
+    return '<section class="est' + (extra ? ' ' + extra : '') + '"><div class="cont"><div class="est__cab"><h2>' + esc(titulo) + '</h2><a class="ver" href="' + esc(href) + '">Ver todo' + ic('caret-right') + '</a></div><div class="est__fila">' + tarjetas + '</div></div></section>';
+  }
+  function enOferta(p) { return p.oferta && p.oferta < p.precio; }
   function inicio() {
     var prods = A.productos().filter(function (p) { return p.activo; });
     $('#cats').innerHTML = catsTienda().map(function (c) {
@@ -307,11 +330,16 @@
     }).join('');
     $('#banners').innerHTML = A.banners().filter(function (b) { return b.activo; }).map(function (b) { return bannerHTML(b, prods); }).join('');
     carrusel();
-    var ofs = prods.filter(function (p) { return p.oferta && p.oferta < p.precio && p.stock > 0; });
-    $('#ofertas').innerHTML = ofs.map(tarjeta).join(''); pintarAcciones($('#ofertas'));
-    var des = prods.filter(function (p) { return p.destacado && p.stock > 0; }).slice(0, 8);
-    $('#destacados').innerHTML = des.map(tarjeta).join(''); pintarAcciones($('#destacados'));
-    $('#servicios-home').innerHTML = A.SERVICIOS.map(tarjetaServ).join('');
+    var h = '', ofs = prods.filter(function (p) { return enOferta(p) && p.stock > 0; });
+    if (ofs.length) h += estante('Ofertas de la semana', 'tienda.html?oferta=1', ofs.slice(0, 8).map(tarjeta).join(''), 'est--of');
+    var cats = A.categorias().slice().sort(function (a, b) { var x = ORDEN_EST.indexOf(a), y = ORDEN_EST.indexOf(b); return (x < 0 ? 99 : x) - (y < 0 ? 99 : y); });
+    cats.forEach(function (c) {
+      var l = prods.filter(function (p) { return p.cat === c && p.stock > 0; });
+      l.sort(function (a, b) { return ((enOferta(b) ? 2 : 0) + (b.destacado ? 1 : 0)) - ((enOferta(a) ? 2 : 0) + (a.destacado ? 1 : 0)); });
+      if (l.length) h += estante(c, url(c), l.slice(0, 8).map(tarjeta).join(''));
+    });
+    h += estante(TALLER, URL_TALLER, A.SERVICIOS.map(tarjetaServ).join(''), 'est--serv');
+    var cont = $('#estantes'); cont.innerHTML = h; pintarAcciones(cont);
     var ant = $('#cats-ant'), sig = $('#cats-sig'), cs = $('#cats');
     if (ant) { ant.addEventListener('click', function () { cs.scrollBy({ left: -cs.clientWidth * .8, behavior: 'smooth' }); }); sig.addEventListener('click', function () { cs.scrollBy({ left: cs.clientWidth * .8, behavior: 'smooth' }); }); }
   }

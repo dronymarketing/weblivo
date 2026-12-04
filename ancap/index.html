@@ -23,27 +23,28 @@
 <link rel="stylesheet" href="css/tokens.css?v=8">
 <link rel="stylesheet" href="css/tokens-proyecto.css?v=8">
 <link rel="stylesheet" href="css/base.css?v=8">
-<link rel="stylesheet" href="css/movil.css?v=21">
-<link rel="stylesheet" href="css/escritorio.css?v=21" media="(min-width: 768px)">
+<link rel="stylesheet" href="css/movil.css?v=22">
+<link rel="stylesheet" href="css/escritorio.css?v=24" media="(min-width: 768px)">
 </head>
 <body data-pagina="inicio">
-<script src="js/iconos.js?v=8"></script>
+<script src="js/iconos.js?v=9"></script>
 <noscript><p class="sinjs">La tienda necesita JavaScript para mostrar los productos. Podés llamarnos al <a href="tel:+59822034196">2203 4196</a>: estamos abiertos las 24 horas.</p></noscript>
 
 <main>
   <div class="portada" id="inicio">
-    <nav class="promos" aria-label="Accesos rápidos">
+    <nav class="promos" aria-label="Categorías destacadas">
       <div class="cont promos__i">
-        <a class="promo" href="tienda.html?oferta=1"><svg class="icon" aria-hidden="true"><use href="#i-seal-percent"/></svg>Todas las ofertas</a>
-        <a class="promo" href="tienda.html"><svg class="icon" aria-hidden="true"><use href="#i-motorcycle"/></svg>Envío a tu barrio</a>
-        <a class="promo" href="tienda.html?cat=Taller%20y%20gomer%C3%ADa"><svg class="icon" aria-hidden="true"><use href="#i-tire"/></svg>Cubiertas y alineación</a>
-        <a class="promo" href="tienda.html?cat=Taller%20y%20gomer%C3%ADa"><svg class="icon" aria-hidden="true"><use href="#i-wrench"/></svg>Taller mecánico</a>
-        <a class="promo" href="#ubicacion"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Abierto las 24 horas</a>
+        <a class="promo promo--of" href="tienda.html?oferta=1"><svg class="icon" aria-hidden="true"><use href="#i-seal-percent"/></svg>Ofertas</a>
+        <a class="promo" href="tienda.html?cat=Lubricantes"><svg class="icon" aria-hidden="true"><use href="#i-drop"/></svg>Lubricantes</a>
+        <a class="promo" href="tienda.html?cat=Cafeter%C3%ADa%20y%20panificados"><svg class="icon" aria-hidden="true"><use href="#i-coffee"/></svg>Cafetería y panificados</a>
+        <a class="promo" href="tienda.html?cat=Bebidas"><svg class="icon" aria-hidden="true"><use href="#i-beer-bottle"/></svg>Bebidas</a>
+        <a class="promo" href="tienda.html?cat=Parrilla%20y%20gas"><svg class="icon" aria-hidden="true"><use href="#i-flame"/></svg>Parrilla y gas</a>
+        <a class="promo" href="tienda.html?cat=Accesorios%20para%20el%20auto"><svg class="icon" aria-hidden="true"><use href="#i-car"/></svg>Accesorios para el auto</a>
+        <a class="promo" href="tienda.html?cat=Taller%20y%20gomer%C3%ADa"><svg class="icon" aria-hidden="true"><use href="#i-tire"/></svg>Cubiertas y taller</a>
       </div>
     </nav>
 
-    <section class="ban-sec" aria-label="Ofertas y novedades">
-      <div class="cont ban-sec__cab"><h2>Ofertas para vos</h2><a class="ver" href="tienda.html?oferta=1">Ver todas</a></div>
+    <section class="ban-sec" aria-label="Novedades">
       <div class="ban">
         <div class="ban__pista" id="banners"></div>
         <button class="ban__f ban__f--i" id="ban-ant" type="button" aria-label="Banner anterior"><svg class="icon icon--g" aria-hidden="true"><use href="#i-caret-left"/></svg></button>
@@ -61,45 +62,11 @@
     </section>
   </div>
 
-  <section class="sec sec--pantalla" id="destacados-sec">
-    <div class="cont pcuerpo">
-      <header class="encabezado rev">
-        <p class="antetitulo"><span class="antetitulo__linea"></span>Tienda</p>
-        <div class="sec__cab"><h2 class="titulo">Para el día a día</h2><a class="ver" href="tienda.html">Ver toda la tienda</a></div>
-        <p class="bajada">Productos de uso diario, con envío a tu barrio y pago online.</p>
-      </header>
-      <div class="grilla rev" id="destacados" data-i="1"></div>
-      <div class="sec__pie rev"><a class="btn" href="tienda.html">Ver toda la tienda</a></div>
-    </div>
-  </section>
-
-  <section class="sec sec--pantalla sec--tinte" id="ofertas-sec">
-    <div class="cont pcuerpo pcuerpo--inv">
-      <header class="encabezado rev">
-        <p class="antetitulo"><span class="antetitulo__linea"></span>Ofertas</p>
-        <div class="sec__cab"><h2 class="titulo">Ofertas de la semana</h2><a class="ver" href="tienda.html?oferta=1">Ver todas</a></div>
-        <p class="bajada">Productos con precio rebajado, listos para pedir.</p>
-      </header>
-      <div class="carril-wrap rev" data-i="1"><div class="carril" id="ofertas"></div></div>
-      <div class="sec__pie rev"><a class="btn" href="tienda.html?oferta=1">Ver todas las ofertas</a></div>
-    </div>
-  </section>
-
-  <section class="sec sec--pantalla vehiculo" id="vehiculo">
-    <div class="cont pcuerpo">
-      <header class="encabezado rev">
-        <p class="antetitulo"><span class="antetitulo__linea"></span>Taller y gomería</p>
-        <div class="sec__cab"><h2 class="titulo">Para tu vehículo</h2><a class="ver" href="tienda.html?cat=Taller%20y%20gomer%C3%ADa">Ver todo</a></div>
-        <p class="bajada">Cubiertas, alineación y balanceo, y taller mecánico. Contanos qué necesita tu vehículo y lo vemos con calma.</p>
-      </header>
-      <div class="grilla rev" id="servicios-home" data-i="1"></div>
-      <div class="sec__pie rev"><a class="btn" href="tienda.html?cat=Taller%20y%20gomer%C3%ADa">Ver taller y gomería</a></div>
-    </div>
-  </section>
+  <div id="estantes"></div>
 </main>
 
 <script src="js/catalogo.js?v=13"></script>
 <script src="js/datos.js?v=17"></script>
-<script src="js/tienda.js?v=18"></script>
+<script src="js/tienda.js?v=19"></script>
 </body>
 </html>

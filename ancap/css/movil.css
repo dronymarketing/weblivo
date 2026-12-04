@@ -93,16 +93,13 @@ html.bloqueado { overflow: hidden; }
 .paso--chico { height: 36px; }
 .paso--chico .paso__b { width: 36px; }
 
-.carril { display: flex; gap: 10px; overflow-x: auto; padding: 4px var(--margen-lateral) 10px; scroll-snap-type: x proximity; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
-.carril::-webkit-scrollbar, .cats::-webkit-scrollbar, .chips::-webkit-scrollbar, .banners::-webkit-scrollbar { display: none; }
-.carril .prod { flex: 0 0 170px; scroll-snap-align: start; }
+.cats::-webkit-scrollbar, .chips::-webkit-scrollbar, .banners::-webkit-scrollbar, .est__fila::-webkit-scrollbar { display: none; }
 
 /* ---------- Secciones ---------- */
 .sec { padding: 32px 0; }
 .sec h2 { margin-bottom: 18px; }
 .sec--marco { background: var(--marco); }
 .sec--azul { background: var(--azul); color: #fff; }
-.sec--tinte { background: #EAF1F7; }
 .sec--azul .etiqueta { color: #BCD3E6; }
 .sec__cab { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
 .sec__cab h2 { margin-bottom: 18px; }
@@ -141,8 +138,6 @@ html.bloqueado { overflow: hidden; }
 .cats__f { display: none; }
 
 .ban-sec { order: 2; position: relative; margin-top: -26px; padding: 16px 0 2px; background: #fff; border-radius: 24px 24px 0 0; }
-.ban-sec__cab { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
-.ban-sec__cab h2 { margin: 0; font-size: 19px; }
 .ban { position: relative; }
 .ban__pista { position: relative; display: flex; gap: 10px; overflow-x: auto; padding: 0 var(--margen-lateral) 2px; scroll-snap-type: x mandatory; scroll-padding-inline: var(--margen-lateral); scrollbar-width: none; }
 .ban__pista::-webkit-scrollbar { display: none; }
@@ -176,11 +171,16 @@ html.bloqueado { overflow: hidden; }
 .cinta__pista i { display: block; flex: none; width: 13px; height: 13px; background: var(--azul); clip-path: polygon(50% 0, 100% 100%, 50% 70%, 0 100%); }
 @keyframes cinta { to { transform: translateX(-50%); } }
 
-/* ---------- Secciones del inicio (estructura de Parking Despegar: encabezado · contenido · botón) ---------- */
-.antetitulo, .bajada { display: none; }
-.sec__pie { display: none; }
-.pcuerpo { display: block; }
-.pcuerpo .carril-wrap { margin-inline: calc(-1 * var(--margen-lateral)); }
+/* ---------- Inicio: estantes por categoría ---------- */
+.est { padding: 22px 0 4px; }
+.est--of { margin-top: 12px; padding-block: 20px 8px; background: #EAF1F7; }
+.est__cab { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.est__cab h2 { font-size: 20px; letter-spacing: -.015em; }
+.est__cab .ver { display: inline-flex; align-items: center; gap: 2px; }
+.est__cab .ver .icon { width: 13px; height: 13px; }
+.est__fila { display: flex; gap: 10px; overflow-x: auto; margin-inline: calc(-1 * var(--margen-lateral)); padding: 2px var(--margen-lateral) 12px; scroll-snap-type: x proximity; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.est__fila .prod { flex: 0 0 160px; scroll-snap-align: start; }
+.est--serv .est__fila .prod { flex-basis: 220px; }
 th, td { padding: 9px 8px; text-align: left; font-size: 13.5px; border-bottom: 1px solid var(--linea-suave); }
 td { text-align: right; white-space: nowrap; }
 thead th { font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: var(--texto-suave); background: var(--marco); font-weight: 650; }
@@ -266,7 +266,7 @@ tbody th { font-weight: 650; }
 .prod__sinfoto small { font-size: 12.5px; }
 .linea__sf { grid-area: img; display: grid; place-items: center; width: 56px; height: 56px; border-radius: var(--radio); background: var(--marco); color: var(--texto-apagado); }
 
-.carril, .cats, .banners { scroll-padding-inline: var(--margen-lateral); }
+.cats, .banners, .est__fila { scroll-padding-inline: var(--margen-lateral); }
 
 .sinjs { margin: 0; padding: 18px var(--margen-lateral); background: var(--amarillo); color: var(--texto); font-weight: 600; text-align: center; }
 
@@ -332,9 +332,6 @@ tbody th { font-weight: 650; }
 
 
 /* ---------- Servicios del taller: tarjetas como las de producto ---------- */
-.vehiculo .bajada { display: block; margin-top: 12px; }
-.vehiculo .pcuerpo { display: grid; gap: 22px; }
-.vehiculo .titulo { margin-bottom: 0; }
 .prod--serv .prod__foto { padding: 0; overflow: hidden; background: var(--azul-oscuro); }
 .prod--serv .prod__foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .prod__ico { position: absolute; left: 8px; bottom: 8px; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--amarillo); color: var(--azul-oscuro); }
