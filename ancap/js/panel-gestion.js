@@ -400,18 +400,18 @@
           '<label class="campo"><span>Celulares (uno por línea)</span><textarea name="celulares" class="entrada" rows="3" placeholder="099 123 456">' + esc(D.celulares.map(A.fmtCel).join('\n')) + '</textarea></label>' +
           evs.map(function (e) { return '<label class="interruptor"><span>' + e[1] + '</span><input type="checkbox" name="ev_' + e[0] + '"' + (ev[e[0]] ? ' checked' : '') + '></label>'; }).join('') +
           '<label class="interruptor"><span>Sonar en el panel cuando entra un pedido o una consulta</span><input type="checkbox" name="sonido"' + (E.config.sonido ? ' checked' : '') + '></label>' +
-          '<p class="nota" style="margin:14px 0">' + ico('info') + '<span>En este borrador el envío es simulado: los avisos quedan en la lista de al lado. El envío real se conecta a WhatsApp Business más adelante.</span></p><button type="button" class="btn btn--tinta" data-acc="guardar-avisos">Guardar</button></form></section>' +
+          '<p class="nota" style="margin:14px 0">' + ico('info') + '<span>Los avisos quedan registrados en la lista de al lado. El envío por WhatsApp se activa cuando la estación conecte su número.</span></p><button type="button" class="btn btn--tinta" data-acc="guardar-avisos">Guardar</button></form></section>' +
           '<section class="panel panel--form">' + cab('Últimos avisos') + (E.avisos.length ? '<ul class="avisos-wa">' + E.avisos.slice(0, 8).map(function (a) { return '<li><div class="aw__cab"><strong>' + esc(a.texto) + '</strong></div><small>' + A.hace(a.ts) + '</small></li>'; }).join('') + '</ul>' : '<p class="vacio">Todavía no hay avisos.</p>') + '</section></div>');
       } else if (S.tab === 'sistema') {
-        P.zona('<div class="paneles paneles--form paneles--iguales"><section class="panel panel--form">' + cab('Datos de ejemplo') + '<p class="suave" style="margin-bottom:12px">Productos, pedidos, clientes y consultas son de ejemplo y viven solo en este navegador. Podés volver al estado inicial: se borra todo lo que cargaste.</p><button type="button" class="btn btn--peligro" data-acc="reiniciar">' + ico('clock-counter-clockwise') + 'Volver a los datos de ejemplo</button></section>' +
-          '<section class="panel panel--form">' + cab('Fotos y créditos') + '<p class="suave" style="font-size:14px;line-height:1.55">Las fotos del taller y la estación son de bancos de imágenes libres, y las de los productos son de ejemplo. La lista completa está en <span class="mono">img/CREDITOS.md</span>.</p></section></div>');
+        P.zona('<div class="paneles paneles--form paneles--iguales"><section class="panel panel--form">' + cab('Restablecer datos') + '<p class="suave" style="margin-bottom:12px">Vuelve todo al estado inicial: productos, pedidos, clientes y consultas. Se borra lo que cargaste en este navegador.</p><button type="button" class="btn btn--peligro" data-acc="reiniciar">' + ico('clock-counter-clockwise') + 'Restablecer datos</button></section></div>');
       } else {
         P.zona('<div class="paneles paneles--form"><section class="panel panel--form">' + cab('Datos del local') + '<form id="f-neg"><div class="campos-2">' +
           '<label class="campo campo--ancho"><span>Dirección</span><input name="direccion" class="entrada" maxlength="120" value="' + esc(N.direccion) + '"></label>' +
           '<label class="campo"><span>Teléfono fijo</span><input name="telefono" class="entrada" maxlength="30" value="' + esc(N.telefono) + '"></label>' +
           '<label class="campo"><span>WhatsApp (celular)</span><input name="whatsapp" class="entrada" inputmode="tel" maxlength="20" value="' + esc(N.whatsapp) + '" placeholder="099 123 456"></label>' +
           '<label class="campo"><span>Instagram (sin @)</span><input name="instagram" class="entrada" maxlength="40" value="' + esc(N.instagram) + '"></label>' +
-          '<label class="campo"><span>Horario</span><input name="horario" class="entrada" maxlength="60" value="' + esc(N.horario) + '"></label></div>' +
+          '<label class="campo"><span>Horario</span><input name="horario" class="entrada" maxlength="60" value="' + esc(N.horario) + '"></label>' +
+          '<label class="campo campo--ancho"><span>Cadetes (uno por línea)</span><textarea name="cadetes" class="entrada" rows="3" maxlength="200">' + esc((E.config.cadetes || []).join('\n')) + '</textarea></label></div>' +
           '<p class="suave" style="font-size:14px;margin:12px 0">Cuando se carga el WhatsApp, aparece el botón de WhatsApp en la tienda.</p><button type="button" class="btn btn--tinta" data-acc="guardar-local">Guardar</button></form></section>' +
           '<section class="panel panel--form">' + cab('Así se ve en la tienda') + '<ul class="permisos" id="prev-local"></ul></section></div>');
         var f = $('#f-neg'), pre = function () {
@@ -424,14 +424,14 @@
   P.acciones['guardar-local'] = function () {
     var f = $('#f-neg'), wa = f.whatsapp.value.trim();
     if (wa && !A.celularUY(wa)) return UI.toast('El WhatsApp tiene que ser un celular uruguayo, por ejemplo 099 123 456.', 'error');
-    UI.hacer(function () { return A.guardarAjustes({ negocio: { direccion: f.direccion.value.trim(), telefono: f.telefono.value.trim(), whatsapp: wa ? A.celularUY(wa) : '', instagram: f.instagram.value.trim().replace(/^@/, ''), horario: f.horario.value.trim() } }, P.quien()); }, 'Datos del local guardados.'); P.refrescar();
+    UI.hacer(function () { return A.guardarAjustes({ negocio: { direccion: f.direccion.value.trim(), telefono: f.telefono.value.trim(), whatsapp: wa ? A.celularUY(wa) : '', instagram: f.instagram.value.trim().replace(/^@/, ''), horario: f.horario.value.trim() }, cadetes: f.cadetes.value.split(/\n|,/).map(function (s) { return s.trim(); }).filter(Boolean).slice(0, 12) }, P.quien()); }, 'Datos del local guardados.'); P.refrescar();
   };
   P.acciones['guardar-avisos'] = function () {
     var f = $('#f-avisos'), cels = f.celulares.value.split(/\n|,/).map(function (s) { return s.trim(); }).filter(Boolean), malos = cels.filter(function (c) { return !A.celularUY(c); });
     if (malos.length) return UI.toast('Revisá los celulares: tienen que ser uruguayos, por ejemplo 099 123 456.', 'error');
     UI.hacer(function () { return A.guardarAjustes({ dueno: { celulares: cels.map(A.celularUY), eventos: { pedido: f.ev_pedido.checked, consulta: f.ev_consulta.checked, stock: f.ev_stock.checked, cancelado: f.ev_cancelado.checked } }, sonido: f.sonido.checked }, P.quien()); }, 'Avisos guardados.'); P.refrescar();
   };
-  P.acciones.reiniciar = function () { UI.confirmar('Volver a los datos de ejemplo', 'Se borran los cambios y vuelven los datos de ejemplo.', { ok: 'Volver al ejemplo', peligro: true }).then(function (si) { if (si) { A.reiniciar(); UI.toast('Datos de ejemplo restaurados.', 'ok'); P.refrescar(); } }); };
+  P.acciones.reiniciar = function () { UI.confirmar('Restablecer datos', 'Se borran los cambios y vuelven los datos iniciales.', { ok: 'Restablecer', peligro: true }).then(function (si) { if (si) { A.reiniciar(); UI.toast('Datos restablecidos.', 'ok'); P.refrescar(); } }); };
 
   P.iniciar();
 })();

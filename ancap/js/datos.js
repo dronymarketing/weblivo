@@ -8,7 +8,7 @@
    ============================================================ */
 (function () {
   'use strict';
-  var KEY = 'ag_v11', KCART = 'ag_carrito_v1', KSES = 'ag_sesion_v1';
+  var KEY = 'ag_v12', KCART = 'ag_carrito_v1', KSES = 'ag_sesion_v1';
   var TZ = 'America/Montevideo';
   var CAT = window.AG_CATALOGO || { cats: [], prov: [], prods: [] };
 
@@ -93,7 +93,7 @@
     var rnd = mulberry32(26112026);
     var ahora = Date.now(), H = 3600000, D = 24 * H;
     var E = {
-      version: 11, sembrado: ahora,
+      version: 12, sembrado: ahora,
       negocio: {
         nombre: 'Ancap Santa María', direccion: 'Av. Gral. José Garibaldi 1902, esq. José L. Terra', barrio: 'Goes, Montevideo',
         horario: 'Abierto las 24 horas, todos los días', telefono: '2203 4196', telefonoLink: '+59822034196',
@@ -123,7 +123,7 @@
         { id: 'u2', nombre: 'Mostrador', rol: 'mostrador', pin: '1111', activo: true },
         { id: 'u3', nombre: 'Taller', rol: 'taller', pin: '2222', activo: true }
       ],
-      config: { dueno: { celulares: [], eventos: { pedido: true, consulta: true, stock: true, cancelado: true } }, sonido: true },
+      config: { dueno: { celulares: [], eventos: { pedido: true, consulta: true, stock: true, cancelado: true } }, sonido: true, cadetes: ['Matías R.', 'Lucía F.', 'Diego S.'] },
       contador: { pedido: 1000, consulta: 200, compra: 0 }
     };
     // algunos productos por debajo del mínimo, para que el panel muestre qué reponer
@@ -168,7 +168,7 @@
         var viaje = trayecto(E.negocio, ped.cliente).min, prep = ped.estado === 'preparando' ? Math.floor(edad / 60000) + 6 + Math.floor(rnd() * 10) : Math.min(20 + 5 * Math.floor(rnd() * 3), Math.max(10, Math.floor(edad / 60000) - 8));
         ped.historial = [{ estado: 'nuevo', ts: ts, quien: 'Cliente' }];
         if (ped.estado !== 'nuevo' && ped.estado !== 'cancelado') { ped.prep = prep; ped.aceptado = ts + 2 * 60000; ped.historial.push({ estado: 'preparando', ts: ts + 2 * 60000, quien: 'Mostrador' }); }
-        if (ped.estado === 'en_camino' || ped.estado === 'entregado') ped.historial.push({ estado: 'en_camino', ts: ts + (2 + prep) * 60000, quien: 'Mostrador' });
+        if (ped.estado === 'en_camino' || ped.estado === 'entregado') { ped.cadete = E.config.cadetes[Math.floor(rnd() * E.config.cadetes.length)]; ped.historial.push({ estado: 'en_camino', ts: ts + (2 + prep) * 60000, quien: 'Mostrador' }); }
         if (ped.estado === 'entregado') { ped.historial.push({ estado: 'entregado', ts: ts + (2 + prep + viaje) * 60000, quien: 'Mostrador' }); }
         if (ped.estado === 'cancelado') { ped.historial.push({ estado: 'cancelado', ts: ts + 6 * 60000, quien: 'Administración', motivo: 'Producto sin stock' }); }
         E.pedidos.push(ped);
@@ -204,14 +204,14 @@
   var E = null, subs = [], canal = null, emitiendo = false;
   function cargar() {
     try { E = JSON.parse(localStorage.getItem(KEY)); } catch (e) { E = null; }
-    if (!E || E.version !== 11) { E = sembrar(); guardar(true); }
+    if (!E || E.version !== 12) { E = sembrar(); guardar(true); }
   }
   function guardar(silencioso) {
     try { localStorage.setItem(KEY, JSON.stringify(E)); } catch (e) { /* sin espacio o bloqueado: sigue en memoria */ }
     if (!silencioso) { try { if (canal) canal.postMessage({ t: 'cambio' }); } catch (e2) { } avisar('local'); }
   }
   function avisar(origen) { subs.forEach(function (f) { try { f(origen); } catch (e) { } }); }
-  function recargar() { try { var n = JSON.parse(localStorage.getItem(KEY)); if (n && n.version === 11) E = n; } catch (e) { } }
+  function recargar() { try { var n = JSON.parse(localStorage.getItem(KEY)); if (n && n.version === 12) E = n; } catch (e) { } }
   try { canal = new BroadcastChannel('ag-cambios'); canal.onmessage = function () { recargar(); avisar('otra'); }; } catch (e) { canal = null; }
   window.addEventListener('storage', function (ev) { if (ev.key === KEY) { recargar(); avisar('otra'); } else if (ev.key === KCART) avisar('carrito'); });
 
@@ -344,6 +344,14 @@
   function salir() { try { sessionStorage.removeItem(KSES); } catch (e) { } }
   function puede(rol, seccion) { return (PERMISOS[rol] || []).indexOf(seccion) >= 0; }
 
+  /* Cuándo llega el pedido, según el paso en el que va (hora estimada) */
+  function llegada(p) {
+    var viaje = trayecto(E.negocio, p.cliente).min * 60000, h = function (est) { var x = p.historial.filter(function (y) { return y.estado === est; }).pop(); return x ? x.ts : 0; };
+    if (p.estado === 'entregado') return h('entregado');
+    if (p.estado === 'en_camino') return h('en_camino') + viaje;
+    if (p.estado === 'preparando') return (p.aceptado || h('preparando')) + (p.prep || 25) * 60000 + viaje;
+    return p.ts + 25 * 60000 + viaje;
+  }
   function cambiarEstado(id, estado, quien, extra) {
     extra = extra || {};
     var p = E.pedidos.filter(function (x) { return x.id === id; })[0]; if (!p || ESTADOS.indexOf(estado) < 0 || p.estado === estado) return p;
@@ -351,6 +359,7 @@
     if (p.estado === 'cancelado' && estado !== 'cancelado') p.items.forEach(function (it) { var pr = prod(it.id); if (pr) pr.stock = Math.max(0, Math.round((pr.stock - it.cant) * 1000) / 1000); });
     var ahora = Date.now(), h = { estado: estado, ts: ahora, quien: quien };
     if (extra.motivo) h.motivo = String(extra.motivo);
+    if (estado === 'en_camino') { var cd = String(extra.cadete || '').trim(); p.cadete = cd || (E.config.cadetes || [])[0] || ''; if (p.cadete) h.cadete = p.cadete; }
     if (estado === 'preparando') { p.aceptado = ahora; p.prep = Math.max(5, Math.round(Number(extra.prep) || 25)); }
     p.estado = estado; p.historial.push(h);
     if (estado === 'cancelado') aviso('cancelado', 'Pedido #' + p.num + ' cancelado por ' + quien + (extra.motivo ? ' (' + extra.motivo + ')' : '') + '.');
@@ -423,6 +432,7 @@
     if (d.negocio) Object.keys(d.negocio).forEach(function (k) { E.negocio[k] = d.negocio[k]; });
     if (d.dueno) { E.config.dueno.celulares = d.dueno.celulares; Object.keys(d.dueno.eventos).forEach(function (k) { E.config.dueno.eventos[k] = d.dueno.eventos[k]; }); }
     if (d.sonido != null) E.config.sonido = !!d.sonido;
+    if (d.cadetes) E.config.cadetes = d.cadetes;
     reg(quien, 'Ajustes guardados'); guardar();
   }
   function marcarAvisos() { E.avisos.forEach(function (a) { a.leido = true; }); guardar(true); }
@@ -463,7 +473,7 @@
     producto: prod, precioDe: precioDe, nivelStock: nivelStock, zonas: function () { return E.zonas; }, banners: function () { return E.banners; },
     carrito: carrito, perfil: perfil, paso: paso, crearPedido: crearPedido, buscarPedido: buscarPedido, crearConsulta: crearConsulta,
     sesion: sesion, ingresar: ingresar, salir: salir, puede: puede,
-    cambiarEstado: cambiarEstado, sumarPrep: sumarPrep, pausar: pausar, ubicar: ubicar, distKm: distKm, trayecto: trayecto, ESTACION: ESTACION, MEDIOS: MEDIOS, guardarProducto: guardarProducto, ajustarStock: ajustarStock, guardarZona: guardarZona, borrarZona: borrarZona,
+    cambiarEstado: cambiarEstado, llegada: llegada, sumarPrep: sumarPrep, pausar: pausar, ubicar: ubicar, distKm: distKm, trayecto: trayecto, ESTACION: ESTACION, MEDIOS: MEDIOS, guardarProducto: guardarProducto, ajustarStock: ajustarStock, guardarZona: guardarZona, borrarZona: borrarZona,
     guardarBanner: guardarBanner, borrarBanner: borrarBanner, actualizarConsulta: actualizarConsulta, crearCompra: crearCompra, recibirCompra: recibirCompra,
     pagarCompra: pagarCompra, guardarUsuario: guardarUsuario, guardarAjustes: guardarAjustes, marcarAvisos: marcarAvisos, reiniciar: reiniciar,
     ventasPorDia: ventasPorDia, topProductos: topProductos, porZona: porZona, clientes: clientes

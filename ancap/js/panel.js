@@ -391,7 +391,7 @@
       var p = id ? A.producto(id) : { nombre: '', cat: A.categorias()[0], unidad: 'u', precio: '', oferta: 0, costo: '', minimo: 5, stock: 0, prov: E.proveedores[0].id, activo: true, destacado: false, alcohol: false, foto: '' };
       var ctl = UI.modal({
         titulo: nuevo ? 'Nuevo producto' : 'Editar producto', ancha: true,
-        cuerpo: (p.foto ? '<div class="foto-form">' + UI.foto(p, 'foto--grande') + '<small class="suave">Foto de ejemplo del producto</small></div>' : '') +
+        cuerpo: (p.foto ? '<div class="foto-form">' + UI.foto(p, 'foto--grande') + '</div>' : '') +
           '<label class="campo"><span>Nombre</span><input name="nombre" class="entrada" maxlength="40" value="' + esc(p.nombre) + '"' + ro + '></label>' +
           '<div class="fila-campos"><label class="campo"><span>Categoría</span><select name="cat" class="entrada"' + ro + '>' + UI.opciones(A.categorias(), p.cat) + '</select></label>' +
           '<label class="campo"><span>Se vende por</span><select name="unidad" class="entrada"' + (nuevo && admin ? '' : ' disabled') + '><option value="u"' + (p.unidad === 'u' ? ' selected' : '') + '>Unidad</option><option value="kg"' + (p.unidad === 'kg' ? ' selected' : '') + '>Kilo</option></select></label></div>' +

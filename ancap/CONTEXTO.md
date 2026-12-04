@@ -74,7 +74,7 @@ verlos sin JS, pasan a marcado fijo en cada archivo.
 
 ## Cómo funciona el borrador
 
-- **Todo vive en el navegador** (`localStorage`, clave `ag_v11`). Tienda y panel comparten datos: un pedido hecho en la tienda **aparece en el panel**
+- **Todo vive en el navegador** (`localStorage`, clave `ag_v12`). Tienda y panel comparten datos: un pedido hecho en la tienda **aparece en el panel**
   abierto en otra pestaña **del mismo navegador** (BroadcastChannel + evento `storage`) con aviso y sonido, y el cambio de estado se ve en el seguimiento.
   Entre aparatos distintos no se comparte nada: para eso hace falta la base real.
 - **Datos de ejemplo** (declarados en pantalla, en el pie): 112 productos de estación con foto (bancos de imágenes libres) (precios, costos y stock inventados), 10 zonas de envío con costos
@@ -119,9 +119,14 @@ aviso en vivo en el panel; permisos por rol; sin JavaScript y con «reducir movi
   *Empezar a preparar → Listo · sale a reparto → Marcar entregado*. Lo ya entregado o cancelado sale del tablero y queda en Ventas.
 - **Ventas** es el listado de todo lo vendido (antes era Pedidos): rango (hoy/ayer/7/30 días/mes), estado, forma de pago y búsqueda; indicadores de lo vendido, envíos cobrados,
   cancelados y reparto por forma de pago; descarga CSV; tocar un pedido abre el detalle completo (mapa, cliente, productos, pago, tiempos de cada paso e historial) ; **la estación sí puede cancelar un pedido** desde el detalle (pide el motivo; el stock vuelve a la tienda y hay que devolverle el dinero al cliente); **el cliente no puede cancelar** desde la tienda: solo ve el estado de su pedido.
-- **Pago:** **solo compra web, sin efectivo** (decisión provisoria hasta hablar con el cliente: si quisiera efectivo al recibir, habría que sumar la opción en el checkout, `crearPedido` y el recuadro de pago del tablero). El checkout muestra Mercado Pago de muestra. Cada pedido guarda `pago: {medio, estado, detalle?}`.
+- **Pago:** **solo compra web, sin efectivo** (decisión provisoria hasta hablar con el cliente: si quisiera efectivo al recibir, habría que sumar la opción en el checkout, `crearPedido` y el recuadro de pago del tablero). El checkout muestra Mercado Pago (la conexión real queda pendiente). Cada pedido guarda `pago: {medio, estado, detalle?}`.
 - **Mapa** (`UI.mapa`): el mismo mapa incrustado de Google Maps que el del pie de la tienda, con el domicilio marcado y todo el cuadro como enlace que abre ese punto en Google Maps
   (así es como el cliente va a elegir su ubicación). **Las coordenadas del domicilio son estimadas** (centro del barrio + variación fija por dirección) porque hoy el checkout pide
   solo calle y número: para producción hay que guardar la ubicación que el cliente marque en Google Maps (o geocodificar la dirección) en `cliente.lat/lng`.
 - **Colores:** cada sección va teñida y con reborde de su color (azul / turquesa); el aviso de pedidos nuevos usa el degradé azul a turquesa.
 - **Ganancia bruta:** está en el tile «Ventas de hoy» de Inicio (y en Ventas), solo para quien ve Reportes (Administración). Es lo vendido en productos, sin el envío, menos el costo de cada producto; el porcentaje es sobre el total vendido.
+
+## Seguimiento del pedido (cliente)
+- `pedido.html` abre solo después de comprar: check verde «Pedido recibido», llegada estimada, mapa con la estación y la casa (Leaflet + OpenStreetMap, `js/leaflet.js` y `css/leaflet.css` locales; la ruta sale del servicio público de OSRM y, si falla, es una línea recta), tarjeta del cadete, línea de tiempo y productos con foto. Se actualiza solo cuando el panel cambia el estado.
+- El cadete aparece en el mapa cuando el panel marca «Listo · sale a reparto» (pide elegir quién lo lleva; la lista de cadetes se edita en Ajustes › El local). Su posición se calcula con el tiempo del trayecto (`A.trayecto`): es una estimación, no un GPS.
+- Para producción: usar un proveedor de mapas con cuenta propia (los mosaicos públicos de OSM no son para tráfico comercial) y guardar la ubicación real que marque el cliente en lugar de la estimada.

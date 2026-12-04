@@ -1,0 +1,22 @@
+/* ANCAP SANTA MARÍA · seguimiento del pedido · escritorio (≥768 px) */
+#seguimiento { gap: 20px; }
+.rec { padding: 20px 24px; gap: 18px; }
+.rec__ok { width: 64px; height: 64px; }
+.rec__ok .icon { width: 34px; height: 34px; }
+.rec__t h1 { font-size: 28px; }
+.rec__t p { font-size: 15px; }
+.rec__n { font-size: 26px; }
+.seg__g { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.seg__izq, .seg__der { gap: 20px; }
+.seg__izq { position: sticky; top: calc(var(--nav-alto) + 16px); }
+.est { padding: 24px 26px; }
+.est__t { font-size: 40px; }
+.est__fase { font-size: 22px; }
+.est__d { font-size: 15.5px; }
+.smap__m { aspect-ratio: auto; height: 440px; }
+.smap__gm:hover { background: var(--azul-claro); }
+.cad { padding: 14px 18px; }
+.seg__bloque { padding: 22px; gap: 16px; }
+.seg__bloque h2 { font-size: 20px; }
+.its img, .its__sf { width: 64px; height: 64px; }
+.seg__acc { grid-template-columns: 1fr 1fr; }

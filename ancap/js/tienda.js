@@ -393,30 +393,149 @@
   }
 
   /* ---------- SEGUIMIENTO ---------- */
-  var PASOS = [['nuevo', 'Recibido'], ['preparando', 'Preparando'], ['en_camino', 'En camino'], ['entregado', 'Entregado']];
+  var MINUTO = 60000, RUTAS = {};
+  function iniciales(n) { var p = String(n || '').trim().split(/\s+/); return ((p[0] || '').charAt(0) + (p[1] || '').charAt(0)).toUpperCase(); }
+  function ultimo(p, est) { var h = p.historial.filter(function (x) { return x.estado === est; }).pop(); return h ? h.ts : 0; }
+  function kmEntre(a, b) { var k = 111.32, dx = (b[1] - a[1]) * k * Math.cos((a[0] + b[0]) * Math.PI / 360), dy = (b[0] - a[0]) * k; return Math.sqrt(dx * dx + dy * dy); }
+  /* punto del recorrido a una fracción (0 a 1) de su largo */
+  function puntoEn(ruta, f) {
+    var tot = 0, i, seg = [];
+    for (i = 1; i < ruta.length; i++) { var d = kmEntre(ruta[i - 1], ruta[i]); seg.push(d); tot += d; }
+    var obj = tot * Math.max(0, Math.min(1, f)), acu = 0;
+    for (i = 0; i < seg.length; i++) {
+      if (acu + seg[i] >= obj) { var t = seg[i] ? (obj - acu) / seg[i] : 0; return [ruta[i][0] + (ruta[i + 1][0] - ruta[i][0]) * t, ruta[i][1] + (ruta[i + 1][1] - ruta[i][1]) * t]; }
+      acu += seg[i];
+    }
+    return ruta[ruta.length - 1];
+  }
+
   function pedido() {
-    var form = $('#form-seguir'), caja = $('#seguimiento'), actual = null;
+    var form = $('#form-seguir'), caja = $('#seguimiento'), main = $('main'), actual = null, firmaVista = '', mapa = null, lineaRuta = null, marcaCad = null, ptoRuta = null;
+
+    function firma(p) { return [p.num, p.estado, p.prep || '', p.aceptado || '', p.cadete || '', p.historial.length].join('|'); }
+    function hh(ts) { return ts ? A.hora(ts) : ''; }
+    function llegaEn(p) {
+      var rest = (A.llegada(p) - Date.now()) / MINUTO;
+      if (rest <= 2) return 'Llega en un momento';
+      var lo = Math.max(1, Math.round(rest - 3)), hi = Math.round(rest + 5);
+      return 'Llega en ' + lo + ' a ' + hi + ' min';
+    }
+    function ficha(p) {
+      var est = p.estado, nom = esc((p.cliente.nombre || '').split(' ')[0]);
+      return ({
+        nuevo: ['Estamos por empezar', 'Ya recibimos tu pedido y tu pago, ' + nom + '. En un momento lo empezamos a preparar.'],
+        preparando: ['Preparando tu pedido', 'Lo estamos armando en la estación. Cuando salga, vas a ver al cadete en el mapa.'],
+        en_camino: [p.cadete ? esc(p.cadete) + ' va en camino' : 'Tu pedido va en camino', 'Seguilo en el mapa. Tené el celular a mano por si te llama.'],
+        entregado: ['Pedido entregado', 'Gracias por pedir en Ancap Santa María.']
+      })[est];
+    }
+
+    /* ----- mapa con Leaflet: estación, casa y, cuando sale el pedido, el cadete ----- */
+    function icono(cls, icon, txt) {
+      return L.divIcon({ className: 'pin-wrap', iconSize: [0, 0], html: '<span class="pin ' + cls + '">' + ic(icon) + '</span>' + (txt ? '<span class="pin__t">' + txt + '</span>' : '') });
+    }
+    function dibujarRuta(p) {
+      if (!mapa) return;
+      if (lineaRuta) { mapa.removeLayer(lineaRuta); lineaRuta = null; }
+      var r = ptoRuta; lineaRuta = L.layerGroup([L.polyline(r, { color: '#fff', weight: 10, opacity: .95, lineCap: 'round', lineJoin: 'round' }), L.polyline(r, { color: '#00457C', weight: 5, opacity: 1, lineCap: 'round', lineJoin: 'round' })]).addTo(mapa);
+      mapa.fitBounds(L.latLngBounds(r), { padding: [52, 52], animate: false });
+    }
+    function iniciarMapa(p) {
+      var el = $('#seg-mapa'); if (!el || !window.L) return;
+      var a = [N.lat, N.lng], b = [p.cliente.lat, p.cliente.lng];
+      mapa = L.map(el, { zoomControl: false, dragging: false, touchZoom: false, doubleClickZoom: false, scrollWheelZoom: false, boxZoom: false, keyboard: false, tap: false });
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(mapa);
+      ptoRuta = RUTAS[p.num] || [a, b];
+      L.marker(a, { icon: icono('pin--est', 'storefront-fill', 'Ancap Santa María'), interactive: false, keyboard: false }).addTo(mapa);
+      L.marker(b, { icon: icono('pin--casa', 'house-fill', 'Tu casa'), interactive: false, keyboard: false }).addTo(mapa);
+      dibujarRuta(p);
+      if (!RUTAS[p.num]) {
+        var num = p.num;
+        fetch('https://router.project-osrm.org/route/v1/driving/' + a[1] + ',' + a[0] + ';' + b[1] + ',' + b[0] + '?overview=full&geometries=geojson')
+          .then(function (r) { return r.json(); })
+          .then(function (j) {
+            if (!j.routes || !j.routes[0]) return;
+            var pts = j.routes[0].geometry.coordinates.map(function (c) { return [c[1], c[0]]; });
+            if (pts.length < 2) return;
+            RUTAS[num] = [a].concat(pts, [b]);
+            if (actual && actual.num === num) { ptoRuta = RUTAS[num]; dibujarRuta(actual); vivo(); }
+          }).catch(function () { });
+      }
+    }
+
+    /* ----- lo que cambia segundo a segundo: el cadete en el mapa y el tiempo que falta ----- */
+    function vivo() {
+      var p = actual; if (!p) return;
+      var eta = $('#seg-eta'); if (eta && (p.estado === 'nuevo' || p.estado === 'preparando' || p.estado === 'en_camino')) eta.textContent = llegaEn(p);
+      var hora = $('#seg-hora'); if (hora && p.estado !== 'entregado') hora.textContent = 'Hora estimada ' + hh(A.llegada(p));
+      if (!mapa) return;
+      if (p.estado === 'en_camino') {
+        var ini = ultimo(p, 'en_camino'), dur = Math.max(1, A.trayecto(N, p.cliente).min) * MINUTO, f = Math.min(.96, Math.max(.03, (Date.now() - ini) / dur));
+        var pos = puntoEn(ptoRuta, f);
+        if (!marcaCad) marcaCad = L.marker(pos, { icon: icono('pin--cad', 'motorcycle'), interactive: false, keyboard: false, zIndexOffset: 500 }).addTo(mapa); else marcaCad.setLatLng(pos);
+      } else if (marcaCad) { mapa.removeLayer(marcaCad); marcaCad = null; }
+    }
+
+    function paso(estado, titulo, sub, hora, p, idx) {
+      var orden = ['nuevo', 'preparando', 'en_camino', 'entregado'], act = orden.indexOf(p.estado), mia = orden.indexOf(estado);
+      var cls = mia < act || p.estado === 'entregado' ? 'hecho' : (mia === act ? 'actual' : '');
+      return '<li class="' + cls + '"><span class="tl__p">' + (cls === 'hecho' ? ic('check') : '') + '</span><div class="tl__c"><strong>' + titulo + '</strong>' + (sub ? '<small>' + sub + '</small>' : '') + '</div><span class="tl__h num">' + (cls ? hora : '') + '</span></li>';
+    }
+
     function mostrar(p) {
-      actual = p;
-      var idx = PASOS.map(function (x) { return x[0]; }).indexOf(p.estado), cancel = p.estado === 'cancelado';
-      var tiempo = function (est) { var h = p.historial.filter(function (x) { return x.estado === est; })[0]; return h ? A.hora(h.ts) : ''; };
-      caja.hidden = false; form.hidden = true;
-      caja.innerHTML = '<div class="seg__cab"><div><p class="micro">Pedido</p><h1 class="seg__num num">#' + p.num + '</h1><p class="seg__sub">' + A.fecha(p.ts) + ' · ' + esc(p.cliente.nombre) + '</p></div><span class="pill pill--' + p.estado + '">' + A.ESTADO_TXT[p.estado] + '</span></div>' +
-        (cancel ? '<div class="aviso-caja aviso-caja--error">' + ic('x-circle') + 'Este pedido se canceló. Si pagaste, te devolvemos el importe. Llamanos al ' + esc(N.telefono) + '.</div>' :
-          '<ol class="pasos">' + PASOS.map(function (s, i) { return '<li class="' + (i < idx ? 'hecho' : (i === idx ? 'actual' : '')) + '"><span class="pasos__p">' + (i < idx ? ic('check') : (i + 1)) + '</span><span class="pasos__t">' + s[1] + '</span><span class="pasos__h num">' + (i <= idx ? tiempo(s[0]) : '') + '</span></li>'; }).join('') + '</ol>') +
-        '<div class="seg__cols"><section><h2>Qué pediste</h2><ul class="res__items">' + p.items.map(function (i) { return '<li><span>' + esc(i.nombre) + ' <small class="num">× ' + (i.unidad === 'kg' ? A.cant(i.cant, 'kg') : i.cant) + '</small></span><span class="num">' + pesos(i.subtotal) + '</span></li>'; }).join('') + '</ul>' +
-        '<dl class="res__tot"><div><dt>Subtotal</dt><dd class="num">' + pesos(p.subtotal) + '</dd></div><div><dt>Envío</dt><dd class="num">' + (p.envio ? pesos(p.envio) : 'Gratis') + '</dd></div><div class="res__total"><dt>Total</dt><dd class="num">' + pesos(p.total) + '</dd></div></dl></section>' +
-        '<section><h2>Dónde lo llevamos</h2><p>' + esc(p.cliente.direccion) + '<br>' + esc(p.cliente.zonaNombre) + (p.cliente.referencia ? '<br><span class="suave">' + esc(p.cliente.referencia) + '</span>' : '') + '</p><p class="suave">Pago de muestra: no se cobró nada.</p>' +
-        '<a class="btn btn--borde btn--ancho" href="tel:' + N.telefonoLink + '">' + ic('phone') + 'Llamar al local</a><button class="btn btn--borde btn--ancho" id="otro-pedido">Buscar otro pedido</button></section></div>';
-      var o = $('#otro-pedido'); if (o) o.addEventListener('click', function () { actual = null; caja.hidden = true; form.hidden = false; history.replaceState(null, '', 'pedido.html'); });
+      var f = firma(p);
+      actual = p; caja.hidden = false; form.hidden = true; main.classList.add('pag--ancha');
+      if (f === firmaVista) { vivo(); return; }
+      firmaVista = f;
+      if (mapa) { mapa.remove(); mapa = null; marcaCad = null; lineaRuta = null; }
+      var est = p.estado, cancel = est === 'cancelado', fi = ficha(p), orden = ['nuevo', 'preparando', 'en_camino', 'entregado'], act = orden.indexOf(est);
+      var ec = est === 'en_camino';
+      var cab = '<div class="rec"><span class="rec__ok">' + ic('check') + '</span><div class="rec__t"><h1>Pedido recibido</h1><p>' + A.fecha(p.ts) + ' · ' + esc(p.cliente.nombre) + '</p></div><span class="rec__n num">#' + p.num + '</span></div>';
+      if (cancel) {
+        caja.innerHTML = cab + '<div class="aviso-caja aviso-caja--error seg__canc">' + ic('x-circle') + '<span>Este pedido se canceló. Si pagaste, te devolvemos el importe. Llamanos al ' + esc(N.telefono) + ' si tenés dudas.</span></div>' +
+          '<div class="seg__acc"><a class="btn btn--amarillo btn--ancho" href="tel:' + N.telefonoLink + '">' + ic('phone') + 'Llamar a la estación</a><button class="btn btn--borde btn--ancho" id="otro-pedido">Buscar otro pedido</button></div>';
+        enlazar(); return;
+      }
+      var estado = '<section class="est"><p class="est__sup">' + (est === 'entregado' ? 'Entregado a las ' + hh(ultimo(p, 'entregado')) : 'Llegada estimada') + '</p>' +
+        (est === 'entregado' ? '' : '<p class="est__t" id="seg-eta">' + llegaEn(p) + '</p><p class="est__h" id="seg-hora">Hora estimada ' + hh(A.llegada(p)) + '</p>') +
+        '<div class="barra" aria-hidden="true">' + orden.map(function (o, i) { return '<i class="' + (i < act || est === 'entregado' ? 'hecho' : (i === act ? 'actual' : '')) + '"></i>'; }).join('') + '</div>' +
+        '<h2 class="est__fase">' + fi[0] + '</h2><p class="est__d">' + fi[1] + '</p></section>';
+      var gm = 'https://www.google.com/maps/dir/?api=1&origin=' + N.lat + ',' + N.lng + '&destination=' + p.cliente.lat + ',' + p.cliente.lng;
+      var mapaH = '<section class="smap"><div id="seg-mapa" class="smap__m" role="img" aria-label="Mapa con la estación y tu casa"></div>' +
+        '<span class="smap__chip' + (ec ? ' smap__chip--vivo' : '') + '">' + (ec ? '<i></i>En vivo' : (est === 'entregado' ? ic('check-circle') + 'Entregado' : ic('clock') + 'El cadete aparece al salir tu pedido')) + '</span>' +
+        '<a class="smap__gm" href="' + gm + '" target="_blank" rel="noopener">' + ic('arrow-up-right') + 'Google Maps</a></section>';
+      var cadH = '<section class="cad' + (p.cadete ? '' : ' cad--espera') + '"><span class="cad__av">' + (p.cadete ? esc(iniciales(p.cadete)) : ic('motorcycle')) + '</span>' +
+        '<div class="cad__t"><strong>' + (p.cadete ? esc(p.cadete) : 'Tu cadete') + '</strong><small>' + (est === 'entregado' ? 'Entregó tu pedido' : (ec ? 'Cadete de Ancap · va en moto' : 'Lo asignamos cuando tu pedido sale de la estación')) + '</small></div>' +
+        '<a class="btn btn--borde cad__ll" href="tel:' + N.telefonoLink + '" aria-label="Llamar a la estación">' + ic('phone') + 'Llamar</a></section>';
+      var tl = '<section class="seg__bloque"><h2>Seguimiento</h2><ol class="tl">' +
+        paso('nuevo', 'Pedido recibido', 'Pago confirmado con Mercado Pago', hh(p.ts), p) +
+        paso('preparando', 'Preparando tu pedido', est === 'preparando' ? 'Listo en unos ' + Math.max(1, Math.round(((p.aceptado || ultimo(p, 'preparando')) + (p.prep || 25) * MINUTO - Date.now()) / MINUTO)) + ' min' : (act > 1 ? 'Armado en el local' : 'Arrancamos en cuanto lo veamos'), hh(ultimo(p, 'preparando')), p) +
+        paso('en_camino', 'En camino', p.cadete ? 'Lo lleva ' + esc(p.cadete) + ' en moto' : 'Sale con el cadete', hh(ultimo(p, 'en_camino')), p) +
+        paso('entregado', 'Entregado', est === 'entregado' ? 'Que lo disfrutes' : 'Llegada estimada ' + hh(A.llegada(p)), hh(ultimo(p, 'entregado')), p) + '</ol></section>';
+      var items = '<section class="seg__bloque"><h2>Lo que pediste</h2><ul class="its">' + p.items.map(function (i) {
+        var pr = A.producto(i.id);
+        return '<li>' + (pr && pr.foto ? '<img src="' + pr.foto + '" alt="" width="64" height="64" loading="lazy">' : '<span class="its__sf">' + ic('image') + '</span>') +
+          '<div class="its__t"><strong>' + esc(i.nombre) + '</strong><small class="num">' + (i.unidad === 'kg' ? A.cant(i.cant, 'kg') : i.cant + (i.cant === 1 ? ' unidad' : ' unidades')) + '</small></div><span class="num its__p">' + pesos(i.subtotal) + '</span></li>';
+      }).join('') + '</ul><dl class="res__tot"><div><dt>Subtotal</dt><dd class="num">' + pesos(p.subtotal) + '</dd></div><div><dt>Envío</dt><dd class="num">' + (p.envio ? pesos(p.envio) : 'Gratis') + '</dd></div><div class="res__total"><dt>Total</dt><dd class="num">' + pesos(p.total) + '</dd></div></dl></section>';
+      var donde = '<section class="seg__bloque"><h2>Entrega y pago</h2><div class="dato">' + ic('map-pin') + '<div><strong>' + esc(p.cliente.direccion) + '</strong><small>' + esc(p.cliente.zonaNombre) + (p.cliente.referencia ? ' · ' + esc(p.cliente.referencia) : '') + '</small></div></div>' +
+        '<div class="dato dato--ok">' + ic('check-circle') + '<div><strong>Pagado con Mercado Pago</strong><small>' + pesos(p.total) + ' · no tenés que pagar nada al recibirlo</small></div></div></section>';
+      caja.innerHTML = cab + '<div class="seg__g"><div class="seg__izq">' + estado + mapaH + cadH + '</div><div class="seg__der">' + tl + items + donde +
+        '<div class="seg__acc"><a class="btn btn--borde btn--ancho" href="tel:' + N.telefonoLink + '">' + ic('phone') + 'Llamar a la estación</a><button class="btn btn--borde btn--ancho" id="otro-pedido">Buscar otro pedido</button></div></div></div>';
+      enlazar();
+      iniciarMapa(p); vivo();
+    }
+    function enlazar() {
+      var o = $('#otro-pedido'); if (o) o.addEventListener('click', function () { actual = null; firmaVista = ''; if (mapa) { mapa.remove(); mapa = null; } caja.hidden = true; form.hidden = false; main.classList.remove('pag--ancha'); history.replaceState(null, '', 'pedido.html'); });
     }
     function buscar(n, t) {
       var p = A.buscarPedido(n, t);
       if (!p) { $('#seg-error').textContent = 'No encontramos ese pedido. Revisá el número y el celular con el que lo hiciste.'; $('#seg-error').hidden = false; return; }
       $('#seg-error').hidden = true; mostrar(p);
     }
+    function refrescar() { if (actual) { var p = A.buscarPedido(actual.num, actual.cliente.tel); if (p) mostrar(p); } }
     form.addEventListener('submit', function (e) { e.preventDefault(); buscar(form.num.value, form.tel.value); });
-    window.__refrescar = function () { if (actual) { var p = A.buscarPedido(actual.num, actual.cliente.tel); if (p) mostrar(p); } };
+    window.__refrescar = refrescar;
+    setInterval(function () { if (!document.hidden) refrescar(); }, 2000);
     var P = qs(), ult = null; try { ult = JSON.parse(sessionStorage.getItem('ag_ultimo')); } catch (e) { }
     if (P.n) { form.num.value = P.n; if (ult && String(ult.n) === P.n) buscar(ult.n, ult.t); }
   }

@@ -99,6 +99,7 @@
       '<div class="ped__hora"><strong>' + hhmm(p.ts) + '</strong><small>' + A.hace(p.ts) + '</small></div>' + chipTiempo(p) + '</header>' +
       mapaPedido(p, 1.95) + bloqueCliente(p) + bloqueItems(p) + bloquePago(p) + bloqueTotales(p) +
       (p.mayor18 ? '<div class="nota nota--alerta">' + ico('warning-circle') + '<span>Lleva alcohol: pedile la cédula al entregar.</span></div>' : '') +
+      (p.estado === 'en_camino' && p.cadete ? '<div class="ped__cadete">' + ico('motorcycle') + '<span>Lo lleva <strong>' + esc(p.cadete) + '</strong></span></div>' : '') +
       acc + '<button type="button" class="ped__detalle" data-acc="pedido"' + id + '>' + ico('receipt') + 'Ver detalle del pedido' + ico('caret-right') + '</button></article>';
   }
   /* ============================ PEDIDOS (tablero en vivo) ============================ */
@@ -162,6 +163,19 @@
   P.acciones.avanzar = function (id) {
     var p = pedido(id), sig = p && { nuevo: 'preparando', preparando: 'en_camino', en_camino: 'entregado' }[p.estado]; if (!sig) return;
     var txt = { preparando: 'en preparación', en_camino: 'sale a reparto', entregado: 'entregado' }[sig];
+    var cds = A.get().config.cadetes || [];
+    if (sig === 'en_camino' && cds.length) {
+      UI.modal({
+        titulo: 'Sale a reparto · #' + p.num,
+        cuerpo: '<p class="suave" style="margin-bottom:12px">Elegí quién lo lleva. El cliente lo ve en su celular y empieza a seguirlo en el mapa.</p><div class="motivos motivos--azul">' +
+          cds.map(function (c, i) { return '<label class="motivo"><input type="radio" name="cadete" value="' + esc(c) + '"' + (i === 0 ? ' checked' : '') + '><span>' + esc(c) + '</span></label>'; }).join('') + '</div>',
+        acciones: [{ texto: 'Volver', clase: 'btn--linea' }, { texto: 'Sale a reparto', clase: 'btn--tinta', icono: 'motorcycle', cerrar: false, accion: function (ctl) {
+          var c = (ctl.$('input[name=cadete]:checked') || {}).value || '';
+          UI.hacer(function () { return A.cambiarEstado(id, sig, P.quien(), { cadete: c }); }, 'Pedido #' + p.num + ': ' + txt + (c ? ' con ' + c : '') + '.'); ctl.cerrar(); P.refrescar(); return false;
+        } }]
+      });
+      return;
+    }
     UI.hacer(function () { return A.cambiarEstado(id, sig, P.quien()); }, 'Pedido #' + p.num + ': ' + txt + '.'); P.refrescar();
   };
   P.acciones.pedido = function (id) { P.verPedido(id); };
@@ -187,7 +201,7 @@
   /* Recibido, en preparación, en camino, entregado: hora de cada paso y cuánto tardó */
   function tiemposPedido(p) {
     function min(a, b) { return Math.max(1, Math.round((b - a) / MIN)); }
-    var pasos = [['nuevo', 'Recibido y pagado', p.ts], ['preparando', 'Empezó a prepararse', cuando(p, 'preparando')], ['en_camino', 'Salió a reparto', cuando(p, 'en_camino')], [p.estado === 'cancelado' ? 'cancelado' : 'entregado', p.estado === 'cancelado' ? 'Cancelado' : 'Entregado', cuando(p, p.estado === 'cancelado' ? 'cancelado' : 'entregado')]];
+    var pasos = [['nuevo', 'Recibido y pagado', p.ts], ['preparando', 'Empezó a prepararse', cuando(p, 'preparando')], ['en_camino', 'Salió a reparto' + (p.cadete ? ' con ' + esc(p.cadete) : ''), cuando(p, 'en_camino')], [p.estado === 'cancelado' ? 'cancelado' : 'entregado', p.estado === 'cancelado' ? 'Cancelado' : 'Entregado', cuando(p, p.estado === 'cancelado' ? 'cancelado' : 'entregado')]];
     var li = pasos.filter(function (x) { return x[2]; }).map(function (x) { return '<li><span>' + x[1] + '</span><small>' + hhmm(x[2]) + '</small></li>'; }).join('');
     var fin = cuando(p, 'entregado'), prep = cuando(p, 'preparando'), sal = cuando(p, 'en_camino');
     var datos = [];
@@ -211,7 +225,7 @@
         mapaPedido(p, 2.3) +
         '<section class="det-sec det-sec--c"><h3>Cliente y domicilio</h3>' + bloqueCliente(p, true) + '</section>' +
         '<section class="det-sec"><h3>Productos</h3>' + bloqueItems(p, true) + bloqueTotales(p) + (p.mayor18 ? '<div class="nota nota--alerta">' + ico('warning-circle') + '<span>Lleva bebidas alcohólicas: el cliente confirmó que es mayor de 18. Pedile la cédula al entregar.</span></div>' : '') + '</section>' +
-        '<section class="det-sec"><h3>Pago</h3>' + bloquePago(p) + '<p class="suave" style="font-size:13.5px;margin-top:8px">Pago de muestra: no se cobró ningún importe real.</p></section>' +
+        '<section class="det-sec"><h3>Pago</h3>' + bloquePago(p) + '</section>' +
         '<section class="det-sec"><h3>Tiempos</h3>' + tiemposPedido(p) + '</section>' +
         '<section class="det-sec"><h3>Historial</h3><ul class="hist">' + p.historial.map(function (x) { return '<li><span>' + A.ESTADO_TXT[x.estado] + (x.motivo ? ' · ' + esc(x.motivo) : '') + '</span><small>' + A.fecha(x.ts) + ' · ' + esc(x.quien) + '</small></li>'; }).join('') + '</ul></section>'
     });

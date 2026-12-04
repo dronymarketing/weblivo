@@ -281,8 +281,6 @@ html.cab-compacta { --cab-alto: var(--nav-alto); }
 .res__tot .res__total { font-size: clamp(20px, 1.6vw, 26px); }
 
 /* Seguimiento */
-.seg__cols { grid-template-columns: 1.3fr 1fr; column-gap: var(--sp-6); }
-.seg__num { font-size: clamp(34px, 3.4vw, 52px); }
 
 /* Consulta al taller */
 .fila2 { grid-template-columns: 1fr 1fr; }

@@ -216,3 +216,9 @@
 
 /* Inicio · 3 indicadores de los últimos 7 días */
 .mini-kpis--3 .mini-kpi:last-child { grid-column: 1 / -1; }
+
+/* Cadete asignado */
+.motivos--azul .motivo input { accent-color: var(--acento); }
+.motivos--azul .motivo:has(input:checked) { border-color: var(--acento); background: var(--acento-suave); color: var(--acento); }
+.ped__cadete { display: flex; align-items: center; gap: 10px; margin: 0 14px 12px; padding: 10px 12px; border-radius: 12px; background: var(--ped-curso-suave, #E4F4F6); color: var(--ped-curso-texto, #08616F); font-size: 14px; }
+.ped__cadete .icon { width: 20px; height: 20px; flex-shrink: 0; }
