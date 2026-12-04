@@ -113,16 +113,14 @@ aviso en vivo en el panel; permisos por rol; sin JavaScript y con «reducir movi
 **Sin probar en un celular real** (la barra de direcciones de Chrome Android no se reproduce en el navegador de pruebas).
 
 ## Pedidos (tablero en vivo) y Ventas
-- **Pedidos** (`js/panel-pedidos.js`, `css/panel-pedidos*.css`) es un tablero al estilo de las apps de delivery: secciones *Nuevos · En curso · Listos hoy*
-  (en celular y tablet son pestañas con contador). Cada tarjeta muestra hora, cuenta regresiva (espera / listo en / llega en), **mapa del domicilio**, cliente con
-  botones de llamar, WhatsApp y cómo llegar, productos con foto, **recuadro de pago** (Mercado Pago o tarjeta, siempre pagado online), totales y el botón del paso
-  siguiente: elegir 15/25/35/45 min → *Aceptar* → *Listo · sale a reparto* → *Marcar entregado*. *Rechazar* pide un motivo. El interruptor de arriba **pausa la tienda**
-  (el checkout avisa que no se toman pedidos). Un aviso azul-turquesa con campana indica los pedidos nuevos sin aceptar.
+- **Pedidos** (`js/panel-pedidos.js`, `css/panel-pedidos*.css`) es un tablero en vivo con dos secciones: *Nuevos* (azul) y *En curso* (turquesa, junta «preparando» y «en camino»). Los pedidos entran
+  **ya pagados**: no hay aceptar ni rechazar (para eso está el interruptor «Recibiendo pedidos», que **pausa la tienda**). Cada tarjeta muestra hora, cuenta regresiva, **mapa del domicilio**,
+  cliente con llamar / WhatsApp / cómo llegar, productos con foto, **recuadro de pago** (Mercado Pago o tarjeta), totales y un solo botón para el paso que sigue:
+  *Empezar a preparar → Listo · sale a reparto → Marcar entregado*. Lo ya entregado o cancelado sale del tablero y queda en Ventas.
 - **Ventas** es el listado de todo lo vendido (antes era Pedidos): rango (hoy/ayer/7/30 días/mes), estado, forma de pago y búsqueda; indicadores de lo vendido, envíos cobrados,
-  cancelados y reparto por forma de pago; descarga CSV; «Ver» abre el detalle con mapa e historial.
+  cancelados y reparto por forma de pago; descarga CSV; tocar un pedido abre el detalle completo (mapa, cliente, productos, pago, tiempos de cada paso e historial) y desde ahí se puede cancelar (hay que devolver el dinero).
 - **Pago:** **solo compra web, sin efectivo** (decisión provisoria hasta hablar con el cliente: si quisiera efectivo al recibir, habría que sumar la opción en el checkout, `crearPedido` y el recuadro de pago del tablero). El checkout muestra Mercado Pago de muestra. Cada pedido guarda `pago: {medio, estado, detalle?}`.
 - **Mapa** (`UI.mapa`): el mismo mapa incrustado de Google Maps que el del pie de la tienda, con el domicilio marcado y todo el cuadro como enlace que abre ese punto en Google Maps
   (así es como el cliente va a elegir su ubicación). **Las coordenadas del domicilio son estimadas** (centro del barrio + variación fija por dirección) porque hoy el checkout pide
   solo calle y número: para producción hay que guardar la ubicación que el cliente marque en Google Maps (o geocodificar la dirección) en `cliente.lat/lng`.
-- **Tablero en dos fases:** *Nuevos* (azul) y *En curso* (turquesa, agrupa «preparando» y «en camino» con una etiqueta en cada pedido); *Listos hoy* es el historial del día. Cada sección va
-  teñida y con reborde de su color; el aviso de pedidos nuevos usa el degradé azul a turquesa.
+- **Colores:** cada sección va teñida y con reborde de su color (azul / turquesa); el aviso de pedidos nuevos usa el degradé azul a turquesa.

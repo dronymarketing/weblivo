@@ -2,7 +2,8 @@
    ANCAP SANTA MARÍA — panel · PEDIDOS (en vivo) y VENTAS
    Pedidos: tablero para atender los pedidos que entran por la tienda,
    con mapa del domicilio, hora, productos, forma de pago y los botones
-   de cada paso (aceptar → preparar → reparto → entregado).
+   de cada paso (preparar → reparto → entregado). Los pedidos entran ya pagados: no se aceptan ni se rechazan
+   (para eso está el interruptor «Recibiendo pedidos»).
    Ventas: el listado de todo lo vendido, para llevar el control.
    Se carga después de panel.js y antes de panel-gestion.js.
    ============================================================ */
@@ -22,7 +23,7 @@
   function mmss(ms) { ms = Math.max(0, ms); var s = Math.floor(ms / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
   var BADGE_MEDIO = { mercadopago: 'credit-card', tarjeta: 'credit-card' };
 
-  /* Cuenta regresiva (o de espera) de cada pedido. k: esp = espera sin aceptar · prep = hasta que esté listo · ruta = hasta que llega */
+  /* Cuenta regresiva (o de espera) de cada pedido. k: esp = espera sin empezar a preparar · prep = hasta que esté listo · ruta = hasta que llega */
   function calcTiempo(k, t) {
     var d = Date.now() - t;
     if (k === 'esp') return { txt: 'Esperando ' + mmss(d), cls: d > 4 * MIN ? 'rojo' : d > 2 * MIN ? 'ambar' : 'nuevo' };
@@ -87,9 +88,7 @@
   function tarjeta(p, S) {
     var v = viaje(p), id = ' data-id="' + p.id + '"', acc = '';
     if (p.estado === 'nuevo') {
-      var sel = (S.prep && S.prep[p.id]) || 25;
-      acc = '<div class="ped__prep"><span>Lo preparamos en</span><div class="ped__mins" role="group" aria-label="Tiempo de preparación">' + [15, 25, 35, 45].map(function (m) { return '<button type="button" class="min" data-acc="prep-sel"' + id + ' data-min="' + m + '" aria-pressed="' + (sel === m) + '">' + m + '<small>min</small></button>'; }).join('') + '</div></div>' +
-        '<div class="ped__botones"><button type="button" class="btn btn--linea ped__rechazar" data-acc="rechazar"' + id + '>' + ico('x') + 'Rechazar</button><button type="button" class="btn btn--grande ped__aceptar" data-acc="aceptar"' + id + '>' + ico('check') + 'Aceptar pedido</button></div>';
+      acc = '<div class="ped__botones ped__botones--uno"><button type="button" class="btn btn--grande ped__aceptar" data-acc="avanzar"' + id + '>' + ico('package') + 'Empezar a preparar</button></div>';
     } else if (p.estado === 'preparando') {
       acc = '<div class="ped__botones"><button type="button" class="btn btn--linea" data-acc="mas-prep"' + id + '>' + ico('plus') + '5 min</button><button type="button" class="btn btn--grande ped__sale" data-acc="avanzar"' + id + '>' + ico('motorcycle') + 'Listo · sale a reparto</button></div>';
     } else if (p.estado === 'en_camino') {
@@ -102,30 +101,21 @@
       (p.mayor18 ? '<div class="nota nota--alerta">' + ico('warning-circle') + '<span>Lleva alcohol: pedile la cédula al entregar.</span></div>' : '') +
       acc + '<button type="button" class="ped__detalle" data-acc="pedido"' + id + '>' + ico('receipt') + 'Ver detalle del pedido' + ico('caret-right') + '</button></article>';
   }
-  function tarjetaListo(p) {
-    var cancel = p.estado === 'cancelado', h = cuando(p, p.estado), g = pagoDe(p);
-    return '<article class="ped ped--listo' + (cancel ? ' ped--cancelado' : '') + '" data-id="' + p.id + '"><button type="button" class="ped__fila" data-acc="pedido" data-id="' + p.id + '"><span class="ped__num"><strong>#' + p.num + '</strong></span>' +
-      '<span class="ped__fila-d"><strong>' + esc(p.cliente.nombre) + '</strong><small>' + esc(p.cliente.zonaNombre) + ' · ' + (cancel ? 'cancelado ' : 'entregado ') + hhmm(h || p.ts) + '</small></span>' +
-      '<span class="ped__fila-p">' + ico(BADGE_MEDIO[g.medio]) + esc(A.MEDIOS[g.medio]) + '</span><span class="ped__fila-t">' + (cancel ? '<s>' + F.din(p.total) + '</s>' : F.din(p.total)) + '</span></button></article>';
-  }
-
   /* ============================ PEDIDOS (tablero en vivo) ============================ */
   var COLS = [
     { k: 'nuevo', t: 'Nuevos', ic: 'bell', vacio: 'No hay pedidos nuevos. Cuando entre uno, suena el aviso.' },
-    { k: 'curso', t: 'En curso', ic: 'package', vacio: 'No hay pedidos en preparación ni en reparto.' },
-    { k: 'listo', t: 'Listos hoy', ic: 'check-circle', vacio: 'Todavía no se entregó ningún pedido hoy.' }
+    { k: 'curso', t: 'En curso', ic: 'package', vacio: 'No hay pedidos en preparación ni en reparto.' }
   ];
   function limite(p) { return p.estado === 'preparando' ? (p.aceptado || p.ts) + (p.prep || 25) * MIN : (cuando(p, 'en_camino') || 0) + viaje(p).min * MIN; }
   function grupos() {
-    var E = A.get(), h0 = P.inicioDia(Date.now()), g = { nuevo: [], curso: [], listo: [] };
+    var E = A.get(), g = { nuevo: [], curso: [] };
     E.pedidos.forEach(function (p) {
-      if (p.estado === 'entregado' || p.estado === 'cancelado') { if ((cuando(p, p.estado) || p.ts) >= h0) g.listo.push(p); }
-      else if (p.estado === 'nuevo') g.nuevo.push(p); else g.curso.push(p);
+      if (p.estado === 'entregado' || p.estado === 'cancelado') return;
+      if (p.estado === 'nuevo') g.nuevo.push(p); else g.curso.push(p);
     });
     g.nuevo.sort(function (a, b) { return a.ts - b.ts; });
     /* en curso: primero lo que se está preparando (el que antes tiene que salir arriba), después lo que ya va en camino */
     g.curso.sort(function (a, b) { return (a.estado === b.estado ? 0 : a.estado === 'preparando' ? -1 : 1) || limite(a) - limite(b); });
-    g.listo.sort(function (a, b) { return (cuando(b, b.estado) || b.ts) - (cuando(a, a.estado) || a.ts); });
     return g;
   }
   P.rutas.pedidos = {
@@ -153,7 +143,7 @@
       h += '<div class="tablero">' + COLS.map(function (c) {
         var l = g[c.k];
         return '<section class="col col--' + c.k + (S.col === c.k ? ' is-activa' : '') + '" data-col="' + c.k + '"><header class="col__cab">' + ico(c.ic) + '<h2>' + c.t + '</h2><b>' + l.length + '</b></header>' +
-          '<div class="col__lista">' + (l.length ? l.map(function (p) { return c.k === 'listo' ? tarjetaListo(p) : tarjeta(p, S); }).join('') : '<div class="col__vacio">' + ico(c.ic) + '<p>' + c.vacio + '</p></div>') + '</div></section>';
+          '<div class="col__lista">' + (l.length ? l.map(function (p) { return tarjeta(p, S); }).join('') : '<div class="col__vacio">' + ico(c.ic) + '<p>' + c.vacio + '</p></div>') + '</div></section>';
       }).join('') + '</div>';
       P.zona(h);
     },
@@ -165,21 +155,13 @@
     UI.$$('.tab-ped').forEach(function (b) { b.setAttribute('aria-selected', b.dataset.id === id); });
     UI.$$('.col').forEach(function (c) { c.classList.toggle('is-activa', c.dataset.col === id); });
   };
-  P.acciones['prep-sel'] = function (id, el) {
-    var S = P.est('pedidos'); (S.prep || (S.prep = {}))[id] = +el.dataset.min;
-    UI.$$('.min[data-id="' + id + '"]').forEach(function (b) { b.setAttribute('aria-pressed', b === el); });
-  };
-  P.acciones.aceptar = function (id) {
-    var p = pedido(id), S = P.est('pedidos'), m = (S.prep && S.prep[id]) || 25; if (!p || p.estado !== 'nuevo') return;
-    UI.hacer(function () { return A.cambiarEstado(id, 'preparando', P.quien(), { prep: m }); }, 'Pedido #' + p.num + ' aceptado: listo en ' + m + ' min.'); P.refrescar();
-  };
   P.acciones['mas-prep'] = function (id) {
     var p = pedido(id); if (!p) return;
     UI.hacer(function () { return A.sumarPrep(id, 5, P.quien()); }, 'Pedido #' + p.num + ': 5 minutos más de preparación.'); P.refrescar();
   };
   P.acciones.avanzar = function (id) {
     var p = pedido(id), sig = p && { nuevo: 'preparando', preparando: 'en_camino', en_camino: 'entregado' }[p.estado]; if (!sig) return;
-    var txt = { preparando: 'aceptado', en_camino: 'sale a reparto', entregado: 'entregado' }[sig];
+    var txt = { preparando: 'en preparación', en_camino: 'sale a reparto', entregado: 'entregado' }[sig];
     UI.hacer(function () { return A.cambiarEstado(id, sig, P.quien()); }, 'Pedido #' + p.num + ': ' + txt + '.'); P.refrescar();
   };
   P.acciones.pedido = function (id) { P.verPedido(id); };
@@ -189,27 +171,39 @@
     if (!nuevo) return hacer();
     UI.confirmar('Pausar los pedidos', 'La tienda va a mostrar que no está tomando pedidos hasta que la reanudes. Los pedidos que ya entraron siguen igual.', { ok: 'Pausar', cancelar: 'Seguir recibiendo', peligro: true }).then(function (si) { if (si) hacer(); });
   };
-  var MOTIVOS = ['No tenemos algún producto', 'Estamos muy ocupados', 'Fuera de la zona de reparto', 'No se pudo cobrar', 'El cliente pidió cancelar', 'Otro motivo'];
+  var MOTIVOS = ['No tenemos algún producto', 'El cliente pidió cancelar', 'No se pudo entregar', 'Dirección incorrecta', 'Otro motivo'];
   P.rechazar = function (id) {
     var p = pedido(id); if (!p) return;
     UI.modal({
-      titulo: 'Rechazar el pedido #' + p.num, cuerpo: '<p class="suave" style="margin-bottom:12px">El stock vuelve a la tienda y el cliente ve el motivo. Queda anotado a tu nombre.</p><div class="motivos">' +
+      titulo: 'Cancelar el pedido #' + p.num, cuerpo: '<p class="suave" style="margin-bottom:12px">El pedido ya está pagado: si lo cancelás, hay que devolverle el dinero al cliente. El stock vuelve a la tienda y queda anotado a tu nombre.</p><div class="motivos">' +
         MOTIVOS.map(function (m, i) { return '<label class="motivo"><input type="radio" name="motivo" value="' + esc(m) + '"' + (i === 0 ? ' checked' : '') + '><span>' + esc(m) + '</span></label>'; }).join('') + '</div>',
-      acciones: [{ texto: 'Volver', clase: 'btn--linea' }, { texto: 'Rechazar pedido', clase: 'btn--peligro', cerrar: false, accion: function (ctl) {
+      acciones: [{ texto: 'Volver', clase: 'btn--linea' }, { texto: 'Cancelar pedido', clase: 'btn--peligro', cerrar: false, accion: function (ctl) {
         var m = (ctl.$('input[name=motivo]:checked') || {}).value || 'Otro motivo';
-        UI.hacer(function () { return A.cambiarEstado(id, 'cancelado', P.quien(), { motivo: m }); }, 'Pedido #' + p.num + ' rechazado.'); ctl.cerrar(); P.refrescar(); return false;
+        UI.hacer(function () { return A.cambiarEstado(id, 'cancelado', P.quien(), { motivo: m }); }, 'Pedido #' + p.num + ' cancelado.'); ctl.cerrar(); P.refrescar(); return false;
       } }]
     });
   };
-  P.acciones.rechazar = function (id) { P.rechazar(id); };
+
+  /* Recibido, en preparación, en camino, entregado: hora de cada paso y cuánto tardó */
+  function tiemposPedido(p) {
+    function min(a, b) { return Math.max(1, Math.round((b - a) / MIN)); }
+    var pasos = [['nuevo', 'Recibido y pagado', p.ts], ['preparando', 'Empezó a prepararse', cuando(p, 'preparando')], ['en_camino', 'Salió a reparto', cuando(p, 'en_camino')], [p.estado === 'cancelado' ? 'cancelado' : 'entregado', p.estado === 'cancelado' ? 'Cancelado' : 'Entregado', cuando(p, p.estado === 'cancelado' ? 'cancelado' : 'entregado')]];
+    var li = pasos.filter(function (x) { return x[2]; }).map(function (x) { return '<li><span>' + x[1] + '</span><small>' + hhmm(x[2]) + '</small></li>'; }).join('');
+    var fin = cuando(p, 'entregado'), prep = cuando(p, 'preparando'), sal = cuando(p, 'en_camino');
+    var datos = [];
+    if (prep && sal) datos.push(['Preparación', min(prep, sal) + ' min']);
+    if (sal && fin) datos.push(['Reparto', min(sal, fin) + ' min']);
+    if (fin) datos.push(['Total', min(p.ts, fin) + ' min']);
+    return '<ul class="hist">' + li + '</ul>' + (datos.length ? '<dl class="ped__tot" style="padding-inline:0">' + datos.map(function (d) { return '<div><dt>' + d[0] + '</dt><dd>' + d[1] + '</dd></div>'; }).join('') + '</dl>' : '');
+  }
 
   /* ---------- Detalle completo (desde Pedidos y desde Ventas) ---------- */
   P.verPedido = function (id) {
     var p = pedido(id); if (!p) return;
-    var sig = { nuevo: ['preparando', 'Aceptar pedido'], preparando: ['en_camino', 'Sale a reparto'], en_camino: ['entregado', 'Marcar entregado'] }[p.estado];
+    var sig = { nuevo: ['preparando', 'Empezar a preparar'], preparando: ['en_camino', 'Sale a reparto'], en_camino: ['entregado', 'Marcar entregado'] }[p.estado];
     var acc = [{ texto: 'Cerrar', clase: 'btn--linea' }];
-    if (p.estado !== 'cancelado' && p.estado !== 'entregado') acc.unshift({ texto: 'Rechazar / cancelar', clase: 'btn--peligro', cerrar: false, accion: function (ctl) { ctl.cerrar(); P.rechazar(p.id); return false; } });
-    if (sig) acc.push({ texto: sig[1], clase: 'btn--tinta', cerrar: false, accion: function (ctl) { ctl.cerrar(); P.acciones[p.estado === 'nuevo' ? 'aceptar' : 'avanzar'](p.id); return false; } });
+    if (p.estado !== 'cancelado' && p.estado !== 'entregado') acc.unshift({ texto: 'Cancelar pedido', clase: 'btn--peligro', cerrar: false, accion: function (ctl) { ctl.cerrar(); P.rechazar(p.id); return false; } });
+    if (sig) acc.push({ texto: sig[1], clase: 'btn--tinta', cerrar: false, accion: function (ctl) { ctl.cerrar(); P.acciones.avanzar(p.id); return false; } });
     var g = pagoDe(p);
     UI.modal({
       titulo: 'Pedido #' + p.num, ancha: true, acciones: acc,
@@ -218,6 +212,7 @@
         '<section class="det-sec det-sec--c"><h3>Cliente y domicilio</h3>' + bloqueCliente(p, true) + '</section>' +
         '<section class="det-sec"><h3>Productos</h3>' + bloqueItems(p, true) + bloqueTotales(p) + (p.mayor18 ? '<div class="nota nota--alerta">' + ico('warning-circle') + '<span>Lleva bebidas alcohólicas: el cliente confirmó que es mayor de 18. Pedile la cédula al entregar.</span></div>' : '') + '</section>' +
         '<section class="det-sec"><h3>Pago</h3>' + bloquePago(p) + '<p class="suave" style="font-size:13.5px;margin-top:8px">Pago de muestra: no se cobró ningún importe real.</p></section>' +
+        '<section class="det-sec"><h3>Tiempos</h3>' + tiemposPedido(p) + '</section>' +
         '<section class="det-sec"><h3>Historial</h3><ul class="hist">' + p.historial.map(function (x) { return '<li><span>' + A.ESTADO_TXT[x.estado] + (x.motivo ? ' · ' + esc(x.motivo) : '') + '</span><small>' + A.fecha(x.ts) + ' · ' + esc(x.quien) + '</small></li>'; }).join('') + '</ul></section>'
     });
   };
@@ -229,7 +224,7 @@
     titulo: 'Ventas',
     entrar: function () {
       var S = P.est('ventas', { rango: '7', est: '', medio: '', q: '' });
-      P.cab('Ventas', 'Todo lo que se vendió: cuánto, a quién y cómo pagó.', '<button type="button" class="btn btn--linea" data-acc="csv-ventas">' + ico('download-simple') + 'Descargar CSV</button>',
+      P.cab('Ventas', 'Todo lo que se vendió, con el detalle de cada pedido: tocá uno para verlo completo.', '<button type="button" class="btn btn--linea" data-acc="csv-ventas">' + ico('download-simple') + 'Descargar CSV</button>',
         '<div class="filtros__fila filtros__fila--rueda">' + P.chipsRango(S.rango) + '</div><div class="filtros__fila filtros__fila--rueda">' + P.chips('est', ESTADOS_V, S.est) + '</div><div class="filtros__fila filtros__fila--rueda">' + P.chips('medio', MEDIOS_V, S.medio) +
         '</div><div class="filtros__fila"><input class="entrada entrada--q" data-filtro="q" placeholder="N.º de pedido o cliente" value="' + esc(S.q) + '" aria-label="Buscar venta"></div>');
       P.rutas.ventas.pintar();
@@ -264,7 +259,7 @@
           { t: 'Total', c: 't-derecha', f: function (p) { return p.estado === 'cancelado' ? '<s class="suave">' + F.din(p.total) + '</s>' : F.din(p.total); } },
           { t: 'Estado', f: function (p) { return P.badgePedido(p.estado); } },
           { t: '', c: 't-acciones', f: function (p) { return '<button type="button" class="btn btn--chico btn--linea" data-acc="pedido" data-id="' + p.id + '">' + ico('eye') + 'Ver</button>'; } }
-        ], l.slice(0, 200), { vacio: 'No hay ventas con estos filtros.', clase: function (p) { return p.estado === 'cancelado' ? 'is-baja' : ''; } }));
+        ], l.slice(0, 200), { vacio: 'No hay ventas con estos filtros.', clase: function (p) { return 'fila-abre' + (p.estado === 'cancelado' ? ' is-baja' : ''); }, attrs: function (p) { return 'data-acc="pedido" data-id="' + p.id + '"'; } }));
     },
     csv: function () {
       var f = [['Pedido', 'Fecha', 'Hora', 'Cliente', 'Celular', 'Zona', 'Dirección', 'Productos', 'Envío', 'Total', 'Forma de pago', 'Pago', 'Estado']];

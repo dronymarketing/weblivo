@@ -7,14 +7,9 @@
 .tab-ped:hover:not([aria-selected="true"]) { border-color: var(--hover); color: var(--hover); }
 .tab-ped b { position: static; min-width: 26px; height: 26px; border-radius: 13px; font-size: 14px; }
 .col__lista { grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); align-items: start; }
-.col--listo .col__lista { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 10px; }
-.ped__fila { grid-template-columns: 74px 1fr auto auto; }
-.ped__fila-p { display: inline-flex; }
-.ped__fila:hover { background: var(--superficie-2); }
 .ped__detalle:hover { background: var(--acento-suave); }
 .btn--grande:hover { filter: brightness(1.08); }
 .ped__aceptar:hover, .ped__entregado:hover, .ped__sale:hover { color: #fff; }
-.min:hover:not([aria-pressed="true"]) { border-color: var(--hover); color: var(--hover); }
 .pausa:hover { border-color: var(--hover); }
 .pausa--si:hover { border-color: var(--error); }
 .kpis--ventas { grid-template-columns: 1fr 1fr; }
@@ -28,16 +23,12 @@
   .tabs-ped { display: none; }
   .tablero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr); gap: 20px; align-items: start; }
   .col { display: block; padding: 14px; background: var(--t); border: 2px solid var(--c); border-radius: 22px; }
-  .col--listo { grid-column: 1 / -1; }
   .col__lista { grid-template-columns: 1fr; }
   .col--curso .col__lista { grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); }
-  .col--listo .col__lista { grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); }
   .col__cab { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; padding: 12px 16px; border-radius: 14px; background: var(--c); color: #fff; }
-  .col--listo .col__cab { background: var(--apagado); }
   .col__cab .icon { width: 22px; height: 22px; color: #fff; }
   .col__cab h2 { font-size: 17px; font-weight: 750; letter-spacing: -.02em; color: #fff; }
   .col__cab b { margin-left: auto; min-width: 30px; height: 30px; padding: 0 9px; display: grid; place-items: center; border-radius: 15px; background: #fff; color: var(--c); font-size: 15px; font-weight: 800; }
-  .col--listo .col__cab b { color: var(--apagado); }
   .kpis--ventas { grid-template-columns: 1.25fr 1fr 1fr 1.6fr; }
   .kpis--ventas .kpi--pagos { grid-column: auto; }
 }
@@ -48,3 +39,4 @@
 .pausa__t strong { font-size: 14.5px; max-width: none; }
 .pausa__t small { display: block; }
 .pausa--si .pausa__sw i { left: 3px; }
+.tabla tbody tr.fila-abre:hover { background: var(--superficie-2); }
