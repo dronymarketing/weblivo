@@ -178,6 +178,7 @@ a.pop-aviso:hover { background: var(--hover-velo); }
 .f-larga { display: inline; }
 .f-corta { display: none; }
 .reloj-nav { margin-right: 6px; }
+.app__barra .reloj-nav { display: flex; }
 .reloj-nav time { font-size: 16px; }
 .barra .reloj-nav small { display: block; }
 

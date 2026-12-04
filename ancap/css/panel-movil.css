@@ -521,7 +521,8 @@ body.ocupado .modal__acciones .btn { pointer-events: none; opacity: .6; }
 /* ---------- Marca de Ancap: el logo amarillo va sobre un fondo azul ---------- */
 .marca__ancap { display: inline-flex; align-items: center; }
 .marca__ancap img { display: block; height: 22px; width: auto; }
-.marca__sm { font-size: 17px; font-weight: 800; letter-spacing: -.015em; color: var(--acento); line-height: 1; }
+/* Igual que el logo de la tienda: ANCAP amarillo, una raya amarilla y «Santa María» (acá en azul, porque el fondo es blanco) */
+.marca__sm { padding-left: 10px; border-left: 2px solid var(--amarillo); font-size: 13px; font-weight: 600; letter-spacing: .01em; color: var(--acento); line-height: 1; }
 .marca--ancap { gap: 10px; }
 
 /* ---------- Detalle de pedido y consulta (dentro de la ventana) ---------- */
@@ -560,8 +561,11 @@ body.ocupado .modal__acciones .btn { pointer-events: none; opacity: .6; }
 .fila-cant input { width: 92px; flex-shrink: 0; text-align: right; }
 
 /* Menú: el logo va arriba y «Santa María» debajo, para que entre en el ancho del menú */
-.menu__cab .marca--ancap { flex-direction: row; align-items: center; gap: 8px; }
-.app__marca .marca__sm { display: none; }
-.menu__cab .marca__sm { font-size: 14px; }
-.menu__cab .marca__ancap img { height: 17px; }
+.menu__cab .marca--ancap { flex-direction: row; align-items: center; gap: 9px; }
+.app__marca .marca__sm { padding-left: 8px; font-size: 11.5px; }
+.app__barra .reloj-nav { display: none; }
+.app__marca .marca__ancap img { height: 20px; }
+.app__marca { gap: 8px; }
+.menu__cab .marca__sm { font-size: 12px; padding-left: 8px; }
+.menu__cab .marca__ancap img { height: 18px; }
 .entrada--q { min-width: 0; }
