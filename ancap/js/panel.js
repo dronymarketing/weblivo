@@ -263,7 +263,7 @@
       var puedeP = P.puede('pedidos'), puedeC = P.puede('consultas'), puedeS = P.puede('productos'), puedeR = P.puede('reportes');
       var tiles = [];
       if (puedeP) {
-        tiles.push(tile('#/ventas', 'receipt', 'Ventas de hoy', F.din(RH.total), RH.tickets + (RH.tickets === 1 ? ' pedido' : ' pedidos') + (RH.tickets ? ' · promedio ' + F.din(RH.promedio) : ''), 'Ver ventas', true));
+        tiles.push(tile('#/ventas', 'receipt', 'Ventas de hoy', F.din(RH.total), RH.tickets + (RH.tickets === 1 ? ' pedido' : ' pedidos') + (RH.tickets ? ' · promedio ' + F.din(RH.promedio) : ''), 'Ver detalle', true));
         tiles.push(tile('#/pedidos', 'shopping-bag', 'Pedidos', (AV.nuevos || AV.curso) ? '<span class="tile__estados">' + (AV.nuevos ? '<span class="est est--alerta"><strong>' + AV.nuevos + '</strong><small>Nuevos</small></span>' : '') + (AV.curso ? '<span class="est"><strong>' + AV.curso + '</strong><small>En curso</small></span>' : '') + '</span>' : '<span class="tile__ok">Todo al día</span>', '', 'Ver pedidos', false));
       }
       if (puedeC) {
@@ -292,7 +292,7 @@
       }
       if (puedeP) {
         var ult = E.pedidos.slice().sort(function (a, b) { return b.ts - a.ts; }).slice(0, 6);
-        paneles.push('<section class="panel panel--ventas">' + cabPanel('Últimos pedidos', '#/ventas', 'Ver ventas') + (ult.length ? '<ul class="ult">' + ult.map(filaPedido).join('') + '</ul>' : '<p class="vacio">Todavía no hay pedidos.</p>') + '</section>');
+        paneles.push('<section class="panel panel--ventas">' + cabPanel('Últimos pedidos', '#/ventas', 'Ver todos') + (ult.length ? '<ul class="ult">' + ult.map(filaPedido).join('') + '</ul>' : '<p class="vacio">Todavía no hay pedidos.</p>') + '</section>');
       }
       if (puedeC && (!puedeP || !puedeR)) {
         var uc = E.consultas.slice().sort(function (a, b) { return b.ts - a.ts; }).slice(0, 6);

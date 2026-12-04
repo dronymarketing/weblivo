@@ -139,9 +139,8 @@
     titulo: 'Pedidos',
     entrar: function () {
       var cfg = A.get().config;
-      P.cab('Pedidos', '<span class="vivo"><i></i>En vivo · se actualiza solo</span>',
-        '<button type="button" class="pausa' + (cfg.pausada ? ' pausa--si' : '') + '" data-acc="pausar" aria-pressed="' + !!cfg.pausada + '"><span class="pausa__sw"><i></i></span><span class="pausa__t"><strong>' + (cfg.pausada ? 'Pedidos pausados' : 'Recibiendo pedidos') + '</strong><small>' + (cfg.pausada ? 'Tocá para reanudar' : 'Tocá para pausar') + '</small></span></button>' +
-        (P.puede('ventas') ? '<a class="btn btn--linea" href="#/ventas">' + ico('receipt') + 'Ver ventas</a>' : ''));
+      P.cab('Pedidos', '<span class="vivo"><i></i>En vivo</span>',
+        '<button type="button" class="pausa' + (cfg.pausada ? ' pausa--si' : '') + '" data-acc="pausar" aria-pressed="' + !!cfg.pausada + '"><span class="pausa__sw"><i></i></span><span class="pausa__t"><strong>' + (cfg.pausada ? 'Pedidos pausados' : 'Recibiendo pedidos') + '</strong><small>' + (cfg.pausada ? 'Tocá para reanudar' : 'Tocá para pausar') + '</small></span></button>');
       $('#vista').classList.add('cuerpo--tablero');
       P.rutas.pedidos.pintar();
     },
