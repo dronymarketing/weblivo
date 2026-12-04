@@ -12,7 +12,7 @@ El nombre en pantalla es **Ancap Santa María**, que es como figura en directori
   (no hay campos de tarjeta; el botón confirma el pedido). Queda preparado para Mercado Pago.
 - **Entrega:** solo **envío a domicilio**, **por zona o barrio**: cada zona tiene costo, pedido mínimo y monto desde el cual el envío es gratis.
 - **Panel de atrás (rehecho el 3/12 igual que el de La Estrella: menú lateral claro + barra con migas, reloj, estado, campana y usuario; rutas `#/vista`; sin caja ni deudores):**
-  PINs de prueba: Administración 1234 · Mostrador 1111 · Taller 2222. Permisos: Mostrador ve Inicio, Pedidos, Productos, Stock y Clientes; Taller solo Inicio y Consultas.
+  PINs de prueba: Administración 1234 · Mostrador 1111 · Taller 2222. Permisos: Mostrador ve Inicio, Pedidos, Ventas, Productos, Stock y Clientes; Taller solo Inicio y Consultas.
 - **Panel «completo»:** pedidos (aviso en vivo), consultas de vehículos, productos y stock, zonas, ofertas y banners, clientes, reportes,
   compras a proveedores, equipo con roles, registro de movimientos, ajustes y avisos al dueño por WhatsApp.
 - **Servicios del vehículo:** confirmados por la clienta: venta de **cubiertas**, **alineación y balanceo**, **taller mecánico**, abiertos 24 h.
@@ -64,7 +64,7 @@ ancap/
                     · alturas.css (solo pantallas bajas, ≤660px de alto)
                     · panel (misma arquitectura que el de La Estrella): panel-tokens.css (nombres de tokens de La Estrella mapeados a la paleta Ancap) · panel-base.css · panel-movil.css · panel-escritorio.css (≥768px)
   js/               datos.js (datos y reglas, localStorage) · catalogo.js (112 productos de estación) · tienda.js (tienda: arma encabezado, barra inferior, carrito y pie)
-                    · ui.js (ventanas, avisos, gráficos, tablas que pasan a tarjetas en el celular) · panel.js (núcleo, menú, campana, ingreso con PIN, Inicio, Pedidos, Consultas)
+                    · ui.js (ventanas, avisos, gráficos, tablas que pasan a tarjetas en el celular) · panel.js (núcleo, menú, campana, ingreso con PIN, Inicio, Consultas) · panel-pedidos.js (Pedidos en vivo y Ventas)
                     · panel-gestion.js (Productos, Stock, Compras, Zonas, Ofertas, Clientes, Reportes, Equipo, Ajustes; arranca el panel con P.iniciar()) · iconos.js (sprite)
   img/              estacion.jpg, servicios/, productos/ (fotos de bancos libres e ilustraciones propias; ver CREDITOS), og-blanco.jpg, favicon.png · CREDITOS.md
 ```
@@ -74,7 +74,7 @@ verlos sin JS, pasan a marcado fijo en cada archivo.
 
 ## Cómo funciona el borrador
 
-- **Todo vive en el navegador** (`localStorage`, clave `ag_v7`). Tienda y panel comparten datos: un pedido hecho en la tienda **aparece en el panel**
+- **Todo vive en el navegador** (`localStorage`, clave `ag_v8`). Tienda y panel comparten datos: un pedido hecho en la tienda **aparece en el panel**
   abierto en otra pestaña **del mismo navegador** (BroadcastChannel + evento `storage`) con aviso y sonido, y el cambio de estado se ve en el seguimiento.
   Entre aparatos distintos no se comparte nada: para eso hace falta la base real.
 - **Datos de ejemplo** (declarados en pantalla, en el pie): 112 productos de estación con foto (bancos de imágenes libres) (precios, costos y stock inventados), 10 zonas de envío con costos
@@ -111,3 +111,16 @@ verlos sin JS, pasan a marcado fijo en cada archivo.
 exactamente una pantalla y el scroll cue no queda tapado; flujo de compra completo (carrito → checkout con validaciones → pedido → seguimiento); consulta de vehículo;
 aviso en vivo en el panel; permisos por rol; sin JavaScript y con «reducir movimiento» el contenido se ve igual; sin imágenes rotas ni ids duplicados.
 **Sin probar en un celular real** (la barra de direcciones de Chrome Android no se reproduce en el navegador de pruebas).
+
+## Pedidos (tablero en vivo) y Ventas
+- **Pedidos** (`js/panel-pedidos.js`, `css/panel-pedidos*.css`) es un tablero al estilo de las apps de delivery: columnas *Nuevos · En preparación · En camino · Listos hoy*
+  (en celular y tablet son pestañas con contador). Cada tarjeta muestra hora, cuenta regresiva (espera / listo en / llega en), **mapa del domicilio**, cliente con
+  botones de llamar, WhatsApp y cómo llegar, productos con foto, **recuadro de pago** (Mercado Pago, tarjeta o efectivo con «cobrar $X» y vuelto), totales y el botón del paso
+  siguiente: elegir 15/25/35/45 min → *Aceptar* → *Listo · sale a reparto* → *Marcar entregado*. *Rechazar* pide un motivo. El interruptor de arriba **pausa la tienda**
+  (el checkout avisa que no se toman pedidos). Un aviso naranja con campana indica los pedidos nuevos sin aceptar.
+- **Ventas** es el listado de todo lo vendido (antes era Pedidos): rango (hoy/ayer/7/30 días/mes), estado, forma de pago y búsqueda; indicadores de lo vendido, efectivo por cobrar,
+  cancelados y reparto por forma de pago; descarga CSV; «Ver» abre el detalle con mapa e historial.
+- **Pago:** el checkout deja elegir *Pagar online* (de muestra, no cobra) o *Efectivo al recibir* (con cuánto paga). Cada pedido guarda `pago: {medio, estado, detalle?, paga?}`.
+- **Mapa** (`UI.mapa`): sin librerías; arma un mosaico de OpenStreetMap con el local, el domicilio, el recorrido en «L» y la moto en los pedidos en camino.
+  **Las coordenadas del domicilio son estimadas** (centro del barrio + variación fija por dirección) porque no hay servicio de direcciones; las losetas de OpenStreetMap
+  son solo para la muestra: en producción hay que usar un proveedor con contrato (o Google Maps/Mapbox) y geocodificar la dirección.

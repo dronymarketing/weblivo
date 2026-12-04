@@ -2,8 +2,8 @@
    ANCAP SANTA MARÍA — panel de administración · núcleo
    Misma arquitectura que el panel de La Estrella: rutas por #/vista,
    barra con migas y avisos, tablas que en el celular son tarjetas.
-   Acá: ingreso, rutas, tablas, gráficos y las vistas Inicio, Pedidos,
-   Consultas y Productos. El resto (stock, compras, zonas, ofertas, clientes,
+   Acá: ingreso, rutas, tablas, gráficos y las vistas Inicio, Consultas y
+   Productos. Pedidos (tablero en vivo) y Ventas están en panel-pedidos.js. El resto (stock, compras, zonas, ofertas, clientes,
    reportes, equipo y ajustes) está en panel-gestion.js y se registra acá.
    ============================================================ */
 (function () {
@@ -263,7 +263,7 @@
       var puedeP = P.puede('pedidos'), puedeC = P.puede('consultas'), puedeS = P.puede('productos'), puedeR = P.puede('reportes');
       var tiles = [];
       if (puedeP) {
-        tiles.push(tile('#/pedidos', 'receipt', 'Ventas de hoy', F.din(RH.total), RH.tickets + (RH.tickets === 1 ? ' pedido' : ' pedidos') + (RH.tickets ? ' · promedio ' + F.din(RH.promedio) : ''), 'Ver pedidos', true));
+        tiles.push(tile('#/ventas', 'receipt', 'Ventas de hoy', F.din(RH.total), RH.tickets + (RH.tickets === 1 ? ' pedido' : ' pedidos') + (RH.tickets ? ' · promedio ' + F.din(RH.promedio) : ''), 'Ver ventas', true));
         tiles.push(tile('#/pedidos', 'shopping-bag', 'Pedidos', (AV.nuevos || AV.curso) ? '<span class="tile__estados">' + (AV.nuevos ? '<span class="est est--alerta"><strong>' + AV.nuevos + '</strong><small>Nuevos</small></span>' : '') + (AV.curso ? '<span class="est"><strong>' + AV.curso + '</strong><small>En curso</small></span>' : '') + '</span>' : '<span class="tile__ok">Todo al día</span>', '', 'Ver pedidos', false));
       }
       if (puedeC) {
@@ -292,7 +292,7 @@
       }
       if (puedeP) {
         var ult = E.pedidos.slice().sort(function (a, b) { return b.ts - a.ts; }).slice(0, 6);
-        paneles.push('<section class="panel panel--ventas">' + cabPanel('Últimos pedidos', '#/pedidos', 'Ver todos') + (ult.length ? '<ul class="ult">' + ult.map(filaPedido).join('') + '</ul>' : '<p class="vacio">Todavía no hay pedidos.</p>') + '</section>');
+        paneles.push('<section class="panel panel--ventas">' + cabPanel('Últimos pedidos', '#/ventas', 'Ver ventas') + (ult.length ? '<ul class="ult">' + ult.map(filaPedido).join('') + '</ul>' : '<p class="vacio">Todavía no hay pedidos.</p>') + '</section>');
       }
       if (puedeC && (!puedeP || !puedeR)) {
         var uc = E.consultas.slice().sort(function (a, b) { return b.ts - a.ts; }).slice(0, 6);
@@ -308,76 +308,6 @@
         '<div class="paneles' + (paneles.length === 1 ? ' paneles--1' : '') + '">' + paneles.join('') + '</div></div>';
       if (puedeR) P.area($('#g-ventas'), etq, [{ nombre: 'Ventas', color: 'var(--serie-1)', v: v }, { nombre: 'Ganancia bruta', color: 'var(--serie-2)', v: g }], { titulo: 'Ventas y ganancia bruta de los últimos 7 días', tips: tips, llenar: true });
     }
-  };
-
-  /* ============================ PEDIDOS ============================ */
-  var SIGUIENTE = { nuevo: ['preparando', 'Empezar a preparar'], preparando: ['en_camino', 'Sale a reparto'], en_camino: ['entregado', 'Marcar entregado'] };
-  var ESTADOS_F = [['activos', 'Pendientes'], ['nuevo', 'Nuevos'], ['preparando', 'Preparando'], ['en_camino', 'En camino'], ['entregado', 'Entregados'], ['cancelado', 'Cancelados'], ['', 'Todos']];
-  function itemsTxt(p) { return p.items.length + (p.items.length === 1 ? ' producto' : ' productos'); }
-  P.rutas.pedidos = {
-    titulo: 'Pedidos',
-    entrar: function () {
-      var S = P.est('pedidos', { est: 'activos', q: '' });
-      P.cab('Pedidos', null, '<button type="button" class="btn btn--linea" data-acc="csv-pedidos">' + ico('download-simple') + 'Descargar CSV</button>',
-        P.chips('est', ESTADOS_F, S.est, { nuevo: ' chip--alerta' }) + '<input class="entrada entrada--q" data-filtro="q" placeholder="N.º de pedido o cliente" value="' + esc(S.q) + '" aria-label="Buscar pedido">');
-      P.rutas.pedidos.pintar();
-    },
-    lista: function () {
-      var S = P.est('pedidos'), q = P.norm(S.q).trim().replace(/^#/, '');
-      return A.get().pedidos.filter(function (p) {
-        if (S.est === 'activos' ? (p.estado === 'entregado' || p.estado === 'cancelado') : (S.est && p.estado !== S.est)) return false;
-        return !q || String(p.num).indexOf(q) >= 0 || P.norm(p.cliente.nombre).indexOf(q) >= 0;
-      }).sort(function (a, b) { return (S.est === 'activos' || S.est === 'nuevo' || S.est === 'preparando' || S.est === 'en_camino') ? a.ts - b.ts : b.ts - a.ts; });
-    },
-    pintar: function () {
-      var E = A.get(), S = P.est('pedidos'), cuenta = {}; A.ESTADOS.forEach(function (s) { cuenta[s] = E.pedidos.filter(function (p) { return p.estado === s; }).length; });
-      P.rotular('est', { activos: 'Pendientes · ' + (cuenta.nuevo + cuenta.preparando + cuenta.en_camino), nuevo: 'Nuevos' + (cuenta.nuevo ? ' · ' + cuenta.nuevo : ''), preparando: 'Preparando' + (cuenta.preparando ? ' · ' + cuenta.preparando : ''), en_camino: 'En camino' + (cuenta.en_camino ? ' · ' + cuenta.en_camino : '') });
-      var l = P.rutas.pedidos.lista(), tot = l.reduce(function (a, p) { return a + (p.estado === 'cancelado' ? 0 : p.total); }, 0), mostrar = l.slice(0, 100);
-      P.zona('<p class="resumen"><strong>' + l.length + (l.length === 1 ? ' pedido' : ' pedidos') + '</strong> · ' + F.din(tot) + (l.length > 100 ? ' · se muestran los primeros 100' : '') + '</p>' +
-        P.tabla([
-          { t: 'Pedido', c: 't-titulo', f: function (p) { return '#' + p.num + '<small>' + F.fechaCorta(p.ts) + ' · ' + F.hora(p.ts) + ' · ' + A.hace(p.ts) + '</small>'; } },
-          { t: 'Cliente', f: function (p) { return esc(p.cliente.nombre) + '<small>' + esc(p.cliente.zonaNombre) + ' · ' + esc(p.cliente.direccion) + '</small>'; } },
-          { t: 'Productos', f: function (p) { return itemsTxt(p) + (p.mayor18 ? ' <span class="badge">+18</span>' : ''); } },
-          { t: 'Total', c: 't-derecha', f: function (p) { return p.estado === 'cancelado' ? '<s class="suave">' + F.din(p.total) + '</s>' : F.din(p.total); } },
-          { t: 'Estado', f: function (p) { return P.badgePedido(p.estado); } },
-          { t: '', c: 't-acciones', f: function (p) { var s = SIGUIENTE[p.estado]; return '<button type="button" class="btn btn--chico btn--linea" data-acc="pedido" data-id="' + p.id + '">' + ico('eye') + 'Ver</button>' + (s ? ' <button type="button" class="btn btn--chico btn--tinta" data-acc="avanzar" data-id="' + p.id + '">' + s[1] + '</button>' : ''); } }
-        ], mostrar, { vacio: 'No hay pedidos con este filtro.', clase: function (p) { return p.estado === 'cancelado' ? 'is-baja' : ''; } }));
-    },
-    ver: function (id) {
-      var p = A.get().pedidos.filter(function (x) { return x.id === id; })[0]; if (!p) return;
-      var s = SIGUIENTE[p.estado], msg = 'Hola ' + p.cliente.nombre.split(' ')[0] + ', te escribimos de Ancap Santa María por tu pedido #' + p.num + '.';
-      var acc = [{ texto: 'Cerrar', clase: 'btn--linea' }];
-      if (p.estado !== 'cancelado' && p.estado !== 'entregado') acc.unshift({ texto: 'Cancelar pedido', clase: 'btn--peligro', cerrar: false, accion: function (ctl) { ctl.cerrar(); P.rutas.pedidos.cancelar(p.id); return false; } });
-      if (s) acc.push({ texto: s[1], clase: 'btn--tinta', cerrar: false, accion: function (ctl) { ctl.cerrar(); P.acciones.avanzar(p.id); return false; } });
-      UI.modal({
-        titulo: 'Pedido #' + p.num, ancha: true, acciones: acc,
-        cuerpo: '<p class="suave" style="margin-bottom:14px">' + A.fecha(p.ts) + ' · ' + P.badgePedido(p.estado) + '</p>' +
-          '<section class="det-sec"><h3>Cliente</h3><p><strong>' + esc(p.cliente.nombre) + '</strong> · ' + esc(A.fmtCel(p.cliente.tel)) + '</p><p>' + esc(p.cliente.direccion) + ' · ' + esc(p.cliente.zonaNombre) + (p.cliente.referencia ? '<br><span class="suave">' + esc(p.cliente.referencia) + '</span>' : '') + '</p>' +
-          '<div class="det-acc"><a class="btn btn--chico btn--linea" href="tel:' + esc(p.cliente.tel) + '">' + ico('phone') + 'Llamar</a><a class="btn btn--chico btn--linea" href="' + A.waLink(p.cliente.tel, msg) + '" target="_blank" rel="noopener">' + UI.marca('whatsapp') + 'WhatsApp</a></div></section>' +
-          '<section class="det-sec"><h3>Productos</h3><ul>' + p.items.map(function (i) { return '<li class="linea-det"><span>' + esc(i.nombre) + ' <small class="num">× ' + (i.unidad === 'kg' ? A.cant(i.cant, 'kg') : i.cant) + '</small></span><span class="num">' + F.din(i.subtotal) + '</span></li>'; }).join('') +
-          '<li class="linea-det"><span class="suave">Subtotal</span><span class="num">' + F.din(p.subtotal) + '</span></li><li class="linea-det"><span class="suave">Envío</span><span class="num">' + (p.envio ? F.din(p.envio) : 'Gratis') + '</span></li></ul>' +
-          '<p class="resumen-pago"><span>Total</span><strong>' + F.din(p.total) + '</strong></p><p class="suave" style="font-size:14px">Pago de muestra, sin cobro real.</p>' +
-          (p.mayor18 ? '<div class="nota nota--alerta" style="margin-top:12px">' + ico('warning-circle') + '<span>Lleva bebidas alcohólicas: el cliente confirmó que es mayor de 18. Pedile la cédula al entregar.</span></div>' : '') + '</section>' +
-          '<section class="det-sec"><h3>Historial</h3><ul class="hist">' + p.historial.map(function (h) { return '<li><span>' + A.ESTADO_TXT[h.estado] + '</span><small>' + A.fecha(h.ts) + ' · ' + esc(h.quien) + '</small></li>'; }).join('') + '</ul></section>'
-      });
-    },
-    cancelar: function (id) {
-      var p = A.get().pedidos.filter(function (x) { return x.id === id; })[0];
-      UI.confirmar('Cancelar el pedido #' + p.num, 'El stock de sus productos vuelve a la tienda. Queda anotado a tu nombre.', { ok: 'Cancelar pedido', cancelar: 'Volver', peligro: true }).then(function (si) {
-        if (si) { UI.hacer(function () { return A.cambiarEstado(id, 'cancelado', P.quien()); }, 'Pedido #' + p.num + ' cancelado.'); P.refrescar(); }
-      });
-    },
-    csv: function () {
-      var f = [['Pedido', 'Fecha', 'Hora', 'Cliente', 'Celular', 'Zona', 'Dirección', 'Productos', 'Envío', 'Total', 'Estado']];
-      P.rutas.pedidos.lista().forEach(function (p) { f.push([p.num, F.fechaCorta(p.ts), F.hora(p.ts), p.cliente.nombre, A.fmtCel(p.cliente.tel), p.cliente.zonaNombre, p.cliente.direccion, p.items.length, p.envio, p.total, A.ESTADO_TXT[p.estado]]); });
-      UI.descargarCSV('pedidos-ancap-santa-maria.csv', f);
-    }
-  };
-  P.acciones.pedido = function (id) { P.rutas.pedidos.ver(id); };
-  P.acciones['csv-pedidos'] = function () { P.rutas.pedidos.csv(); };
-  P.acciones.avanzar = function (id) {
-    var p = A.get().pedidos.filter(function (x) { return x.id === id; })[0], s = p && SIGUIENTE[p.estado]; if (!s) return;
-    UI.hacer(function () { return A.cambiarEstado(id, s[0], P.quien()); }, 'Pedido #' + p.num + ': ' + A.ESTADO_TXT[s[0]] + '.'); P.refrescar();
   };
 
   /* ============================ CONSULTAS DE VEHÍCULO ============================ */
@@ -500,7 +430,7 @@
 
   /* ============================ NAVEGACIÓN ============================ */
   var NAV = [
-    [['inicio', 'house', 'Inicio', 'inicio'], ['pedidos', 'shopping-bag', 'Pedidos', 'pedidos'], ['consultas', 'steering-wheel', 'Consultas', 'consultas']],
+    [['inicio', 'house', 'Inicio', 'inicio'], ['pedidos', 'shopping-bag', 'Pedidos', 'pedidos'], ['ventas', 'receipt', 'Ventas', 'ventas'], ['consultas', 'steering-wheel', 'Consultas', 'consultas']],
     [['productos', 'tag', 'Productos', 'productos'], ['stock', 'cube', 'Stock', 'productos'], ['compras', 'clipboard-text', 'Compras', 'compras']],
     [['zonas', 'motorcycle', 'Zonas de envío', 'zonas'], ['ofertas', 'seal-percent', 'Ofertas y banners', 'ofertas'], ['clientes', 'users', 'Clientes', 'clientes'], ['reportes', 'chart-bar', 'Reportes', 'reportes']],
     [['equipo', 'shield-check', 'Equipo', 'equipo'], ['ajustes', 'gear', 'Ajustes', 'ajustes']]
@@ -516,7 +446,7 @@
   function ir() {
     var k = (location.hash.replace(/^#\/?/, '') || 'inicio').split('?')[0];
     if (!P.rutas[k] || !P.puede(permisoDe(k))) k = 'inicio';
-    P.actual = k; P.rutas[k].entrar(); $('#miga').textContent = P.rutas[k].titulo;
+    P.actual = k; $('#vista').classList.remove('cuerpo--tablero'); P.rutas[k].entrar(); $('#miga').textContent = P.rutas[k].titulo;
     UI.$$('.menu__link[data-vista]').forEach(function (a) { if (a.dataset.vista === k) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     cerrarMenu(); cerrarAvisos(); P.pintarNav(); document.title = P.rutas[k].titulo + ' · Panel · Ancap Santa María'; window.scrollTo(0, 0);
   }

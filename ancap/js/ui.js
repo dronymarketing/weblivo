@@ -136,5 +136,53 @@
     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
   };
 
+  /* ---------- Mapa del pedido ----------
+     Sin librerías: se arma con las losetas de OpenStreetMap, recortadas en un cuadro con proporción fija.
+     El local y el domicilio quedan siempre a la vista; el recorrido va por "calles" (en L).
+     o: { a:{lat,lng}, b:{lat,lng}, aspecto (ancho/alto), moto (0..1, opcional), id }
+     (Las losetas son para esta muestra: con la estación en producción se cambia por un proveedor con contrato.) */
+  function mundo(lat, lng, z) { var n = Math.pow(2, z), r = lat * Math.PI / 180; return { x: (lng + 180) / 360 * n, y: (1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * n }; }
+  UI.mapa = function (o) {
+    var asp = o.aspecto || 1.9, ANCHO = 2.6, z = 17, a, b;
+    for (; z > 11; z--) {
+      a = mundo(o.a.lat, o.a.lng, z); b = mundo(o.b.lat, o.b.lng, z);
+      if (Math.abs(a.x - b.x) <= ANCHO * .56 && Math.abs(a.y - b.y) <= ANCHO / asp * .5) break;
+    }
+    a = mundo(o.a.lat, o.a.lng, z); b = mundo(o.b.lat, o.b.lng, z);
+    var cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2, W = ANCHO, H = ANCHO / asp, x0 = cx - W / 2, y0 = cy - H / 2, t = '';
+    for (var tx = Math.floor(x0); tx <= Math.floor(x0 + W); tx++) for (var ty = Math.floor(y0); ty <= Math.floor(y0 + H); ty++) {
+      t += '<img class="mapa__loseta" alt="" loading="lazy" decoding="async" referrerpolicy="origin" src="https://tile.openstreetmap.org/' + z + '/' + tx + '/' + ty + '.png" style="left:' + ((tx - x0) / W * 100).toFixed(3) + '%;top:' + ((ty - y0) / H * 100).toFixed(3) + '%;width:' + (100 / W).toFixed(3) + '%">';
+    }
+    var pa = { x: (a.x - x0) / W * 100, y: (a.y - y0) / H * 100 }, pb = { x: (b.x - x0) / W * 100, y: (b.y - y0) / H * 100 };
+    /* recorrido en L: primero se mueve por el eje más largo */
+    var horizontalPrimero = Math.abs(pb.x - pa.x) * asp >= Math.abs(pb.y - pa.y), pm = horizontalPrimero ? { x: pb.x, y: pa.y } : { x: pa.x, y: pb.y };
+    var ruta = [pa, pm, pb], pts = ruta.map(function (q) { return q.x.toFixed(2) + ',' + q.y.toFixed(2); }).join(' ');
+    var l1 = Math.hypot(pm.x - pa.x, (pm.y - pa.y) / asp), l2 = Math.hypot(pb.x - pm.x, (pb.y - pm.y) / asp);
+    var moto = '';
+    if (o.moto != null) {
+      var f = Math.max(.04, Math.min(.96, o.moto)), d = f * (l1 + l2), q;
+      if (d <= l1) { var k = l1 ? d / l1 : 0; q = { x: pa.x + (pm.x - pa.x) * k, y: pa.y + (pm.y - pa.y) * k }; } else { var k2 = l2 ? (d - l1) / l2 : 0; q = { x: pm.x + (pb.x - pm.x) * k2, y: pm.y + (pb.y - pm.y) * k2 }; }
+      moto = '<span class="mapa__moto" data-moto style="left:' + q.x.toFixed(2) + '%;top:' + q.y.toFixed(2) + '%">' + UI.ico('motorcycle') + '</span>';
+    }
+    var cl = function (v) { return Math.max(8, Math.min(92, v)); };
+    return '<div class="mapa" style="aspect-ratio:' + asp + '" data-ruta="' + [pa, pm, pb].map(function (q) { return q.x.toFixed(2) + ',' + q.y.toFixed(2); }).join(';') + '" data-asp="' + asp + '"' + (o.motoIni ? ' data-moto-ini="' + o.motoIni + '" data-moto-dur="' + o.motoDur + '"' : '') + '>' + t +
+      '<svg class="mapa__ruta" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="' + pts + '" class="mapa__linea-base"/><polyline points="' + pts + '" class="mapa__linea"/></svg>' +
+      '<span class="mapa__pin mapa__pin--local" style="left:' + cl(pa.x).toFixed(2) + '%;top:' + cl(pa.y).toFixed(2) + '%" title="Estación">' + UI.ico('storefront') + '</span>' +
+      '<span class="mapa__pin mapa__pin--casa" style="left:' + cl(pb.x).toFixed(2) + '%;top:' + cl(pb.y).toFixed(2) + '%" title="Domicilio">' + UI.ico('house') + '</span>' + moto +
+      (o.pie ? '<span class="mapa__pie">' + o.pie + '</span>' : '') +
+      '<a class="mapa__osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a></div>';
+  };
+  /* Mueve la moto de los mapas que ya están en pantalla (data-moto-ini / data-moto-dur en el contenedor del mapa) */
+  UI.moverMotos = function () {
+    UI.$$('.mapa[data-moto-ini]').forEach(function (m) {
+      var el = m.querySelector('[data-moto]'); if (!el) return;
+      var f = Math.max(.04, Math.min(.96, (Date.now() - +m.dataset.motoIni) / (+m.dataset.motoDur * 60000)));
+      var r = m.dataset.ruta.split(';').map(function (s) { var v = s.split(','); return { x: +v[0], y: +v[1] }; }), asp = +m.dataset.asp;
+      var l1 = Math.hypot(r[1].x - r[0].x, (r[1].y - r[0].y) / asp), l2 = Math.hypot(r[2].x - r[1].x, (r[2].y - r[1].y) / asp), d = f * (l1 + l2), q;
+      if (d <= l1) { var k = l1 ? d / l1 : 0; q = { x: r[0].x + (r[1].x - r[0].x) * k, y: r[0].y + (r[1].y - r[0].y) * k }; } else { var k2 = l2 ? (d - l1) / l2 : 0; q = { x: r[1].x + (r[2].x - r[1].x) * k2, y: r[1].y + (r[2].y - r[1].y) * k2 }; }
+      el.style.left = q.x.toFixed(2) + '%'; el.style.top = q.y.toFixed(2) + '%';
+    });
+  };
+
   window.UI = UI;
 })();

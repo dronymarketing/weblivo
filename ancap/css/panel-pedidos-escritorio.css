@@ -1,0 +1,45 @@
+/* ============================================================
+   ANCAP SANTA MARÍA — panel · PEDIDOS y VENTAS · escritorio (≥768 px)
+   ============================================================ */
+.tabs-ped { display: inline-flex; gap: 8px; }
+.tab-ped { flex-direction: row; min-height: 52px; padding: 0 20px; gap: 10px; border-radius: 999px; }
+.tab-ped span { font-size: 15px; font-weight: 700; }
+.tab-ped:hover:not([aria-selected="true"]) { border-color: var(--hover); color: var(--hover); }
+.tab-ped b { position: static; min-width: 26px; height: 26px; border-radius: 13px; font-size: 14px; }
+.col__lista { grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); align-items: start; }
+.col--listo .col__lista { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 10px; }
+.ped__fila { grid-template-columns: 74px 1fr auto auto; }
+.ped__fila-p { display: inline-flex; }
+.ped__fila:hover { background: var(--superficie-2); }
+.ped__detalle:hover { background: var(--acento-suave); }
+.btn--grande:hover { filter: brightness(1.08); }
+.ped__aceptar:hover, .ped__entregado:hover, .ped__sale:hover { color: #fff; }
+.min:hover:not([aria-pressed="true"]) { border-color: var(--hover); color: var(--hover); }
+.pausa:hover { border-color: var(--hover); }
+.pausa--si:hover { border-color: var(--error); }
+.kpis--ventas { grid-template-columns: 1fr 1fr; }
+.kpis--ventas .kpi--grande, .kpis--ventas .kpi--pagos { grid-column: auto; }
+.kpis--ventas .kpi--pagos { grid-column: 1 / -1; }
+.kpis--ventas .kpi--grande .kpi__valor { font-size: 52px; }
+.filtros__fila--rueda { flex-wrap: wrap; overflow: visible; margin-inline: 0; padding-inline: 0; }
+.filtros__fila .entrada { width: 280px; }
+
+@media (min-width: 1100px) {
+  .tabs-ped { display: none; }
+  .tablero { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: start; }
+  .col { display: block; }
+  .col--listo { grid-column: 1 / -1; margin-top: 8px; }
+  .col__lista { grid-template-columns: 1fr; }
+  .col--listo .col__lista { grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); }
+  .col__cab { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; padding: 12px 16px; border-radius: 14px; background: var(--superficie); box-shadow: var(--sombra); border-left: 6px solid var(--c, var(--apagado-borde)); position: sticky; top: 0; z-index: 6; }
+  .col__cab .icon { width: 22px; height: 22px; color: var(--c); }
+  .col__cab h2 { font-size: 17px; font-weight: 750; letter-spacing: -.02em; }
+  .col__cab b { margin-left: auto; min-width: 30px; height: 30px; padding: 0 9px; display: grid; place-items: center; border-radius: 15px; background: var(--c); color: var(--tinta); font-size: 15px; font-weight: 800; }
+  .col--nuevo { --c: var(--ped-nuevo); }
+  .col--preparando { --c: var(--ped-prep); }
+  .col--en_camino { --c: var(--ped-ruta); }
+  .col--en_camino .col__cab b { color: #fff; }
+  .col--listo { --c: #1FB26B; }
+  .kpis--ventas { grid-template-columns: 1.25fr 1fr 1fr 1.6fr; }
+  .kpis--ventas .kpi--pagos { grid-column: auto; }
+}

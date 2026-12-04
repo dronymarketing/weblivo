@@ -365,7 +365,7 @@
       $('#res-total').textContent = pesos(sub + env);
       $('#res-aviso').innerHTML = z && falta ? ic('warning-circle') + 'Para ' + esc(z.nombre) + ' el pedido mínimo es ' + pesos(z.minimo) + '. Te faltan ' + pesos(falta) + '.' : (z && z.gratisDesde && sub < z.gratisDesde ? ic('motorcycle') + 'Te faltan ' + pesos(z.gratisDesde - sub) + ' para el envío gratis.' : '');
       $('#res-aviso').hidden = !$('#res-aviso').innerHTML;
-      $('#btn-pagar').textContent = 'Pagar ' + pesos(sub + env);
+      $('#btn-pagar').textContent = (form.medio.value === 'efectivo' ? 'Hacer el pedido · ' : 'Pagar ') + pesos(sub + env);
     }
     function pintar() {
       if (!A.carrito.lineas().length) { cont.hidden = true; $('#vacio').hidden = false; return; }
@@ -374,11 +374,12 @@
     $('#zona').innerHTML = '<option value="">Elegí tu zona</option>' + A.zonas().filter(function (z) { return z.activa; }).map(function (z) { return '<option value="' + z.id + '">' + esc(z.nombre) + ' · envío ' + pesos(z.costo) + '</option>'; }).join('');
     var pf = A.perfil.get(); if (pf) { form.nombre.value = pf.nombre; form.tel.value = A.fmtCel(pf.tel); form.direccion.value = pf.direccion; if (pf.zona) $('#zona').value = pf.zona; }
     $('#zona').addEventListener('change', resumen);
+    $$('input[name=medio]', form).forEach(function (r) { r.addEventListener('change', function () { $('#campo-paga').hidden = form.medio.value !== 'efectivo'; resumen(); }); });
     window.__refrescar = pintar;
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       $$('.campo--error', form).forEach(function (c) { c.classList.remove('campo--error'); var er = $('.error', c); if (er) er.remove(); });
-      var d = { nombre: form.nombre.value, tel: form.tel.value, direccion: form.direccion.value, referencia: form.referencia.value, zona: form.zona.value, mayor: form.mayor.checked };
+      var d = { nombre: form.nombre.value, tel: form.tel.value, direccion: form.direccion.value, referencia: form.referencia.value, zona: form.zona.value, mayor: form.mayor.checked, medio: form.medio.value, paga: form.paga.value };
       var r = A.crearPedido(d);
       if (!r.ok) {
         $('#form-error').textContent = r.error; $('#form-error').hidden = false;

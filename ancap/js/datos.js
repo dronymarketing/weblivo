@@ -8,7 +8,7 @@
    ============================================================ */
 (function () {
   'use strict';
-  var KEY = 'ag_v7', KCART = 'ag_carrito_v1', KSES = 'ag_sesion_v1';
+  var KEY = 'ag_v8', KCART = 'ag_carrito_v1', KSES = 'ag_sesion_v1';
   var TZ = 'America/Montevideo';
   var CAT = window.AG_CATALOGO || { cats: [], prov: [], prods: [] };
 
@@ -24,8 +24,8 @@
     { id: 'lubricentro', foto: 'img/servicios/taller-3.jpg', nombre: 'Lubricentro', icono: 'drop-half-bottom', texto: 'Cambio de aceite y de filtros, lubricantes y líquidos del auto.', confirmado: false }                      // PENDIENTE confirmar con la clienta
   ];
   var PERMISOS = {
-    admin: ['inicio', 'pedidos', 'consultas', 'productos', 'zonas', 'ofertas', 'clientes', 'reportes', 'compras', 'equipo', 'registro', 'ajustes'],
-    mostrador: ['inicio', 'pedidos', 'productos', 'clientes'],
+    admin: ['inicio', 'pedidos', 'ventas', 'consultas', 'productos', 'zonas', 'ofertas', 'clientes', 'reportes', 'compras', 'equipo', 'registro', 'ajustes'],
+    mostrador: ['inicio', 'pedidos', 'ventas', 'productos', 'clientes'],
     taller: ['inicio', 'consultas']
   };
   var ROL_TXT = { admin: 'Acceso total', mostrador: 'Pedidos y stock', taller: 'Consultas de vehículos' };
@@ -62,13 +62,30 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
   /* ---------- siembra ---------- */
+  /* Zonas de envío: nombre, costo, pedido mínimo, envío gratis desde, y el centro aproximado del barrio (lat, lng) para ubicar el pedido en el mapa */
+  var ESTACION = { lat: -34.8862, lng: -56.1768 };   // Garibaldi y José L. Terra (aproximado)
   var ZONAS = [
-    ['Goes', 90, 500, 1200], ['Reducto', 110, 500, 1200], ['Aguada', 120, 600, 1400], ['Villa Muñoz', 120, 600, 1400],
-    ['Jacinto Vera', 140, 700, 1500], ['La Comercial', 140, 700, 1500], ['Cordón', 160, 800, 1600], ['Centro', 170, 800, 1600],
-    ['Larrañaga', 170, 800, 1600], ['Unión', 220, 900, 1800]
+    ['Goes', 90, 500, 1200, -34.8858, -56.1770], ['Reducto', 110, 500, 1200, -34.8775, -56.1850], ['Aguada', 120, 600, 1400, -34.8920, -56.1900], ['Villa Muñoz', 120, 600, 1400, -34.8890, -56.1825],
+    ['Jacinto Vera', 140, 700, 1500, -34.8800, -56.1720], ['La Comercial', 140, 700, 1500, -34.8900, -56.1730], ['Cordón', 160, 800, 1600, -34.9020, -56.1745], ['Centro', 170, 800, 1600, -34.9060, -56.1930],
+    ['Larrañaga', 170, 800, 1600, -34.8690, -56.1775], ['Unión', 220, 900, 1800, -34.8790, -56.1455]
   ];
+  /* Ubicación del domicilio: sin servicio de direcciones, se estima dentro del barrio de forma estable (misma dirección, mismo punto) */
+  function hashTxt(t) { var h = 2166136261; t = String(t || ''); for (var i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0) / 4294967296; }
+  function ubicar(zona, dir) {
+    var c = zona && zona.lat != null ? zona : ESTACION, a = hashTxt(dir), b = hashTxt('x' + dir);
+    return { lat: Math.round((c.lat + (a - .5) * .0085) * 1e6) / 1e6, lng: Math.round((c.lng + (b - .5) * .0105) * 1e6) / 1e6 };
+  }
+  function distKm(a, b) {
+    var R = 6371, r = Math.PI / 180, dLa = (b.lat - a.lat) * r, dLo = (b.lng - a.lng) * r;
+    var x = Math.sin(dLa / 2) * Math.sin(dLa / 2) + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLo / 2) * Math.sin(dLo / 2);
+    return R * 2 * Math.atan2(Math.sqrt(x), Math.sqrt(1 - x));
+  }
+  /* km por calle (la recta por 1,3) y minutos en moto (unos 22 km/h con paradas) */
+  function trayecto(a, b) { var km = Math.round(distKm(a, b) * 1.3 * 10) / 10; return { km: km, min: Math.max(4, Math.round(km / 22 * 60) + 2) }; }
+  var MEDIOS = { mercadopago: 'Mercado Pago', tarjeta: 'Tarjeta', efectivo: 'Efectivo' };
   var NOMBRES = ['Lucía', 'Martín', 'Camila', 'Santiago', 'Valentina', 'Joaquín', 'Florencia', 'Matías', 'Sofía', 'Agustín', 'Carolina', 'Diego', 'Natalia', 'Gonzalo', 'Paula', 'Federico'];
   var APELLIDOS = ['Rodríguez', 'Pereira', 'González', 'Techera', 'Silva', 'Martínez', 'Cabrera', 'Fernández', 'Núñez', 'Píriz', 'Acosta', 'Olivera'];
+  var REFS = ['', '', '', 'Tocar timbre 2 veces', 'Portón negro, apto 3', 'Llamar al llegar', 'Casa de rejas verdes', 'Dejar con el portero', 'Sin bolsa, por favor'];
   var CALLES = ['Garibaldi', 'José L. Terra', 'Av. Italia', 'Gral. Flores', 'Yaguarón', 'Br. Artigas', 'Carlos Roxlo', 'Cerro Largo', 'San José', 'Agraciada'];
   var AUTOS = [['Volkswagen', 'Gol', 2014], ['Chevrolet', 'Onix', 2019], ['Fiat', 'Uno', 2012], ['Renault', 'Kangoo', 2016], ['Toyota', 'Hilux', 2018], ['Peugeot', '208', 2020], ['Ford', 'Fiesta', 2013], ['Suzuki', 'Swift', 2017]];
 
@@ -76,13 +93,13 @@
     var rnd = mulberry32(26112026);
     var ahora = Date.now(), H = 3600000, D = 24 * H;
     var E = {
-      version: 7, sembrado: ahora,
+      version: 8, sembrado: ahora,
       negocio: {
         nombre: 'Ancap Santa María', direccion: 'Av. Gral. José Garibaldi 1902, esq. José L. Terra', barrio: 'Goes, Montevideo',
         horario: 'Abierto las 24 horas, todos los días', telefono: '2203 4196', telefonoLink: '+59822034196',
         whatsapp: '',   // PENDIENTE: celular de WhatsApp de la estación (9 dígitos, 09X XXX XXX)
         instagram: '',  // PENDIENTE
-        mapa: 'https://www.google.com/maps/search/?api=1&query=Av.+Gral.+Garibaldi+1902+Montevideo'
+        mapa: 'https://www.google.com/maps/search/?api=1&query=Av.+Gral.+Garibaldi+1902+Montevideo', lat: ESTACION.lat, lng: ESTACION.lng
       },
       categorias: CAT.cats.slice(),
       proveedores: CAT.prov.map(function (v) { v.activo = true; return v; }),
@@ -91,7 +108,7 @@
         return { id: p.id, cat: p.cat, nombre: p.n, unidad: p.u, costo: p.c, precio: p.p, oferta: p.o || 0, minimo: p.m, prov: p.v,
           stock: kg ? Math.round(p.m * f * 2) / 2 : Math.round(p.m * f), activo: true, destacado: !!p.d, alcohol: !!p.a, foto: 'img/productos/' + p.id + '.png' };
       }),
-      zonas: ZONAS.map(function (z, i) { return { id: 'z' + (i + 1), nombre: z[0], costo: z[1], minimo: z[2], gratisDesde: z[3], activa: true }; }),
+      zonas: ZONAS.map(function (z, i) { return { id: 'z' + (i + 1), nombre: z[0], costo: z[1], minimo: z[2], gratisDesde: z[3], lat: z[4], lng: z[5], activa: true }; }),
       banners: [
         { id: 'b1', titulo: 'Pedí y te lo llevamos', texto: 'Aceites, bebidas, café y más, con envío a tu barrio. Pagás online y seguís el pedido.', boton: 'Hacer mi pedido', href: 'tienda.html', activo: true, tono: 'azul' },
         { id: 'b2', titulo: 'Cerveza y refrescos', texto: 'Para el fin de semana, sin salir de casa.', boton: 'Ver bebidas', cat: 'Bebidas', activo: true, tono: 'amarillo' },
@@ -125,7 +142,7 @@
       for (var k = 0; k < cuantos; k++) {
         var cl = cliente(Math.floor(rnd() * 24)), z = zonas[Math.floor(rnd() * rnd() * zonas.length)];
         var ts = medianoche - d * D + Math.floor(rnd() * D);   // repartido por día calendario
-        if (d === 0) { var tope = ahora - 125 * 60000; ts = k < 5 ? ahora - [9, 24, 52, 83, 101][k] * 60000 : (tope > medianoche ? medianoche + Math.floor(rnd() * (tope - medianoche)) : tope - Math.floor(rnd() * H)); }
+        if (d === 0) { var tope = ahora - 125 * 60000; ts = k < 5 ? ahora - [1, 4, 14, 33, 41][k] * 60000 : (tope > medianoche ? medianoche + Math.floor(rnd() * (tope - medianoche)) : tope - Math.floor(rnd() * H)); }
         var items = [], usados = {}, c = 2 + Math.floor(rnd() * 6);
         for (var j = 0; j < c; j++) {
           var p = prods[Math.floor(rnd() * prods.length)]; if (usados[p.id]) continue; usados[p.id] = 1;
@@ -137,18 +154,24 @@
         if (sub < z.minimo) { var p0 = prods[0]; items.push({ id: p0.id, nombre: p0.nombre, unidad: p0.unidad, cant: 4, precio: p0.precio, subtotal: p0.precio * 4 }); sub += p0.precio * 4; }
         var env = sub >= z.gratisDesde ? 0 : z.costo;
         n++;
-        var ped = { id: 'ped' + n, num: 1000 + n, ts: ts, cliente: { nombre: cl.nombre, tel: cl.tel, direccion: cl.direccion, referencia: '', zona: z.id, zonaNombre: z.nombre },
-          items: items, subtotal: sub, envio: env, total: sub + env, pago: { medio: 'muestra', estado: 'pagado' }, estado: 'entregado', nota: '', historial: [] };
+        var total = sub + env, md = rnd(), pago;
+        if (md < .55) pago = { medio: 'mercadopago', estado: 'pagado' };
+        else if (md < .75) pago = { medio: 'tarjeta', estado: 'pagado', detalle: ['Visa', 'Mastercard', 'OCA'][Math.floor(rnd() * 3)] + ' •••• ' + (1000 + Math.floor(rnd() * 9000)) };
+        else pago = { medio: 'efectivo', estado: 'pendiente', paga: [500, 1000, 2000, 5000].filter(function (b) { return b >= total; })[0] || Math.ceil(total / 1000) * 1000 };
+        var ped = { id: 'ped' + n, num: 1000 + n, ts: ts, cliente: { nombre: cl.nombre, tel: cl.tel, direccion: cl.direccion, referencia: REFS[Math.floor(rnd() * REFS.length)], zona: z.id, zonaNombre: z.nombre },
+          items: items, subtotal: sub, envio: env, total: total, pago: pago, estado: 'entregado', nota: '', historial: [] };
+        ped.cliente.lat = ubicar(z, cl.direccion).lat; ped.cliente.lng = ubicar(z, cl.direccion).lng;
         var edad = ahora - ts;
         if (d > 0 && rnd() < 0.05) ped.estado = 'cancelado';
-        else if (edad < 40 * 60000) ped.estado = 'nuevo';
-        else if (edad < 75 * 60000) ped.estado = 'preparando';
-        else if (edad < 110 * 60000) ped.estado = 'en_camino';
+        else if (edad < 8 * 60000) ped.estado = 'nuevo';
+        else if (edad < 35 * 60000) ped.estado = 'preparando';
+        else if (edad < 90 * 60000) ped.estado = 'en_camino';
+        var viaje = trayecto(E.negocio, ped.cliente).min, prep = ped.estado === 'preparando' ? Math.floor(edad / 60000) + 6 + Math.floor(rnd() * 10) : Math.min(20 + 5 * Math.floor(rnd() * 3), Math.max(10, Math.floor(edad / 60000) - 8));
         ped.historial = [{ estado: 'nuevo', ts: ts, quien: 'Cliente' }];
-        if (ped.estado !== 'nuevo' && ped.estado !== 'cancelado') ped.historial.push({ estado: 'preparando', ts: ts + 9 * 60000, quien: 'Mostrador' });
-        if (ped.estado === 'en_camino' || ped.estado === 'entregado') ped.historial.push({ estado: 'en_camino', ts: ts + 28 * 60000, quien: 'Mostrador' });
-        if (ped.estado === 'entregado') ped.historial.push({ estado: 'entregado', ts: ts + 52 * 60000, quien: 'Mostrador' });
-        if (ped.estado === 'cancelado') ped.historial.push({ estado: 'cancelado', ts: ts + 6 * 60000, quien: 'Administración' });
+        if (ped.estado !== 'nuevo' && ped.estado !== 'cancelado') { ped.prep = prep; ped.aceptado = ts + 2 * 60000; ped.historial.push({ estado: 'preparando', ts: ts + 2 * 60000, quien: 'Mostrador' }); }
+        if (ped.estado === 'en_camino' || ped.estado === 'entregado') ped.historial.push({ estado: 'en_camino', ts: ts + (2 + prep) * 60000, quien: 'Mostrador' });
+        if (ped.estado === 'entregado') { ped.historial.push({ estado: 'entregado', ts: ts + (2 + prep + viaje) * 60000, quien: 'Mostrador' }); if (pago.medio === 'efectivo') pago.estado = 'pagado'; }
+        if (ped.estado === 'cancelado') { ped.historial.push({ estado: 'cancelado', ts: ts + 6 * 60000, quien: 'Administración', motivo: 'Producto sin stock' }); }
         E.pedidos.push(ped);
       }
     }
@@ -182,14 +205,14 @@
   var E = null, subs = [], canal = null, emitiendo = false;
   function cargar() {
     try { E = JSON.parse(localStorage.getItem(KEY)); } catch (e) { E = null; }
-    if (!E || E.version !== 7) { E = sembrar(); guardar(true); }
+    if (!E || E.version !== 8) { E = sembrar(); guardar(true); }
   }
   function guardar(silencioso) {
     try { localStorage.setItem(KEY, JSON.stringify(E)); } catch (e) { /* sin espacio o bloqueado: sigue en memoria */ }
     if (!silencioso) { try { if (canal) canal.postMessage({ t: 'cambio' }); } catch (e2) { } avisar('local'); }
   }
   function avisar(origen) { subs.forEach(function (f) { try { f(origen); } catch (e) { } }); }
-  function recargar() { try { var n = JSON.parse(localStorage.getItem(KEY)); if (n && n.version === 7) E = n; } catch (e) { } }
+  function recargar() { try { var n = JSON.parse(localStorage.getItem(KEY)); if (n && n.version === 8) E = n; } catch (e) { } }
   try { canal = new BroadcastChannel('ag-cambios'); canal.onmessage = function () { recargar(); avisar('otra'); }; } catch (e) { canal = null; }
   window.addEventListener('storage', function (ev) { if (ev.key === KEY) { recargar(); avisar('otra'); } else if (ev.key === KCART) avisar('carrito'); });
 
@@ -246,6 +269,7 @@
   /* ---------- tienda: pedidos y consultas ---------- */
   function crearPedido(d) {
     recargar();
+    if (E.config.pausada) return { ok: false, error: 'La estación no está tomando pedidos en este momento. Probá de nuevo en un rato o llamanos al ' + E.negocio.telefono + '.' };
     var lineas = carrito.lineas();
     if (!lineas.length) return { ok: false, error: 'El carrito está vacío.' };
     var nombre = String(d.nombre || '').trim(), tel = celularUY(d.tel), dir = String(d.direccion || '').trim();
@@ -265,12 +289,14 @@
     var sub = lineas.reduce(function (a, l) { return a + l.subtotal; }, 0);
     if (sub < z.minimo) return { ok: false, error: 'El pedido mínimo para ' + z.nombre + ' es ' + pesos(z.minimo) + '.' };
     var env = z.gratisDesde > 0 && sub >= z.gratisDesde ? 0 : z.costo;
-    var ahora = Date.now();
+    var total = sub + env, efectivo = d.medio === 'efectivo', paga = efectivo ? Math.round(Number(String(d.paga || '').replace(/\./g, '').replace(',', '.')) || 0) : 0;
+    if (efectivo && paga && paga < total) return { ok: false, campos: { paga: 'Con ese billete no alcanza: el total es ' + pesos(total) + '.' }, error: 'Revisá los datos marcados.' };
+    var ahora = Date.now(), u = ubicar(z, dir);
     E.contador.pedido++;
     var ped = { id: uid('ped'), num: E.contador.pedido, ts: ahora,
-      cliente: { nombre: nombre, tel: tel, direccion: dir, referencia: String(d.referencia || '').trim(), zona: z.id, zonaNombre: z.nombre },
+      cliente: { nombre: nombre, tel: tel, direccion: dir, referencia: String(d.referencia || '').trim(), zona: z.id, zonaNombre: z.nombre, lat: u.lat, lng: u.lng },
       items: lineas.map(function (l) { return { id: l.p.id, nombre: l.p.nombre, unidad: l.p.unidad, cant: l.cant, precio: l.precio, subtotal: l.subtotal }; }),
-      subtotal: sub, envio: env, total: sub + env, pago: { medio: 'muestra', estado: 'pagado' }, estado: 'nuevo', nota: '', mayor18: hayAlcohol,
+      subtotal: sub, envio: env, total: total, pago: efectivo ? { medio: 'efectivo', estado: 'pendiente', paga: paga || total } : { medio: 'mercadopago', estado: 'pagado' }, estado: 'nuevo', nota: '', mayor18: hayAlcohol,
       historial: [{ estado: 'nuevo', ts: ahora, quien: 'Cliente' }] };
     lineas.forEach(function (l) {
       var antes = nivelStock(l.p); l.p.stock = Math.round((l.p.stock - l.cant) * 1000) / 1000;
@@ -320,13 +346,25 @@
   function salir() { try { sessionStorage.removeItem(KSES); } catch (e) { } }
   function puede(rol, seccion) { return (PERMISOS[rol] || []).indexOf(seccion) >= 0; }
 
-  function cambiarEstado(id, estado, quien) {
+  function cambiarEstado(id, estado, quien, extra) {
+    extra = extra || {};
     var p = E.pedidos.filter(function (x) { return x.id === id; })[0]; if (!p || ESTADOS.indexOf(estado) < 0 || p.estado === estado) return p;
     if (estado === 'cancelado' && p.estado !== 'cancelado') p.items.forEach(function (it) { var pr = prod(it.id); if (pr) pr.stock = Math.round((pr.stock + it.cant) * 1000) / 1000; });
     if (p.estado === 'cancelado' && estado !== 'cancelado') p.items.forEach(function (it) { var pr = prod(it.id); if (pr) pr.stock = Math.max(0, Math.round((pr.stock - it.cant) * 1000) / 1000); });
-    p.estado = estado; p.historial.push({ estado: estado, ts: Date.now(), quien: quien });
-    if (estado === 'cancelado') aviso('cancelado', 'Pedido #' + p.num + ' cancelado por ' + quien + '.');
+    var ahora = Date.now(), h = { estado: estado, ts: ahora, quien: quien };
+    if (extra.motivo) h.motivo = String(extra.motivo);
+    if (estado === 'preparando') { p.aceptado = ahora; p.prep = Math.max(5, Math.round(Number(extra.prep) || 25)); }
+    if (estado === 'entregado' && p.pago && p.pago.medio === 'efectivo') p.pago.estado = 'pagado';
+    p.estado = estado; p.historial.push(h);
+    if (estado === 'cancelado') aviso('cancelado', 'Pedido #' + p.num + ' cancelado por ' + quien + (extra.motivo ? ' (' + extra.motivo + ')' : '') + '.');
     reg(quien, 'Pedido #' + p.num + ' pasó a «' + ESTADO_TXT[estado] + '»'); guardar(); return p;
+  }
+  function sumarPrep(id, min, quien) {
+    var p = E.pedidos.filter(function (x) { return x.id === id; })[0]; if (!p || p.estado !== 'preparando') return p;
+    p.prep = (p.prep || 25) + Math.max(1, Math.round(min || 5)); reg(quien, 'Pedido #' + p.num + ': preparación extendida a ' + p.prep + ' min'); guardar(); return p;
+  }
+  function pausar(si, quien) {
+    E.config.pausada = !!si; reg(quien, si ? 'Pedidos pausados: la tienda no recibe pedidos' : 'Pedidos reanudados'); guardar(); return E.config.pausada;
   }
   function guardarProducto(d, quien) {
     var p = d.id ? prod(d.id) : null, nuevo = !p;
@@ -428,7 +466,7 @@
     producto: prod, precioDe: precioDe, nivelStock: nivelStock, zonas: function () { return E.zonas; }, banners: function () { return E.banners; },
     carrito: carrito, perfil: perfil, paso: paso, crearPedido: crearPedido, buscarPedido: buscarPedido, crearConsulta: crearConsulta,
     sesion: sesion, ingresar: ingresar, salir: salir, puede: puede,
-    cambiarEstado: cambiarEstado, guardarProducto: guardarProducto, ajustarStock: ajustarStock, guardarZona: guardarZona, borrarZona: borrarZona,
+    cambiarEstado: cambiarEstado, sumarPrep: sumarPrep, pausar: pausar, ubicar: ubicar, distKm: distKm, trayecto: trayecto, ESTACION: ESTACION, MEDIOS: MEDIOS, guardarProducto: guardarProducto, ajustarStock: ajustarStock, guardarZona: guardarZona, borrarZona: borrarZona,
     guardarBanner: guardarBanner, borrarBanner: borrarBanner, actualizarConsulta: actualizarConsulta, crearCompra: crearCompra, recibirCompra: recibirCompra,
     pagarCompra: pagarCompra, guardarUsuario: guardarUsuario, guardarAjustes: guardarAjustes, marcarAvisos: marcarAvisos, reiniciar: reiniciar,
     ventasPorDia: ventasPorDia, topProductos: topProductos, porZona: porZona, clientes: clientes
