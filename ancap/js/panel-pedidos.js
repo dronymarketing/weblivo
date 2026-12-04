@@ -45,15 +45,13 @@
       var c = calcTiempo(e.dataset.k, +e.dataset.t); e.className = 'tiempo tiempo--' + c.cls;
       var b = e.querySelector('b'); if (b && b.textContent !== c.txt) b.textContent = c.txt;
     });
-    if ((tick.n = (tick.n || 0) + 1) % 10 === 0) UI.moverMotos();
   }
   setInterval(tick, 1000);
 
   /* ---------- Piezas de la tarjeta ---------- */
   function mapaPedido(p, asp, pie) {
-    var v = viaje(p), o = { a: A.ESTACION, b: ubic(p), aspecto: asp, pie: pie !== false ? ico('motorcycle') + v.km.toString().replace('.', ',') + ' km · ' + v.min + ' min' : '' };
-    if (p.estado === 'en_camino') { var sal = cuando(p, 'en_camino') || Date.now(); o.moto = (Date.now() - sal) / (v.min * MIN); o.motoIni = sal; o.motoDur = v.min; }
-    return UI.mapa(o);
+    var v = viaje(p);
+    return UI.mapa({ b: ubic(p), aspecto: asp, pie: pie !== false ? ico('motorcycle') + v.km.toString().replace('.', ',') + ' km · ' + v.min + ' min' : '' });
   }
   function bloqueCliente(p, completo) {
     var c = p.cliente, msg = 'Hola ' + primero(c.nombre) + ', te escribimos de Ancap Santa María por tu pedido #' + p.num + '.';
@@ -98,7 +96,7 @@
       acc = '<div class="ped__botones"><a class="btn btn--linea" href="tel:' + esc(p.cliente.tel) + '">' + ico('phone') + 'Llamar</a><button type="button" class="btn btn--grande ped__entregado" data-acc="avanzar"' + id + '>' + ico('check-circle') + 'Marcar entregado</button></div>';
     }
     return '<article class="ped ped--' + p.estado + '"' + id + '>' +
-      '<header class="ped__cab"><div class="ped__num"><strong>#' + p.num + '</strong><span>' + ico('motorcycle') + 'Delivery</span></div>' +
+      '<header class="ped__cab"><div class="ped__num"><strong>#' + p.num + '</strong><span class="ped__fase ped__fase--' + p.estado + '">' + ({ nuevo: 'Nuevo', preparando: 'Preparando', en_camino: 'En camino' }[p.estado] || '') + '</span></div>' +
       '<div class="ped__hora"><strong>' + hhmm(p.ts) + '</strong><small>' + A.hace(p.ts) + '</small></div>' + chipTiempo(p) + '</header>' +
       mapaPedido(p, 1.95) + bloqueCliente(p) + bloqueItems(p) + bloquePago(p) + bloqueTotales(p) +
       (p.mayor18 ? '<div class="nota nota--alerta">' + ico('warning-circle') + '<span>Lleva alcohol: pedile la cédula al entregar.</span></div>' : '') +
@@ -114,18 +112,19 @@
   /* ============================ PEDIDOS (tablero en vivo) ============================ */
   var COLS = [
     { k: 'nuevo', t: 'Nuevos', ic: 'bell', vacio: 'No hay pedidos nuevos. Cuando entre uno, suena el aviso.' },
-    { k: 'preparando', t: 'En preparación', ic: 'package', vacio: 'No hay pedidos en preparación.' },
-    { k: 'en_camino', t: 'En camino', ic: 'motorcycle', vacio: 'No hay pedidos en reparto.' },
+    { k: 'curso', t: 'En curso', ic: 'package', vacio: 'No hay pedidos en preparación ni en reparto.' },
     { k: 'listo', t: 'Listos hoy', ic: 'check-circle', vacio: 'Todavía no se entregó ningún pedido hoy.' }
   ];
+  function limite(p) { return p.estado === 'preparando' ? (p.aceptado || p.ts) + (p.prep || 25) * MIN : (cuando(p, 'en_camino') || 0) + viaje(p).min * MIN; }
   function grupos() {
-    var E = A.get(), h0 = P.inicioDia(Date.now()), g = { nuevo: [], preparando: [], en_camino: [], listo: [] };
+    var E = A.get(), h0 = P.inicioDia(Date.now()), g = { nuevo: [], curso: [], listo: [] };
     E.pedidos.forEach(function (p) {
-      if (p.estado === 'entregado' || p.estado === 'cancelado') { if ((cuando(p, p.estado) || p.ts) >= h0) g.listo.push(p); } else g[p.estado].push(p);
+      if (p.estado === 'entregado' || p.estado === 'cancelado') { if ((cuando(p, p.estado) || p.ts) >= h0) g.listo.push(p); }
+      else if (p.estado === 'nuevo') g.nuevo.push(p); else g.curso.push(p);
     });
     g.nuevo.sort(function (a, b) { return a.ts - b.ts; });
-    g.preparando.sort(function (a, b) { return ((a.aceptado || a.ts) + (a.prep || 25) * MIN) - ((b.aceptado || b.ts) + (b.prep || 25) * MIN); });
-    g.en_camino.sort(function (a, b) { return (cuando(a, 'en_camino') || 0) - (cuando(b, 'en_camino') || 0); });
+    /* en curso: primero lo que se está preparando (el que antes tiene que salir arriba), después lo que ya va en camino */
+    g.curso.sort(function (a, b) { return (a.estado === b.estado ? 0 : a.estado === 'preparando' ? -1 : 1) || limite(a) - limite(b); });
     g.listo.sort(function (a, b) { return (cuando(b, b.estado) || b.ts) - (cuando(a, a.estado) || a.ts); });
     return g;
   }
@@ -143,12 +142,11 @@
       $('#vista').classList.add('cuerpo--tablero');
       /* botón de pausa: se actualiza en su lugar */
       var bp = $('.pausa'); if (bp) { bp.classList.toggle('pausa--si', !!pausada); bp.setAttribute('aria-pressed', !!pausada); bp.querySelector('strong').textContent = pausada ? 'Pedidos pausados' : 'Recibiendo pedidos'; bp.querySelector('small').textContent = pausada ? 'Tocá para reanudar' : 'Tocá para pausar'; }
-      if (!S.col) S.col = g.nuevo.length ? 'nuevo' : g.preparando.length ? 'preparando' : g.en_camino.length ? 'en_camino' : 'nuevo';
+      if (!S.col || !g[S.col]) S.col = g.nuevo.length || !g.curso.length ? 'nuevo' : 'curso';
       /* aviso grande de pedidos nuevos */
       if (pausada) h += '<div class="aviso-ped aviso-ped--pausa" role="status">' + ico('prohibit') + '<div><strong>La tienda no está recibiendo pedidos</strong><span>Los clientes ven un cartel de que están pausados. Los que ya entraron los podés seguir atendiendo.</span></div><button type="button" class="btn btn--grande" data-acc="pausar">Reanudar</button></div>';
       if (g.nuevo.length) {
-        var viejo = Date.now() - g.nuevo[0].ts;
-        h += '<div class="aviso-ped" role="status">' + ico('bell', 'aviso-ped__campana') + '<div><strong>' + g.nuevo.length + (g.nuevo.length === 1 ? ' pedido nuevo esperando' : ' pedidos nuevos esperando') + '</strong><span>Aceptalos para que el cliente sepa que ya lo estás preparando' + (viejo > 2 * MIN ? ' · el primero espera hace ' + Math.floor(viejo / MIN) + ' min' : '') + '.</span></div></div>';
+        h += '<div class="aviso-ped" role="status">' + ico('bell', 'aviso-ped__campana') + '<div><strong>' + g.nuevo.length + (g.nuevo.length === 1 ? ' pedido nuevo esperando' : ' pedidos nuevos esperando') + '</strong></div></div>';
       }
       /* pestañas (celular y tablet) */
       h += '<div class="tabs-ped" role="tablist">' + COLS.map(function (c) { return '<button type="button" class="tab-ped tab-ped--' + c.k + '" role="tab" data-acc="col" data-id="' + c.k + '" aria-selected="' + (S.col === c.k) + '">' + ico(c.ic) + '<span>' + c.t + '</span><b>' + g[c.k].length + '</b></button>'; }).join('') + '</div>';

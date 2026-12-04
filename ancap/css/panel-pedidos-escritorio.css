@@ -26,20 +26,18 @@
 
 @media (min-width: 1100px) {
   .tabs-ped { display: none; }
-  .tablero { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: start; }
-  .col { display: block; }
-  .col--listo { grid-column: 1 / -1; margin-top: 8px; }
+  .tablero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr); gap: 20px; align-items: start; }
+  .col { display: block; padding: 14px; background: var(--t); border: 2px solid var(--c); border-radius: 22px; }
+  .col--listo { grid-column: 1 / -1; }
   .col__lista { grid-template-columns: 1fr; }
+  .col--curso .col__lista { grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); }
   .col--listo .col__lista { grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); }
-  .col__cab { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; padding: 12px 16px; border-radius: 14px; background: var(--superficie); box-shadow: var(--sombra); border-left: 6px solid var(--c, var(--apagado-borde)); position: sticky; top: 0; z-index: 6; }
-  .col__cab .icon { width: 22px; height: 22px; color: var(--c); }
-  .col__cab h2 { font-size: 17px; font-weight: 750; letter-spacing: -.02em; }
-  .col__cab b { margin-left: auto; min-width: 30px; height: 30px; padding: 0 9px; display: grid; place-items: center; border-radius: 15px; background: var(--c); color: var(--tinta); font-size: 15px; font-weight: 800; }
-  .col--nuevo { --c: var(--ped-nuevo); }
-  .col--preparando { --c: var(--ped-prep); }
-  .col--en_camino { --c: var(--ped-ruta); }
-  .col--en_camino .col__cab b { color: #fff; }
-  .col--listo { --c: #1FB26B; }
+  .col__cab { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; padding: 12px 16px; border-radius: 14px; background: var(--c); color: #fff; }
+  .col--listo .col__cab { background: var(--apagado); }
+  .col__cab .icon { width: 22px; height: 22px; color: #fff; }
+  .col__cab h2 { font-size: 17px; font-weight: 750; letter-spacing: -.02em; color: #fff; }
+  .col__cab b { margin-left: auto; min-width: 30px; height: 30px; padding: 0 9px; display: grid; place-items: center; border-radius: 15px; background: #fff; color: var(--c); font-size: 15px; font-weight: 800; }
+  .col--listo .col__cab b { color: var(--apagado); }
   .kpis--ventas { grid-template-columns: 1.25fr 1fr 1fr 1.6fr; }
   .kpis--ventas .kpi--pagos { grid-column: auto; }
 }

@@ -113,14 +113,16 @@ aviso en vivo en el panel; permisos por rol; sin JavaScript y con «reducir movi
 **Sin probar en un celular real** (la barra de direcciones de Chrome Android no se reproduce en el navegador de pruebas).
 
 ## Pedidos (tablero en vivo) y Ventas
-- **Pedidos** (`js/panel-pedidos.js`, `css/panel-pedidos*.css`) es un tablero al estilo de las apps de delivery: columnas *Nuevos · En preparación · En camino · Listos hoy*
+- **Pedidos** (`js/panel-pedidos.js`, `css/panel-pedidos*.css`) es un tablero al estilo de las apps de delivery: secciones *Nuevos · En curso · Listos hoy*
   (en celular y tablet son pestañas con contador). Cada tarjeta muestra hora, cuenta regresiva (espera / listo en / llega en), **mapa del domicilio**, cliente con
   botones de llamar, WhatsApp y cómo llegar, productos con foto, **recuadro de pago** (Mercado Pago o tarjeta, siempre pagado online), totales y el botón del paso
   siguiente: elegir 15/25/35/45 min → *Aceptar* → *Listo · sale a reparto* → *Marcar entregado*. *Rechazar* pide un motivo. El interruptor de arriba **pausa la tienda**
-  (el checkout avisa que no se toman pedidos). Un aviso naranja con campana indica los pedidos nuevos sin aceptar.
+  (el checkout avisa que no se toman pedidos). Un aviso azul-turquesa con campana indica los pedidos nuevos sin aceptar.
 - **Ventas** es el listado de todo lo vendido (antes era Pedidos): rango (hoy/ayer/7/30 días/mes), estado, forma de pago y búsqueda; indicadores de lo vendido, envíos cobrados,
   cancelados y reparto por forma de pago; descarga CSV; «Ver» abre el detalle con mapa e historial.
 - **Pago:** **solo compra web, sin efectivo** (decisión provisoria hasta hablar con el cliente: si quisiera efectivo al recibir, habría que sumar la opción en el checkout, `crearPedido` y el recuadro de pago del tablero). El checkout muestra Mercado Pago de muestra. Cada pedido guarda `pago: {medio, estado, detalle?}`.
-- **Mapa** (`UI.mapa`): sin librerías; arma un mosaico de OpenStreetMap con el local, el domicilio, el recorrido en «L» y la moto en los pedidos en camino.
-  **Las coordenadas del domicilio son estimadas** (centro del barrio + variación fija por dirección) porque no hay servicio de direcciones; las losetas de OpenStreetMap
-  son solo para la muestra: en producción hay que usar un proveedor con contrato (o Google Maps/Mapbox) y geocodificar la dirección.
+- **Mapa** (`UI.mapa`): el mismo mapa incrustado de Google Maps que el del pie de la tienda, con el domicilio marcado y todo el cuadro como enlace que abre ese punto en Google Maps
+  (así es como el cliente va a elegir su ubicación). **Las coordenadas del domicilio son estimadas** (centro del barrio + variación fija por dirección) porque hoy el checkout pide
+  solo calle y número: para producción hay que guardar la ubicación que el cliente marque en Google Maps (o geocodificar la dirección) en `cliente.lat/lng`.
+- **Tablero en dos fases:** *Nuevos* (azul) y *En curso* (turquesa, agrupa «preparando» y «en camino» con una etiqueta en cada pedido); *Listos hoy* es el historial del día. Cada sección va
+  teñida y con reborde de su color; el aviso de pedidos nuevos usa el degradé azul a turquesa.
