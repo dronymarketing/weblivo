@@ -43,17 +43,17 @@ Web actual: urbanomontevideo.com (Squarespace). De ahí salen los textos, precio
 
 - Web actual: dirección, teléfonos (2902 0482, 096 402 276), mail, Instagram, habitaciones, precios
   (USD 50 sin desayuno / 60 con desayuno; Triple USD 75), servicios, traslado, las dos reseñas.
-- Investigados (Kayak, Hotels.com, Skyscanner, Planet of Hotels). Marcados PENDIENTE en el código:
-  - Check-in 15 h y check-out 11:30 h (otras fuentes dicen 14 h y 10 h).
-  - 20 m² para Matrimonial y Twin.
+- Investigados (Kayak, Hotels.com, Skyscanner, Planet of Hotels): check-in 15 h, check-out 11:30 h
+  (otras fuentes dicen 14 h y 10 h), 20 m² en Matrimonial y Twin, niños hasta 6 años sin cargo.
+- **DE MUESTRA** (Santi pidió inventar para presentar, 10/12; marcado así en el código, no en pantalla):
+  Triple de 26 m², Triple con desayuno a USD 90 (y los USD 75 tomados como sin desayuno),
+  cancelación gratis con 48 h de aviso, mascotas no, pagos en efectivo y tarjetas.
+- No se inventan reseñas ni puntajes: las dos que hay son las reales de la web actual.
 
-## PENDIENTE
+## A confirmar con el hotel antes de publicar
 
-- Confirmar check-in y check-out con el hotel.
-- Confirmar 20 m² (Matrimonial y Twin) y conseguir los m² de la Triple.
-- La Triple: ¿el precio de USD 75 incluye desayuno? ¿Hay tarifa con desayuno?
+- Todo lo marcado DE MUESTRA y los datos investigados de arriba.
 - Qué fotos son de cada tipo de habitación: se repartieron a ojo entre las de la web actual.
-- Medios de pago, política de cancelación y de niños: no se muestran hasta tenerlos.
 - Foto horizontal del lobby en buena resolución (en escritorio se usan dos verticales lado a lado).
 - Logo en SVG (el que hay es PNG de la web actual, `img/logo-blanco.png`).
 - Caché: cada vez que cambian CSS o JS, subir el `?v=` en index.html.

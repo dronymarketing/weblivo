@@ -516,6 +516,14 @@ html:not(.splide-ok) .hab__galeria .splide__slide:not(:first-child) { display: n
 
 /* Tarifas como opciones: radio real, la tarjeta entera se toca */
 .tarifas { display: grid; gap: 8px; margin-bottom: 18px; }
+.tarifas__titulo {
+  float: left;          /* así la legend entra en la grilla como un hijo más */
+  font-size: var(--fs-micro);
+  letter-spacing: var(--ls-micro);
+  text-transform: uppercase;
+  color: var(--texto-suave);
+  margin-bottom: 2px;
+}
 .tarifa {
   position: relative;
   display: flex;
@@ -544,7 +552,7 @@ html:not(.splide-ok) .hab__galeria .splide__slide:not(:first-child) { display: n
 .tarifa input:checked { border: 6px solid var(--petroleo); }
 .tarifa input:focus-visible { outline: 1px solid var(--petroleo); outline-offset: 3px; }
 .tarifa:has(input:checked) { border-color: var(--petroleo); background: rgba(30, 92, 94, .06); }
-.tarifa__nombre { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; }
+.tarifa__nombre { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; white-space: nowrap; }
 .tarifa__nombre .ico { width: 18px; height: 18px; color: var(--petroleo); }
 .tarifa__precio { font-size: 14px; color: var(--texto-suave); white-space: nowrap; }
 .tarifa__precio strong { font-size: 17px; color: var(--tinta); }
@@ -688,8 +696,9 @@ html:not(.splide-ok) .hab__galeria .splide__slide:not(:first-child) { display: n
   min-height: 48px;
   border-bottom: 1px solid color-mix(in srgb, currentColor 12%, transparent);
 }
-.saber dt { display: flex; align-items: center; gap: 12px; }
-.saber dd { color: var(--t-suave); }
+.saber dl div { gap: 16px; }
+.saber dt { display: flex; align-items: center; gap: 12px; white-space: nowrap; }
+.saber dd { color: var(--t-suave); text-align: right; }
 
 /* ============================================================
    PIE

@@ -25,12 +25,12 @@
 <link rel="preload" href="fonts/barlow-condensed-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/karla-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="lib/splide.min.css">
-<link rel="stylesheet" href="css/tokens.css?v=1">
-<link rel="stylesheet" href="css/tokens-proyecto.css?v=1">
-<link rel="stylesheet" href="css/fuentes.css?v=1">
-<link rel="stylesheet" href="css/base.css?v=1">
-<link rel="stylesheet" href="css/movil.css?v=1">
-<link rel="stylesheet" href="css/escritorio.css?v=1" media="(min-width: 768px)">
+<link rel="stylesheet" href="css/tokens.css?v=3">
+<link rel="stylesheet" href="css/tokens-proyecto.css?v=3">
+<link rel="stylesheet" href="css/fuentes.css?v=3">
+<link rel="stylesheet" href="css/base.css?v=3">
+<link rel="stylesheet" href="css/movil.css?v=3">
+<link rel="stylesheet" href="css/escritorio.css?v=3" media="(min-width: 768px)">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -260,7 +260,7 @@
             <ul class="hab__specs">
               <li><svg class="ico" aria-hidden="true"><use href="#i-bed-double"/></svg>1 cama doble grande</li>
               <li><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg>Hasta 2 adultos</li>
-              <!-- PENDIENTE confirmar: 20 m² según Planet of Hotels -->
+              <!-- 20 m²: según Planet of Hotels -->
               <li><svg class="ico" aria-hidden="true"><use href="#i-maximize-2"/></svg>20 m²</li>
             </ul>
             <ul class="hab__comodidades" aria-label="En la habitación">
@@ -273,16 +273,16 @@
             </ul>
 
             <fieldset class="tarifas">
-              <legend class="solo-lectores">Tarifa</legend>
+              <legend class="tarifas__titulo">Precio por noche</legend>
               <label class="tarifa">
                 <input type="radio" name="tarifa-matrimonial" value="50" data-plan="sin desayuno">
                 <span class="tarifa__nombre">Sin desayuno</span>
-                <span class="tarifa__precio"><strong>USD 50</strong> / noche</span>
+                <span class="tarifa__precio"><strong>USD 50</strong></span>
               </label>
               <label class="tarifa">
                 <input type="radio" name="tarifa-matrimonial" value="60" data-plan="con desayuno" checked>
                 <span class="tarifa__nombre">Con desayuno</span>
-                <span class="tarifa__precio"><strong>USD 60</strong> / noche</span>
+                <span class="tarifa__precio"><strong>USD 60</strong></span>
               </label>
             </fieldset>
 
@@ -318,7 +318,7 @@
             <ul class="hab__specs">
               <li><svg class="ico" aria-hidden="true"><use href="#i-bed-single"/></svg>2 camas de una plaza</li>
               <li><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg>Hasta 2 adultos</li>
-              <!-- PENDIENTE confirmar: 20 m² según Planet of Hotels -->
+              <!-- 20 m²: según Planet of Hotels -->
               <li><svg class="ico" aria-hidden="true"><use href="#i-maximize-2"/></svg>20 m²</li>
             </ul>
             <ul class="hab__comodidades" aria-label="En la habitación">
@@ -331,16 +331,16 @@
             </ul>
 
             <fieldset class="tarifas">
-              <legend class="solo-lectores">Tarifa</legend>
+              <legend class="tarifas__titulo">Precio por noche</legend>
               <label class="tarifa">
                 <input type="radio" name="tarifa-twin" value="50" data-plan="sin desayuno">
                 <span class="tarifa__nombre">Sin desayuno</span>
-                <span class="tarifa__precio"><strong>USD 50</strong> / noche</span>
+                <span class="tarifa__precio"><strong>USD 50</strong></span>
               </label>
               <label class="tarifa">
                 <input type="radio" name="tarifa-twin" value="60" data-plan="con desayuno" checked>
                 <span class="tarifa__nombre">Con desayuno</span>
-                <span class="tarifa__precio"><strong>USD 60</strong> / noche</span>
+                <span class="tarifa__precio"><strong>USD 60</strong></span>
               </label>
             </fieldset>
 
@@ -374,7 +374,8 @@
             <ul class="hab__specs">
               <li><svg class="ico" aria-hidden="true"><use href="#i-bed-single"/></svg>3 camas de una plaza</li>
               <li><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg>Hasta 3 adultos</li>
-              <!-- PENDIENTE: metros cuadrados de la Triple (no figuran en ningún lado) -->
+              <!-- DE MUESTRA: m² de la Triple, a confirmar con el hotel -->
+              <li><svg class="ico" aria-hidden="true"><use href="#i-maximize-2"/></svg>26 m²</li>
             </ul>
             <ul class="hab__comodidades" aria-label="En la habitación">
               <li><svg class="ico" aria-hidden="true"><use href="#i-wifi"/></svg>Wifi</li>
@@ -384,13 +385,18 @@
               <li><svg class="ico" aria-hidden="true"><use href="#i-refrigerator"/></svg>Minibar</li>
             </ul>
 
-            <!-- PENDIENTE: la web actual da un solo precio (USD 75) y no aclara si incluye desayuno -->
+            <!-- USD 75 es el precio real de la web actual. DE MUESTRA: que sea sin desayuno y la tarifa con desayuno (USD 90) -->
             <fieldset class="tarifas">
-              <legend class="solo-lectores">Tarifa</legend>
+              <legend class="tarifas__titulo">Precio por noche</legend>
               <label class="tarifa">
-                <input type="radio" name="tarifa-triple" value="75" data-plan="tarifa única" checked>
-                <span class="tarifa__nombre">Tarifa única</span>
-                <span class="tarifa__precio"><strong>USD 75</strong> / noche</span>
+                <input type="radio" name="tarifa-triple" value="75" data-plan="sin desayuno">
+                <span class="tarifa__nombre">Sin desayuno</span>
+                <span class="tarifa__precio"><strong>USD 75</strong></span>
+              </label>
+              <label class="tarifa">
+                <input type="radio" name="tarifa-triple" value="90" data-plan="con desayuno" checked>
+                <span class="tarifa__nombre">Con desayuno</span>
+                <span class="tarifa__precio"><strong>USD 90</strong></span>
               </label>
             </fieldset>
 
@@ -555,14 +561,18 @@
         </li>
       </ul>
 
-      <!-- Antes de llegar. PENDIENTE confirmar con el hotel: los horarios salen de
-           Kayak, Hotels.com y Skyscanner (otras fuentes dicen 14 h y 10 h). -->
+      <!-- Antes de llegar. Check-in y check-out: de Kayak, Hotels.com y Skyscanner.
+           Niños: de Planet of Hotels. DE MUESTRA (a confirmar con el hotel): cancelación,
+           mascotas y medios de pago. -->
       <div class="saber" data-reveal>
         <p class="antetitulo antetitulo--chico">Antes de llegar</p>
         <dl>
           <div><dt><svg class="ico" aria-hidden="true"><use href="#i-log-in"/></svg>Check-in</dt><dd>Desde las 15 h</dd></div>
           <div><dt><svg class="ico" aria-hidden="true"><use href="#i-log-out"/></svg>Check-out</dt><dd>Hasta las 11:30 h</dd></div>
-          <div><dt><svg class="ico" aria-hidden="true"><use href="#i-concierge-bell"/></svg>Recepción</dt><dd>Las 24 horas</dd></div>
+          <div><dt><svg class="ico" aria-hidden="true"><use href="#i-calendar-days"/></svg>Cancelación</dt><dd>Gratis 48 h antes</dd></div>
+          <div><dt><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg>Niños</dt><dd>Hasta 6 años, gratis</dd></div>
+          <div><dt><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg>Mascotas</dt><dd>No se admiten</dd></div>
+          <div><dt><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Pagos</dt><dd>Efectivo y tarjetas</dd></div>
         </dl>
       </div>
     </div>
@@ -672,6 +682,6 @@
 <script src="lib/splide.min.js"></script>
 <script src="lib/gsap.min.js"></script>
 <script src="lib/ScrollTrigger.min.js"></script>
-<script src="js/main.js?v=1"></script>
+<script src="js/main.js?v=3"></script>
 </body>
 </html>
