@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="es-UY">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Hotel Urbano · Hotel 3 estrellas en el centro de Montevideo</title>
+<meta name="description" content="Hotel Urbano, 3 estrellas frente al Teatro del Sodre, en el centro de Montevideo. Habitaciones renovadas, desayuno buffet y recepción 24 horas. Reservá por WhatsApp.">
+<meta name="theme-color" content="#16130F">
+<link rel="icon" href="img/favicon.png">
+
+<!-- Vista previa al compartir (tarjeta de WhatsApp) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hotel Urbano">
+<meta property="og:title" content="Hotel Urbano · Centro de Montevideo">
+<meta property="og:description" content="Hotel 3 estrellas frente al Teatro del Sodre. Habitaciones renovadas, desayuno buffet y recepción 24 horas.">
+<meta property="og:url" content="https://livo.com.uy/urbanohotel/">
+<meta property="og:image" content="https://livo.com.uy/urbanohotel/img/og-blanco.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="1200">
+<meta property="og:image:alt" content="Logo de Hotel Urbano sobre fondo blanco">
+<meta property="og:locale" content="es_UY">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://livo.com.uy/urbanohotel/img/og-blanco.jpg">
+
+<link rel="preload" href="fonts/barlow-condensed-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/karla-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="lib/splide.min.css">
+<link rel="stylesheet" href="css/tokens.css?v=1">
+<link rel="stylesheet" href="css/tokens-proyecto.css?v=1">
+<link rel="stylesheet" href="css/fuentes.css?v=1">
+<link rel="stylesheet" href="css/base.css?v=1">
+<link rel="stylesheet" href="css/movil.css?v=1">
+<link rel="stylesheet" href="css/escritorio.css?v=1" media="(min-width: 768px)">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<!-- ============ SPRITE DE ÍCONOS · Lucide (interfaz) + Simple Icons (marcas) ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+<!-- Lucide (ISC) -->
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 5h16"/> <path d="M4 12h16"/> <path d="M4 19h16"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/> <path d="m6 6 12 12"/></symbol>
+<symbol id="i-calendar-days" viewBox="0 0 24 24"><path d="M8 2v3"/> <path d="M16 2v3"/> <rect x="3" y="3" width="18" height="18" rx="2"/> <path d="M3 9h18"/> <path d="M8 13h.01"/> <path d="M12 13h.01"/> <path d="M16 13h.01"/> <path d="M8 17h.01"/> <path d="M12 17h.01"/> <path d="M16 17h.01"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/> <path d="M16 3.128a4 4 0 0 1 0 7.744"/> <path d="M22 21v-2a4 4 0 0 0-3-3.87"/> <circle cx="9" cy="7" r="4"/></symbol>
+<symbol id="i-bed-double" viewBox="0 0 24 24"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/> <path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/> <path d="M12 4v6"/> <path d="M2 18h20"/></symbol>
+<symbol id="i-bed-single" viewBox="0 0 24 24"><path d="M3 20v-8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v8"/> <path d="M5 10V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4"/> <path d="M3 18h18"/></symbol>
+<symbol id="i-maximize-2" viewBox="0 0 24 24"><path d="M15 3h6v6"/> <path d="m21 3-7 7"/> <path d="m3 21 7-7"/> <path d="M9 21H3v-6"/></symbol>
+<symbol id="i-wifi" viewBox="0 0 24 24"><path d="M12 20h.01"/> <path d="M2 8.82a15 15 0 0 1 20 0"/> <path d="M5 12.859a10 10 0 0 1 14 0"/> <path d="M8.5 16.429a5 5 0 0 1 7 0"/></symbol>
+<symbol id="i-snowflake" viewBox="0 0 24 24"><path d="m10 20-1.25-2.5L6 18"/> <path d="M10 4 8.75 6.5 6 6"/> <path d="m14 20 1.25-2.5L18 18"/> <path d="m14 4 1.25 2.5L18 6"/> <path d="m17 21-3-6h-4"/> <path d="m17 3-3 6 1.5 3"/> <path d="M2 12h6.5L10 9"/> <path d="m20 10-1.5 2 1.5 2"/> <path d="M22 12h-6.5L14 15"/> <path d="m4 10 1.5 2L4 14"/> <path d="m7 21 3-6-1.5-3"/> <path d="m7 3 3 6h4"/></symbol>
+<symbol id="i-tv" viewBox="0 0 24 24"><path d="m17 2-5 5-5-5"/> <rect width="20" height="15" x="2" y="7" rx="2"/></symbol>
+<symbol id="i-refrigerator" viewBox="0 0 24 24"><path d="M5 6a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/> <path d="M5 10h14"/> <path d="M15 7v6"/></symbol>
+<symbol id="i-bath" viewBox="0 0 24 24"><path d="M10 4 8 6"/> <path d="M17 19v2"/> <path d="M2 12h20"/> <path d="M7 19v2"/> <path d="M9 5 7.621 3.621A2.121 2.121 0 0 0 4 5v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></symbol>
+<symbol id="i-coffee" viewBox="0 0 24 24"><path d="M10 2v2"/> <path d="M14 2v2"/> <path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/> <path d="M6 2v2"/></symbol>
+<symbol id="i-spray-can" viewBox="0 0 24 24"><path d="m12 19 8-3"/> <path d="M14 6h-2"/> <path d="M18 8.172V5a1 1 0 0 0-1-1h-2a1 1 0 0 0-1 1v3.172"/> <path d="m20 11-8 3"/> <path d="M20 20a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-9a3 3 0 0 1 3-3h2a3 3 0 0 1 3 3z"/> <path d="M4 10h.01"/> <path d="M4 2h.01"/> <path d="M4 6h.01"/> <path d="M8 4h.01"/> <path d="M8 8h.01"/></symbol>
+<symbol id="i-car" viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/> <circle cx="7" cy="17" r="2"/> <path d="M9 17h6"/> <circle cx="17" cy="17" r="2"/></symbol>
+<symbol id="i-concierge-bell" viewBox="0 0 24 24"><path d="M3 20a1 1 0 0 1-1-1v-1a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1Z"/> <path d="M20 16a8 8 0 1 0-16 0"/> <path d="M12 4v4"/> <path d="M10 4h4"/></symbol>
+<symbol id="i-plane" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2"/></symbol>
+<symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/> <circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/> <rect x="2" y="4" width="20" height="16" rx="2"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/> <path d="M12 6v6l4 2"/></symbol>
+<symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14"/> <path d="m19 12-7 7-7-7"/></symbol>
+<symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/> <path d="m12 5 7 7-7 7"/></symbol>
+<symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10"/> <path d="M7 17 17 7"/></symbol>
+<symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+<symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/> <path d="M12 5v14"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/> <path d="M12 16v-4"/> <path d="M12 8h.01"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z"/></symbol>
+<symbol id="i-images" viewBox="0 0 24 24"><path d="m22 11-1.296-1.296a2.4 2.4 0 0 0-3.408 0L11 16"/> <path d="M4 8a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2"/> <circle cx="13" cy="7" r="1" fill="currentColor"/> <rect x="8" y="2" width="14" height="14" rx="2"/></symbol>
+<symbol id="i-key-round" viewBox="0 0 24 24"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/> <circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></symbol>
+<symbol id="i-log-in" viewBox="0 0 24 24"><path d="m10 17 5-5-5-5"/> <path d="M15 12H3"/> <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/></symbol>
+<symbol id="i-log-out" viewBox="0 0 24 24"><path d="m16 17 5-5-5-5"/> <path d="M21 12H9"/> <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></symbol>
+<symbol id="i-landmark" viewBox="0 0 24 24"><path d="M10 18v-7"/> <path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z"/> <path d="M14 18v-7"/> <path d="M18 18v-7"/> <path d="M3 22h18"/> <path d="M6 18v-7"/></symbol>
+<symbol id="i-lamp-desk" viewBox="0 0 24 24"><path d="M10.293 2.293a1 1 0 0 1 1.414 0l2.5 2.5 5.994 1.227a1 1 0 0 1 .506 1.687l-7 7a1 1 0 0 1-1.687-.506l-1.227-5.994-2.5-2.5a1 1 0 0 1 0-1.414z"/> <path d="m14.207 4.793-3.414 3.414"/> <path d="M3 20a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/> <path d="m9.086 6.5-4.793 4.793a1 1 0 0 0-.18 1.17L7 18"/></symbol>
+<!-- Simple Icons (CC0) -->
+<symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
+<symbol id="i-instagram" viewBox="0 0 24 24"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></symbol>
+</defs>
+</svg>
+
+<!-- ===================== NAV ===================== -->
+<header class="nav es-tope">
+  <a class="nav__logo" href="#inicio" aria-label="Hotel Urbano, ir al inicio">
+    <img src="img/logo-blanco.png" alt="Hotel Urbano" width="480" height="480">
+  </a>
+
+  <nav class="nav__links" aria-label="Secciones">
+    <a href="#hotel" data-tipo="ancla">El hotel</a>
+    <a href="#habitaciones" data-tipo="ancla">Habitaciones</a>
+    <a href="#servicios" data-tipo="ancla">Servicios</a>
+    <a href="#recorrido" data-tipo="ancla">Recorrido</a>
+    <a href="#ubicacion" data-tipo="ancla">Ubicación</a>
+    <a href="#contacto" data-tipo="ancla">Contacto</a>
+  </nav>
+
+  <div class="nav__acciones">
+    <a class="btn btn--petroleo btn--chico nav__reservar" href="#habitaciones">
+      <svg class="ico" aria-hidden="true"><use href="#i-calendar-days"/></svg>
+      Reservar
+    </a>
+    <button class="nav__hamburguesa" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Menú del celular: panel desde la derecha -->
+<div class="menu__velo" aria-hidden="true"></div>
+<nav class="menu" id="menu" aria-label="Menú principal">
+  <ul class="menu__lista">
+    <li><a href="#inicio" data-tipo="ancla"><span class="menu__num">00</span>Inicio</a></li>
+    <li><a href="#hotel" data-tipo="ancla"><span class="menu__num">01</span>El hotel</a></li>
+    <li><a href="#habitaciones" data-tipo="ancla"><span class="menu__num">02</span>Habitaciones</a></li>
+    <li><a href="#servicios" data-tipo="ancla"><span class="menu__num">03</span>Servicios</a></li>
+    <li><a href="#recorrido" data-tipo="ancla"><span class="menu__num">04</span>Recorrido</a></li>
+    <li><a href="#ubicacion" data-tipo="ancla"><span class="menu__num">05</span>Ubicación</a></li>
+    <li><a href="#contacto" data-tipo="ancla"><span class="menu__num">06</span>Contacto</a></li>
+  </ul>
+  <div class="menu__pie">
+    <a class="btn btn--claro btn--bloque" href="https://wa.me/59896402276" target="_blank" rel="noopener">
+      <svg class="ico-marca" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+      Escribinos
+    </a>
+    <p class="menu__datos">Andes 1491 esq. Av. Uruguay<br>Montevideo · 2902 0482</p>
+  </div>
+</nav>
+
+
+<!-- ===================== HERO (fijo: el contenido le pasa por encima) ===================== -->
+<section class="hero" id="inicio" data-tema="tinta">
+  <picture class="hero__foto">
+    <source media="(min-width: 768px)" srcset="img/hero.jpg">
+    <img src="img/hero-movil.jpg" alt="Habitación matrimonial con cama doble, respaldo de madera y ventana con cortinas petróleo" width="865" height="1537">
+  </picture>
+
+  <div class="hero__contenido">
+    <p class="antetitulo hero__ante">Hotel 3 estrellas · Montevideo</p>
+    <h1 class="hero__titulo">Te vas a querer quedar</h1>
+    <p class="hero__bajada">Frente al Teatro del Sodre, a pasos de la Plaza Independencia y la Ciudad Vieja.</p>
+
+    <!-- Buscador estilo Booking: fechas y huéspedes -->
+    <div class="buscador" role="group" aria-label="Buscá tu estadía">
+      <button class="buscador__campo" type="button" data-abrir="fechas">
+        <svg class="ico" aria-hidden="true"><use href="#i-log-in"/></svg>
+        <span class="buscador__texto">
+          <span class="buscador__etiqueta">Llegada</span>
+          <span class="buscador__valor" data-muestra="llegada">Elegí fecha</span>
+        </span>
+      </button>
+      <button class="buscador__campo" type="button" data-abrir="fechas">
+        <svg class="ico" aria-hidden="true"><use href="#i-log-out"/></svg>
+        <span class="buscador__texto">
+          <span class="buscador__etiqueta">Salida</span>
+          <span class="buscador__valor" data-muestra="salida">Elegí fecha</span>
+        </span>
+      </button>
+      <button class="buscador__campo buscador__campo--ancho" type="button" data-abrir="huespedes">
+        <svg class="ico" aria-hidden="true"><use href="#i-users"/></svg>
+        <span class="buscador__texto">
+          <span class="buscador__etiqueta">Huéspedes</span>
+          <span class="buscador__valor" data-muestra="huespedes">2 adultos</span>
+        </span>
+      </button>
+      <a class="btn btn--petroleo buscador__boton" href="#habitaciones">Ver habitaciones</a>
+    </div>
+  </div>
+
+  <a class="cue" href="#hotel">
+    <span>Bajá</span>
+    <svg class="ico" aria-hidden="true"><use href="#i-arrow-down"/></svg>
+  </a>
+</section>
+
+
+<!-- ===================== CONTENIDO (pasa por encima del hero) =====================
+     F: cada sección declara su color en data-tema y el fondo de <main>
+     cambia al de la sección que cruza el medio de la pantalla. -->
+<main class="contenido" data-tema-actual="lino">
+
+  <!-- ========== 01 · EL HOTEL ========== -->
+  <section class="seccion hotel" id="hotel" data-tema="lino">
+    <div class="contenedor">
+      <p class="antetitulo" data-reveal><span class="num">01</span>El hotel</p>
+      <h2 class="titulo" data-reveal>Céntrico y renovado</h2>
+      <p class="lead" data-reveal>Un hotel familiar y moderno, recién renovado, en una de las mejores ubicaciones del centro. La calidez y el buen trato son lo primero.</p>
+
+      <!-- Fila de datos: de borde a borde de la foto de abajo (ajustarFila en main.js) -->
+      <ul class="fila-datos" data-fila-datos data-reveal>
+        <li><strong>3</strong><span>estrellas</span></li>
+        <li><strong>24 h</strong><span>recepción</span></li>
+        <li><strong>USD 50</strong><span>desde, por noche</span></li>
+      </ul>
+    </div>
+
+    <!-- C: la foto se descubre atada al scroll -->
+    <figure class="banda" data-banda>
+      <div class="banda__marco">
+        <img src="img/lobby-1.jpg" alt="Lobby del hotel con sofá gris, mesa ratona de madera y cuadros geométricos" loading="lazy" width="1066" height="1600">
+        <img class="solo-escritorio" src="img/lobby-4.jpg" alt="Rincón del lobby con sillón, puf y fotos en blanco y negro de Montevideo" loading="lazy" width="1044" height="1566">
+      </div>
+      <figcaption class="rotulo">Lobby</figcaption>
+    </figure>
+
+    <div class="contenedor">
+      <div class="opiniones">
+        <p class="antetitulo antetitulo--chico">Lo que dicen los huéspedes</p>
+        <!-- Reseñas reales, tomadas de urbanomontevideo.com -->
+        <blockquote class="opinion" data-reveal>
+          <p>“La ubicación del hotel era excelente. Pude caminar a todas partes y disfrutar del teatro en la esquina del hotel.”</p>
+          <footer>Carlos G.</footer>
+        </blockquote>
+        <blockquote class="opinion" data-reveal>
+          <p>“Definitivamente recomendaría el hotel. El personal muy atento y servicial.”</p>
+          <footer>Graciela A.</footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ========== 02 · HABITACIONES ========== -->
+  <section class="seccion habitaciones" id="habitaciones" data-tema="arena">
+    <div class="contenedor">
+      <p class="antetitulo" data-reveal><span class="num">02</span>Habitaciones</p>
+      <h2 class="titulo" data-reveal>Elegí tu habitación</h2>
+
+      <!-- Resumen de la búsqueda: se cambia desde acá sin volver arriba -->
+      <div class="resumen" data-reveal>
+        <button class="resumen__dato" type="button" data-abrir="fechas">
+          <svg class="ico" aria-hidden="true"><use href="#i-calendar-days"/></svg>
+          <span data-muestra="rango">Elegí las fechas</span>
+        </button>
+        <button class="resumen__dato" type="button" data-abrir="huespedes">
+          <svg class="ico" aria-hidden="true"><use href="#i-users"/></svg>
+          <span data-muestra="huespedes">2 adultos</span>
+        </button>
+      </div>
+
+      <div class="habs">
+
+        <!-- ---------- Matrimonial ---------- -->
+        <!-- FOTOS: tomadas de la web actual; PENDIENTE confirmar con el hotel cuáles son de cada tipo -->
+        <article class="hab" data-hab="Habitación Matrimonial" data-capacidad="2" data-reveal>
+          <div class="hab__galeria splide" aria-label="Fotos de la Habitación Matrimonial">
+            <div class="splide__track"><ul class="splide__list">
+              <li class="splide__slide"><img src="img/matrimonial-1.jpg" alt="Cama doble grande con manta petróleo y ventana" loading="lazy" width="1600" height="1067"></li>
+              <li class="splide__slide"><img src="img/matrimonial-2.jpg" alt="Almohadón petróleo sobre la cama y lámpara de lectura" loading="lazy" width="1600" height="1067"></li>
+              <li class="splide__slide"><img src="img/matrimonial-3.jpg" alt="Escritorio con lámpara y pava eléctrica junto a la cama" loading="lazy" width="1600" height="1067"></li>
+              <li class="splide__slide"><img src="img/matrimonial-4.jpg" alt="Copas y botella en hielera sobre la cama" loading="lazy" width="1100" height="1650"></li>
+            </ul></div>
+            <span class="hab__contador" aria-hidden="true">1 / 4</span>
+          </div>
+
+          <div class="hab__cuerpo">
+            <h3 class="hab__nombre">Matrimonial</h3>
+            <ul class="hab__specs">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-bed-double"/></svg>1 cama doble grande</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg>Hasta 2 adultos</li>
+              <!-- PENDIENTE confirmar: 20 m² según Planet of Hotels -->
+              <li><svg class="ico" aria-hidden="true"><use href="#i-maximize-2"/></svg>20 m²</li>
+            </ul>
+            <ul class="hab__comodidades" aria-label="En la habitación">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-wifi"/></svg>Wifi</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-snowflake"/></svg>Aire</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-bath"/></svg>Baño privado</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-tv"/></svg>TV cable</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-refrigerator"/></svg>Minibar</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-lamp-desk"/></svg>Escritorio</li>
+            </ul>
+
+            <fieldset class="tarifas">
+              <legend class="solo-lectores">Tarifa</legend>
+              <label class="tarifa">
+                <input type="radio" name="tarifa-matrimonial" value="50" data-plan="sin desayuno">
+                <span class="tarifa__nombre">Sin desayuno</span>
+                <span class="tarifa__precio"><strong>USD 50</strong> / noche</span>
+              </label>
+              <label class="tarifa">
+                <input type="radio" name="tarifa-matrimonial" value="60" data-plan="con desayuno" checked>
+                <span class="tarifa__nombre">Con desayuno</span>
+                <span class="tarifa__precio"><strong>USD 60</strong> / noche</span>
+              </label>
+            </fieldset>
+
+            <div class="hab__pie">
+              <p class="hab__total" data-total aria-live="polite">Elegí las fechas para ver el total</p>
+              <div class="hab__botones">
+                <button class="btn btn--linea" type="button" data-detalle>Ver detalles</button>
+                <button class="btn btn--petroleo" type="button" data-reservar>Reservar</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Detalle: lo copia la hoja de «Ver detalles» -->
+          <template class="hab__detalle">
+            <p>Para dos adultos, con una cama doble grande y escritorio. Respaldo de madera, luz de lectura a cada lado y ventana a la calle.</p>
+          </template>
+        </article>
+
+        <!-- ---------- Twin ---------- -->
+        <article class="hab" data-hab="Habitación Dos Camas (Twin)" data-capacidad="2" data-reveal>
+          <div class="hab__galeria splide" aria-label="Fotos de la Habitación Twin">
+            <div class="splide__track"><ul class="splide__list">
+              <li class="splide__slide"><img src="img/twin-1.jpg" alt="Dos camas de una plaza con mantas petróleo y mesa de luz al medio" loading="lazy" width="1600" height="1067"></li>
+              <li class="splide__slide"><img src="img/twin-2.jpg" alt="Escritorio gris con lámpara blanca, espejo redondo y silla" loading="lazy" width="1100" height="1650"></li>
+              <li class="splide__slide"><img src="img/twin-3.jpg" alt="Escritorio con lámpara junto a la cama" loading="lazy" width="1100" height="1650"></li>
+              <li class="splide__slide"><img src="img/twin-4.jpg" alt="Pava eléctrica y tazas sobre bandeja blanca" loading="lazy" width="1600" height="1067"></li>
+            </ul></div>
+            <span class="hab__contador" aria-hidden="true">1 / 4</span>
+          </div>
+
+          <div class="hab__cuerpo">
+            <h3 class="hab__nombre">Twin</h3>
+            <ul class="hab__specs">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-bed-single"/></svg>2 camas de una plaza</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg>Hasta 2 adultos</li>
+              <!-- PENDIENTE confirmar: 20 m² según Planet of Hotels -->
+              <li><svg class="ico" aria-hidden="true"><use href="#i-maximize-2"/></svg>20 m²</li>
+            </ul>
+            <ul class="hab__comodidades" aria-label="En la habitación">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-wifi"/></svg>Wifi</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-snowflake"/></svg>Aire</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-bath"/></svg>Baño privado</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-tv"/></svg>TV cable</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-refrigerator"/></svg>Minibar</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-lamp-desk"/></svg>Escritorio</li>
+            </ul>
+
+            <fieldset class="tarifas">
+              <legend class="solo-lectores">Tarifa</legend>
+              <label class="tarifa">
+                <input type="radio" name="tarifa-twin" value="50" data-plan="sin desayuno">
+                <span class="tarifa__nombre">Sin desayuno</span>
+                <span class="tarifa__precio"><strong>USD 50</strong> / noche</span>
+              </label>
+              <label class="tarifa">
+                <input type="radio" name="tarifa-twin" value="60" data-plan="con desayuno" checked>
+                <span class="tarifa__nombre">Con desayuno</span>
+                <span class="tarifa__precio"><strong>USD 60</strong> / noche</span>
+              </label>
+            </fieldset>
+
+            <div class="hab__pie">
+              <p class="hab__total" data-total aria-live="polite">Elegí las fechas para ver el total</p>
+              <div class="hab__botones">
+                <button class="btn btn--linea" type="button" data-detalle>Ver detalles</button>
+                <button class="btn btn--petroleo" type="button" data-reservar>Reservar</button>
+              </div>
+            </div>
+          </div>
+
+          <template class="hab__detalle">
+            <p>Para dos adultos, con dos camas de una plaza separadas por la mesa de luz. Tiene escritorio, ideal si venís por trabajo.</p>
+          </template>
+        </article>
+
+        <!-- ---------- Triple ---------- -->
+        <article class="hab" data-hab="Habitación Triple" data-capacidad="3" data-reveal>
+          <div class="hab__galeria splide" aria-label="Fotos de la Habitación Triple">
+            <div class="splide__track"><ul class="splide__list">
+              <li class="splide__slide"><img src="img/triple-1.jpg" alt="Camas de una plaza en fila con respaldo de madera y pared de azulejos" loading="lazy" width="1100" height="1467"></li>
+              <li class="splide__slide"><img src="img/triple-2.jpg" alt="Cama con almohadón azul y cuadro de mar" loading="lazy" width="1100" height="1467"></li>
+              <li class="splide__slide"><img src="img/triple-3.jpg" alt="Televisor de pantalla plana en la pared" loading="lazy" width="1600" height="1067"></li>
+            </ul></div>
+            <span class="hab__contador" aria-hidden="true">1 / 3</span>
+          </div>
+
+          <div class="hab__cuerpo">
+            <h3 class="hab__nombre">Triple</h3>
+            <ul class="hab__specs">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-bed-single"/></svg>3 camas de una plaza</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg>Hasta 3 adultos</li>
+              <!-- PENDIENTE: metros cuadrados de la Triple (no figuran en ningún lado) -->
+            </ul>
+            <ul class="hab__comodidades" aria-label="En la habitación">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-wifi"/></svg>Wifi</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-snowflake"/></svg>Aire</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-bath"/></svg>Baño privado</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-tv"/></svg>TV cable</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-refrigerator"/></svg>Minibar</li>
+            </ul>
+
+            <!-- PENDIENTE: la web actual da un solo precio (USD 75) y no aclara si incluye desayuno -->
+            <fieldset class="tarifas">
+              <legend class="solo-lectores">Tarifa</legend>
+              <label class="tarifa">
+                <input type="radio" name="tarifa-triple" value="75" data-plan="tarifa única" checked>
+                <span class="tarifa__nombre">Tarifa única</span>
+                <span class="tarifa__precio"><strong>USD 75</strong> / noche</span>
+              </label>
+            </fieldset>
+
+            <div class="hab__pie">
+              <p class="hab__total" data-total aria-live="polite">Elegí las fechas para ver el total</p>
+              <div class="hab__botones">
+                <button class="btn btn--linea" type="button" data-detalle>Ver detalles</button>
+                <button class="btn btn--petroleo" type="button" data-reservar>Reservar</button>
+              </div>
+            </div>
+          </div>
+
+          <template class="hab__detalle">
+            <p>Para tres adultos, con tres camas de una plaza. La opción para viajar en familia o con amigos sin separarse.</p>
+          </template>
+        </article>
+      </div>
+
+      <p class="aviso">
+        <svg class="ico" aria-hidden="true"><use href="#i-info"/></svg>
+        <span>Tu pedido llega por WhatsApp y te confirmamos la disponibilidad. No se cobra nada en la web.</span>
+      </p>
+    </div>
+  </section>
+
+
+  <!-- ========== 03 · SERVICIOS ========== -->
+  <section class="seccion servicios" id="servicios" data-tema="petroleo">
+    <div class="contenedor">
+      <p class="antetitulo" data-reveal><span class="num">03</span>Servicios</p>
+      <h2 class="titulo" data-reveal>Para que no falte nada</h2>
+    </div>
+
+    <figure class="banda banda--vertical" data-banda>
+      <div class="banda__marco">
+        <img src="img/desayuno-1.jpg" alt="Mesa de desayuno con café, jugo de naranja, frutas y medialunas" loading="lazy" width="1100" height="1650">
+      </div>
+      <figcaption class="rotulo">Desayuno buffet</figcaption>
+    </figure>
+
+    <div class="contenedor">
+      <p class="lead" data-reveal>Desayuno buffet continental en el lobby, con productos frescos y caseros para arrancar el día.</p>
+
+      <ul class="servs">
+        <li class="serv" data-reveal>
+          <svg class="ico" aria-hidden="true"><use href="#i-concierge-bell"/></svg>
+          <h3>Recepción 24 horas</h3>
+          <p>Siempre hay alguien en la recepción, a cualquier hora del día o de la noche.</p>
+        </li>
+        <li class="serv" data-reveal>
+          <svg class="ico" aria-hidden="true"><use href="#i-spray-can"/></svg>
+          <h3>Limpieza diaria</h3>
+          <p>Pedí la limpieza de tu habitación cada mañana, todos los días que te quedes.</p>
+        </li>
+        <li class="serv" data-reveal>
+          <svg class="ico" aria-hidden="true"><use href="#i-car"/></svg>
+          <h3>Estacionamiento</h3>
+          <p>Lugar autorizado para estacionar en la vereda de enfrente, sobre la calle Andes.</p>
+        </li>
+        <li class="serv" data-reveal>
+          <svg class="ico" aria-hidden="true"><use href="#i-plane"/></svg>
+          <h3>Traslado al aeropuerto</h3>
+          <p>Te organizamos el viaje desde Carrasco en auto privado o taxi. Pedilo por WhatsApp.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+
+  <!-- ========== 04 · RECORRIDO — galería anclada (E) ========== -->
+  <section class="seccion recorrido" id="recorrido" data-tema="tinta">
+    <div class="contenedor recorrido__cabeza">
+      <p class="antetitulo" data-reveal><span class="num">04</span>Recorrido</p>
+      <h2 class="titulo" data-reveal>Conocé el hotel</h2>
+    </div>
+
+    <div class="pila" data-pila>
+      <figure class="pila__foto">
+        <img src="img/lobby-2.jpg" alt="Sofá gris con almohadones, mesas ratonas y alfombra de yute" loading="lazy" width="1100" height="1467">
+        <figcaption class="rotulo"><span>01</span>Zona de estar</figcaption>
+      </figure>
+      <figure class="pila__foto">
+        <img src="img/lobby-6.jpg" alt="Mesa redonda de madera con silla negra y planta" loading="lazy" width="1100" height="1467">
+        <figcaption class="rotulo"><span>02</span>Zona de estudio</figcaption>
+      </figure>
+      <figure class="pila__foto">
+        <img src="img/lobby-3.jpg" alt="Lámpara de pie, plantas y sillón junto al ventanal" loading="lazy" width="1061" height="1592">
+        <figcaption class="rotulo"><span>03</span>Luz de la mañana</figcaption>
+      </figure>
+      <figure class="pila__foto">
+        <img src="img/libro.jpg" alt="Libro «Montevideo afuera» sobre una mesa del lobby" loading="lazy" width="1100" height="1467">
+        <figcaption class="rotulo"><span>04</span>Para leer en el lobby</figcaption>
+      </figure>
+    </div>
+  </section>
+
+
+  <!-- ========== 05 · UBICACIÓN ========== -->
+  <section class="seccion ubicacion" id="ubicacion" data-tema="lino">
+    <div class="contenedor">
+      <p class="antetitulo" data-reveal><span class="num">05</span>Ubicación</p>
+      <h2 class="titulo" data-reveal>Frente al Sodre</h2>
+      <p class="lead" data-reveal>Rodeado de monumentos, plazas, mercados y teatros, con todo el encanto de la Ciudad Vieja a pocas cuadras.</p>
+    </div>
+
+    <figure class="banda" data-banda>
+      <div class="banda__marco">
+        <!-- Foto de la web actual del hotel -->
+        <img src="img/plaza.jpg" alt="Vista aérea de la Plaza Independencia y el Palacio Salvo" loading="lazy" width="1080" height="1350">
+      </div>
+      <figcaption class="rotulo">Plaza Independencia</figcaption>
+    </figure>
+
+    <div class="contenedor">
+      <ul class="cerca">
+        <li data-reveal><svg class="ico" aria-hidden="true"><use href="#i-landmark"/></svg><span>Teatro del Sodre</span><em>Enfrente</em></li>
+        <li data-reveal><svg class="ico" aria-hidden="true"><use href="#i-landmark"/></svg><span>Plaza Independencia</span><em>A pasos</em></li>
+        <li data-reveal><svg class="ico" aria-hidden="true"><use href="#i-landmark"/></svg><span>Teatro Solís</span><em>A pasos</em></li>
+        <li data-reveal><svg class="ico" aria-hidden="true"><use href="#i-landmark"/></svg><span>Mercado del Puerto</span><em>Ciudad Vieja</em></li>
+      </ul>
+
+      <div class="mapa" data-reveal>
+        <iframe title="Mapa: Hotel Urbano, Andes 1491, Montevideo" src="https://www.google.com/maps?q=Andes+1491,+Montevideo,+Uruguay&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <a class="mapa__toque" href="https://maps.google.com/?q=Andes+1491,+Montevideo,+Uruguay" target="_blank" rel="noopener" aria-label="Abrir la ubicación en Google Maps"></a>
+      </div>
+      <a class="btn btn--linea btn--bloque" href="https://maps.google.com/?q=Andes+1491,+Montevideo,+Uruguay" target="_blank" rel="noopener">
+        <svg class="ico" aria-hidden="true"><use href="#i-map-pin"/></svg>
+        Cómo llegar
+      </a>
+    </div>
+  </section>
+
+
+  <!-- ========== 06 · CONTACTO ========== -->
+  <section class="seccion contacto" id="contacto" data-tema="petroleo">
+    <div class="contenedor">
+      <p class="antetitulo" data-reveal><span class="num">06</span>Contacto</p>
+      <h2 class="titulo" data-reveal>Reservá tu estadía</h2>
+      <p class="lead" data-reveal>Escribinos por WhatsApp o llamanos al hotel. Contanos fechas y cuántos son.</p>
+
+      <a class="btn btn--claro btn--bloque" href="https://wa.me/59896402276" target="_blank" rel="noopener" data-reveal>
+        <svg class="ico-marca" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+        Escribinos
+      </a>
+
+      <ul class="datos">
+        <li data-reveal>
+          <svg class="ico" aria-hidden="true"><use href="#i-map-pin"/></svg>
+          <span><small>Dirección</small>Andes 1491 esq. Av. Uruguay, Montevideo</span>
+        </li>
+        <li data-reveal>
+          <svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>
+          <span><small>Teléfono</small><span class="datos__linea"><a href="tel:+59829020482">2902 0482</a> · <a href="tel:+59896402276">096 402 276</a></span></span>
+        </li>
+        <li data-reveal>
+          <svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>
+          <span><small>Mail</small><a href="mailto:Infourbanohotel@gmail.com">Infourbanohotel@gmail.com</a></span>
+        </li>
+        <li data-reveal>
+          <svg class="ico-marca" aria-hidden="true"><use href="#i-instagram"/></svg>
+          <span><small>Instagram</small><a href="https://www.instagram.com/hotelurbano_montevideo/" target="_blank" rel="noopener">@hotelurbano_montevideo</a></span>
+        </li>
+      </ul>
+
+      <!-- Antes de llegar. PENDIENTE confirmar con el hotel: los horarios salen de
+           Kayak, Hotels.com y Skyscanner (otras fuentes dicen 14 h y 10 h). -->
+      <div class="saber" data-reveal>
+        <p class="antetitulo antetitulo--chico">Antes de llegar</p>
+        <dl>
+          <div><dt><svg class="ico" aria-hidden="true"><use href="#i-log-in"/></svg>Check-in</dt><dd>Desde las 15 h</dd></div>
+          <div><dt><svg class="ico" aria-hidden="true"><use href="#i-log-out"/></svg>Check-out</dt><dd>Hasta las 11:30 h</dd></div>
+          <div><dt><svg class="ico" aria-hidden="true"><use href="#i-concierge-bell"/></svg>Recepción</dt><dd>Las 24 horas</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===================== PIE ===================== -->
+  <footer class="pie" data-tema="tinta">
+    <div class="contenedor">
+      <img class="pie__logo" src="img/logo-blanco.png" alt="Hotel Urbano, Montevideo" width="480" height="480" loading="lazy">
+      <div class="pie__cols">
+        <div>
+          <p class="antetitulo antetitulo--chico">Secciones</p>
+          <ul>
+            <li><a href="#hotel">El hotel</a></li>
+            <li><a href="#habitaciones">Habitaciones</a></li>
+            <li><a href="#servicios">Servicios</a></li>
+            <li><a href="#recorrido">Recorrido</a></li>
+            <li><a href="#ubicacion">Ubicación</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="antetitulo antetitulo--chico">Hotel Urbano</p>
+          <ul>
+            <li>Andes 1491 esq. Av. Uruguay</li>
+            <li><a href="tel:+59829020482">2902 0482</a></li>
+            <li><a href="https://wa.me/59896402276" target="_blank" rel="noopener">WhatsApp</a></li>
+            <li><a href="https://www.instagram.com/hotelurbano_montevideo/" target="_blank" rel="noopener">Instagram</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="pie__legal">© 2026 Hotel Urbano · Montevideo, Uruguay</p>
+    </div>
+  </footer>
+</main>
+
+
+<!-- Barra de reserva del celular: aparece cuando el hero quedó atrás -->
+<div class="barra-reserva" aria-hidden="true">
+  <button class="barra-reserva__dato" type="button" data-abrir="fechas" tabindex="-1">
+    <span data-muestra="rango-corto">Elegí fechas</span>
+    <small data-muestra="huespedes">2 adultos</small>
+  </button>
+  <a class="btn btn--petroleo" href="#habitaciones" tabindex="-1">Ver habitaciones</a>
+</div>
+
+
+<!-- ===================== HOJAS (fechas · huéspedes · detalle) ===================== -->
+<div class="hoja__velo" data-cerrar-hoja></div>
+
+<div class="hoja hoja--fechas" id="hoja-fechas" role="dialog" aria-modal="true" aria-labelledby="hoja-fechas-titulo" hidden>
+  <div class="hoja__cabeza">
+    <h2 class="hoja__titulo" id="hoja-fechas-titulo">Elegí tus fechas</h2>
+    <button class="hoja__cerrar" type="button" data-cerrar-hoja aria-label="Cerrar">
+      <svg class="ico" aria-hidden="true"><use href="#i-x"/></svg>
+    </button>
+  </div>
+  <div class="cal__dias-semana" aria-hidden="true"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+  <div class="cal" data-calendario></div>
+  <div class="hoja__pie">
+    <p class="cal__resumen" data-cal-resumen aria-live="polite">Tocá el día de llegada</p>
+    <div class="hoja__acciones">
+      <button class="btn btn--linea" type="button" data-cal-borrar>Borrar</button>
+      <button class="btn btn--petroleo" type="button" data-cal-listo disabled>Listo</button>
+    </div>
+  </div>
+</div>
+
+<div class="hoja hoja--huespedes" id="hoja-huespedes" role="dialog" aria-modal="true" aria-labelledby="hoja-huespedes-titulo" hidden>
+  <div class="hoja__cabeza">
+    <h2 class="hoja__titulo" id="hoja-huespedes-titulo">Huéspedes</h2>
+    <button class="hoja__cerrar" type="button" data-cerrar-hoja aria-label="Cerrar">
+      <svg class="ico" aria-hidden="true"><use href="#i-x"/></svg>
+    </button>
+  </div>
+  <div class="contador">
+    <div><strong>Adultos</strong><small>Hasta 3 por habitación</small></div>
+    <div class="contador__control">
+      <button type="button" data-contar="adultos" data-paso="-1" aria-label="Un adulto menos"><svg class="ico" aria-hidden="true"><use href="#i-minus"/></svg></button>
+      <output data-cuenta="adultos">2</output>
+      <button type="button" data-contar="adultos" data-paso="1" aria-label="Un adulto más"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></button>
+    </div>
+  </div>
+  <div class="contador">
+    <div><strong>Niños</strong><small>Contanos las edades al reservar</small></div>
+    <div class="contador__control">
+      <button type="button" data-contar="ninos" data-paso="-1" aria-label="Un niño menos"><svg class="ico" aria-hidden="true"><use href="#i-minus"/></svg></button>
+      <output data-cuenta="ninos">0</output>
+      <button type="button" data-contar="ninos" data-paso="1" aria-label="Un niño más"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></button>
+    </div>
+  </div>
+  <div class="hoja__pie">
+    <button class="btn btn--petroleo btn--bloque" type="button" data-cerrar-hoja>Listo</button>
+  </div>
+</div>
+
+<div class="hoja hoja--detalle" id="hoja-detalle" role="dialog" aria-modal="true" aria-labelledby="hoja-detalle-titulo" hidden>
+  <div class="hoja__cabeza">
+    <h2 class="hoja__titulo" id="hoja-detalle-titulo">Habitación</h2>
+    <button class="hoja__cerrar" type="button" data-cerrar-hoja aria-label="Cerrar">
+      <svg class="ico" aria-hidden="true"><use href="#i-x"/></svg>
+    </button>
+  </div>
+  <div class="detalle" data-detalle-cuerpo></div>
+</div>
+
+<script src="lib/splide.min.js"></script>
+<script src="lib/gsap.min.js"></script>
+<script src="lib/ScrollTrigger.min.js"></script>
+<script src="js/main.js?v=1"></script>
+</body>
+</html>

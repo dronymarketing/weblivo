@@ -1,0 +1,194 @@
+/* ============================================================
+   HOTEL URBANO — ESCRITORIO (carga solo desde 768px)
+   Solo lo que cambia respecto de movil.css.
+   ============================================================ */
+
+:root { --margen-lateral: clamp(40px, 5vw, 88px); --max-contenedor: 1520px; }
+
+body { font-size: 17px; }
+.antetitulo { font-size: 12px; }
+.btn { min-height: 56px; font-size: 15px; }
+.btn--chico { min-height: 44px; }
+.lead { font-size: 18px; max-width: 520px; }
+
+/* ---------- Nav: sin hamburguesa, links a la vista ---------- */
+.nav__logo { height: 56px; width: 56px; }
+.nav__links {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2.2vw, 36px);
+  margin-left: auto;
+  margin-right: 28px;
+}
+.nav__links a {
+  position: relative;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  padding: 8px 0;
+}
+.nav__links a::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: 2px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-micro) var(--ease);
+}
+.nav__links a:hover::after,
+.nav__links a[aria-current]::after { transform: none; }
+.nav__hamburguesa, .menu, .menu__velo { display: none; }
+.btn--petroleo:hover { background: var(--petroleo-osc); }
+
+/* ---------- Hero ---------- */
+.hero { padding-bottom: 104px; }
+.hero__foto img { object-position: 50% 55%; }
+.hero::before {
+  background:
+    linear-gradient(90deg, rgba(22, 19, 15, .55) 0%, rgba(22, 19, 15, .1) 60%),
+    linear-gradient(180deg, rgba(22, 19, 15, .4) 0%, rgba(22, 19, 15, 0) 25%, rgba(22, 19, 15, .1) 55%, rgba(22, 19, 15, .8) 100%);
+}
+.hero__titulo { max-width: 12ch; margin-bottom: 20px; }
+.hero__bajada { font-size: 19px; max-width: 40ch; margin-bottom: 32px; }
+.buscador {
+  grid-template-columns: 1fr 1fr 1.2fr auto;
+  max-width: 980px;
+}
+.buscador__campo, .buscador__boton { min-height: 72px; }
+.buscador__campo { padding: 12px 20px; }
+.buscador__campo:hover { background: rgba(22, 19, 15, .55); }
+.buscador__campo--ancho { grid-column: auto; }
+.buscador__boton { grid-column: auto; padding: 0 32px; }
+.buscador__valor { font-size: 17px; }
+.cue { bottom: 28px; }
+
+/* ---------- Fotos a sangre: más apaisadas ---------- */
+.banda { margin: 16px 0 48px; }
+.banda__marco { aspect-ratio: 21 / 9; }
+.rotulo { bottom: 24px; }
+.banda__marco:has(.solo-escritorio) { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; aspect-ratio: 16 / 7; }
+.banda__marco img.solo-escritorio { display: block; }
+
+/* ---------- 01 · El hotel ---------- */
+.hotel .contenedor:first-child {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 64px;
+  align-items: end;
+}
+.hotel .contenedor:first-child > .antetitulo,
+.hotel .contenedor:first-child > .titulo { grid-column: 1; }
+.hotel .lead { grid-column: 2; grid-row: 1 / span 2; align-self: end; margin-bottom: 20px; }
+.hotel .fila-datos { grid-column: 1 / -1; margin-top: 24px; }
+.fila-datos strong { font-size: 56px; }
+.fila-datos span { font-size: 14px; }
+.opiniones {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  column-gap: 64px;
+}
+.opiniones .antetitulo { grid-column: 1 / -1; }
+.opinion { margin-bottom: 0; }
+.opinion p { font-size: 30px; }
+
+/* ---------- 02 · Habitaciones: ficha horizontal ---------- */
+.resumen { grid-template-columns: auto auto; justify-content: start; margin-bottom: 32px; }
+.resumen__dato { min-width: 260px; cursor: pointer; }
+.resumen__dato:hover { border-color: var(--petroleo); }
+.hab { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+.hab__galeria, .hab__galeria .splide__track { height: 100%; }
+.habs .hab__galeria .splide__track { aspect-ratio: auto; min-height: 400px; }
+.hab__cuerpo { padding: 32px 36px; display: flex; flex-direction: column; }
+.hab__pie { margin-top: auto; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+.hab__total { margin-bottom: 0; }
+.hab__botones { grid-template-columns: auto auto; flex-shrink: 0; }
+.hab__botones .btn { padding: 0 24px; }
+.tarifa:hover { border-color: var(--petroleo); }
+
+/* ---------- 03 · Servicios: foto a un lado, lista al otro ---------- */
+.servicios {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 64px;
+  max-width: var(--max-contenedor);
+  margin: 0 auto;
+  padding-left: var(--margen-lateral);
+  padding-right: var(--margen-lateral);
+}
+.servicios > .contenedor { padding: 0; max-width: none; }
+.servicios > .contenedor:first-child { grid-column: 1 / -1; }
+.servicios .banda { margin: 8px 0 0; }
+.servicios .banda__marco { aspect-ratio: 4 / 5; }
+.servicios .rotulo { left: 24px; }
+.servicios > .contenedor:last-child { align-self: start; padding-top: 8px; }
+.servs { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; }
+.serv { padding: 24px 0; }
+.serv h3 { font-size: 24px; }
+
+/* ---------- 04 · Recorrido ---------- */
+.pila { grid-template-columns: 1fr 1fr; }
+.pila__foto { aspect-ratio: 4 / 3; }
+.pila.pila-activa { padding-bottom: 40px; }
+.pila-activa .pila__foto .rotulo { left: 24px; bottom: 24px; }
+
+/* ---------- 05 · Ubicación ---------- */
+.ubicacion > .contenedor:last-child {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  grid-template-rows: auto 1fr;
+  column-gap: 64px;
+}
+.cerca { grid-column: 1; grid-row: 1; margin-bottom: 24px; }
+.ubicacion .btn--bloque { grid-column: 1; grid-row: 2; align-self: start; }
+.mapa { grid-column: 2; grid-row: 1 / span 2; aspect-ratio: auto; min-height: 380px; margin: 0; }
+
+/* ---------- 06 · Contacto ---------- */
+.contacto .contenedor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 64px;
+  align-items: start;
+}
+.contacto .contenedor > .antetitulo,
+.contacto .contenedor > .titulo,
+.contacto .contenedor > .lead,
+.contacto .contenedor > .btn { grid-column: 1; }
+.contacto .btn--claro { max-width: 360px; }
+.contacto .datos { grid-column: 2; grid-row: 1 / span 3; margin-bottom: 0; }
+.contacto .saber { grid-column: 2; grid-row: 4; margin-top: 8px; }
+.btn--claro:hover { background: #fff; }
+
+/* ---------- Pie ---------- */
+.pie { padding-bottom: 48px; }
+.pie .contenedor { display: grid; grid-template-columns: 1fr 2fr; align-items: start; }
+.pie__logo { width: 160px; margin: 0; }
+.pie__cols { margin-bottom: 48px; }
+.pie__legal { grid-column: 1 / -1; text-align: left; }
+.pie a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Barra de reserva: solo celular ---------- */
+.barra-reserva { display: none; }
+
+/* ---------- Hojas: ventana centrada ---------- */
+.hoja {
+  left: 50%;
+  top: 50%;
+  bottom: auto;
+  right: auto;
+  width: min(520px, calc(100vw - 80px));
+  max-height: min(760px, calc(100vh - 80px));
+  border-radius: 8px;
+  padding-bottom: 0;
+  opacity: 0;
+  transform: translate(-50%, -48%);
+  transition: transform var(--dur-cierre) var(--ease), opacity var(--dur-cierre) var(--ease);
+}
+.hoja.abierta { opacity: 1; transform: translate(-50%, -50%); }
+.hoja--detalle { width: min(760px, calc(100vw - 80px)); }
+.hoja__cabeza { padding-left: 28px; }
+.cal__dias-semana, .cal { padding-left: 28px; padding-right: 28px; }
+.hoja__pie, .contador, .detalle__cuerpo, .detalle__accion { padding-left: 28px; padding-right: 28px; }
+.cal__dia:not(:disabled):hover > span { box-shadow: inset 0 0 0 1px var(--petroleo); }

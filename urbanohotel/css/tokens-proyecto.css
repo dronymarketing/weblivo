@@ -1,0 +1,57 @@
+/* ============================================================
+   HOTEL URBANO — Paleta y tipografía del proyecto
+   Sale de cuantizar las 34 fotos propias del hotel (8 colores,
+   200px de ancho) y de aislar el petróleo de los textiles.
+   Ajustada a 4.5:1 o más. Pisa a tokens.css.
+   ============================================================ */
+
+:root {
+  /* ---------- Paleta (nombres de color, efecto F) ---------- */
+  --lino:      #F4F1EC;  /* #D7CDBF de las sábanas, aclarado — fondo */
+  --arena:     #E6E0D6;  /* superficie secundaria */
+  --papel:     #FBFAF7;  /* tarjetas de habitación */
+  --petroleo:  #1E5C5E;  /* textiles (#306A72 · #214D51) — dominante */
+  --petroleo-osc: #18393D;
+  --tinta:     #16130F;  /* casi negro cálido de las fotos y del logo */
+  --roble:     #A59077;  /* respaldos de madera — solo filetes y detalles */
+
+  /* Roles (los usa base.css y tokens.css) */
+  --fondo:       var(--lino);
+  --fondo-alt:   var(--arena);
+  --acento:      var(--petroleo);
+  --acento-claro:#C9DCDC;
+  --neutro:      var(--roble);
+  --texto:       var(--tinta);         /* 16,4:1 sobre lino */
+  --texto-suave: #5E574D;              /* 6,3:1 lino · 5,4:1 arena */
+  --velo:        rgba(22, 19, 15, .04);
+
+  /* Sobre foto */
+  --texto-foto:   rgba(255, 255, 255, .86);
+  --glass-fondo:  rgba(22, 19, 15, .14);   /* la tinta al 14% */
+  --glass-solido: rgba(22, 19, 15, .86);   /* respaldo sin backdrop-filter */
+  --glass-borde:  rgba(255, 255, 255, .18);
+
+  --barra-inferior: var(--tinta);
+
+  /* ---------- Tipografía ---------- */
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-body:    "Karla", "Helvetica Neue", Arial, sans-serif;
+
+  --fs-display: clamp(48px, 14.5vw, 64px);   /* título del hero */
+  --fs-h2:      40px;                        /* condensada en mayúsculas: más chica no impone */
+  --fs-h3:      26px;
+
+  /* ---------- Forma ---------- */
+  --radio:      4px;     /* inmobiliaria y hotelería: recto, no cápsula */
+
+  /* ---------- Secciones: 40px arriba y abajo, como Rhodium ---------- */
+  --sp-seccion: 40px;
+}
+@media (min-width: 768px) {
+  :root {
+    --sp-seccion: 40px;
+    --fs-display: clamp(72px, 7.4vw, 128px);
+    --fs-h2: clamp(48px, 4.4vw, 72px);
+    --fs-h3: 30px;
+  }
+}
