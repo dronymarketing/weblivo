@@ -235,6 +235,11 @@ menú no se muestran. La hamburguesa es solo para el celular. Detalle en
 Qué tiene que hacer quien entra: confirmar asistencia, escribir por WhatsApp,
 agendar, comprar, o solo enterarse.
 
+Si es un hotel o algo que se **reserva y se paga**, preguntá si la reserva va por
+WhatsApp o por checkout propio con pasarela de pago. En Hotel Urbano Santi arrancó con
+WhatsApp y lo cambió a checkout («la reserva no será por WhatsApp»): ofrecé el checkout
+primero. Receta en `construccion.md` → «Reservas».
+
 ### 11 — Datos reales
 
 Nombres, fechas, direcciones, teléfono, Instagram, ubicación.

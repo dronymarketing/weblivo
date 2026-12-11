@@ -121,6 +121,9 @@ es exactamente lo que produce el salto.
 - La sección siguiente lleva `id="siguiente"`.
 - Con `prefers-reduced-motion`, la animación se apaga pero el cue sigue visible.
 - **El cue va también en móvil.** No se esconde.
+- **Variante preferida por Santi (Hotel Urbano 11/12/2026): círculo con flecha + «Ver más»**,
+  como en Rhodium: un círculo de reborde fino (~44px) con una flecha hacia abajo adentro y
+  el texto «Ver más» arriba o al lado, en tracking amplio. La flecha es la que se mueve.
 
 ### Sección a pantalla completa que no es el hero
 
@@ -702,6 +705,45 @@ sección que cruza `y = 0`, el de abajo con la que cruza `y = innerHeight - 1`.
 *Nota: de dónde saca Chrome Android exactamente el color de la barra de gestos
 no está documentado. Probar en un teléfono real antes de darlo por bueno.*
 
+- Con nav fijo, la barra superior toma el color de la sección que está **debajo del nav**
+  (no la que cruza `y = 0`, que está tapada por el nav). Ver «Cómo se aplica en Livo» en
+  el efecto F de `catalogo-efectos.md`.
+- Con el menú abierto o sobre el hero, `theme-color` vuelve al color del hero/menú.
+
+## Reservas — hoteles, alojamiento, turnos pagos (Hotel Urbano, 12/2026)
+
+Lo que pidió Santi para un hotel «con cosas estilo booking.com»:
+
+- **Buscador como Booking:** **un solo campo de fechas** con ícono de calendario
+  («Llegada — Salida») que abre un calendario de rango (lunes primero, 12 meses, días
+  pasados deshabilitados), y un campo de huéspedes (adultos / niños con − y +). No dos
+  campos separados de entrada y salida. En celular, hojas desde abajo; en escritorio,
+  ventana centrada.
+- El buscador se repite en el hero, en un resumen arriba de las habitaciones y en una
+  **barra fija abajo en celular** (se esconde cuando asoma el pie y sobre el hero).
+- **Fichas de habitación completas:** galería con fundido, m², camas, capacidad,
+  comodidades con íconos, tarifas como radios (`<fieldset>` con leyenda «Precio por
+  noche», `white-space: nowrap` en el nombre del plan), total por noches × tarifa,
+  aviso si los huéspedes no entran, «Ver detalles» en hoja armada con el mismo contenido
+  de la ficha (`<template>`: el texto vive una sola vez).
+- **La reserva NO va por WhatsApp.** Santi: «prepará todo para una pasarela de pago».
+  «Reservar» lleva a una página propia (`reserva.html`, aunque el sitio sea de una sola
+  página) con la elección en la URL, en pasos: **1 Tus datos → 2 Pago → 3 Confirmación**.
+  - Datos: nombre, apellido, email, teléfono con prefijo de país, país, documento
+    (CI/DNI/pasaporte), hora estimada de llegada, pedidos especiales (opcional), aceptar
+    condiciones. Validación en el navegador con mensajes en español al lado del campo
+    (`aria-invalid`, `novalidate`), inputs de 16px para que iOS no haga zoom.
+  - Resumen de la estadía: arriba en celular, columna derecha fija (sticky) en escritorio.
+  - Pago: repaso del huésped con «Editar» + espacio para la pasarela marcado `PENDIENTE`
+    + botón «Pagar» deshabilitado hasta que exista proveedor.
+  - Los datos se guardan en `sessionStorage` para no perderlos al ir y volver; los pasos
+    usan `history.pushState` para que «atrás» del teléfono vuelva al paso anterior.
+  - URL incompleta o manipulada → pantalla «Elegí tu estadía» con botón a habitaciones.
+    Las rutas que vienen por URL (foto) se validan con un patrón antes de usarlas.
+  - **El precio que viaja en la URL no vale para cobrar:** al conectar la pasarela, el
+    servidor recalcula el total con sus tarifas. Dejarlo escrito en el CONTEXTO.md.
+- WhatsApp queda para **consultas** (sección Contacto, pie), no como acción de reservar.
+
 ---
 
 ## Tipografía — reglas
@@ -748,3 +790,23 @@ Si el registro pide materialidad, usá esto y no aproximaciones:
   con `background-clip: text` en títulos y en filetes de 1px.
   Nunca un dorado plano.
 - **Envejecido:** viñeta con `radial-gradient` oscureciendo los bordes.
+
+## Pie de página — modelo aprobado (Santi, Hotel Urbano 11/12/2026)
+
+El pie «como Rhodium», que Santi aprobó después de marcar uno desarmado:
+
+- Dos bloques: **Secciones** (los links del nav en dos columnas, `align-content: start`
+  para que no se estiren) y **Contacto** (dirección, teléfono, WhatsApp, mail, Instagram,
+  cada uno con su ícono a la izquierda).
+- Debajo, el **logo chico centrado** (~96px en celular, 120px en escritorio) y la línea
+  legal («© año Cliente · Ciudad»).
+- En escritorio, los dos bloques lado a lado con un ancho máximo (~920px), centrados.
+- El pie tiene su propio `data-tema` y entra en la lógica de color por sección.
+
+## Probar sin servidor
+
+En la sesión en la nube, levantar `python -m http.server` en segundo plano puede quedar
+bloqueado, y `file://` no carga fuentes ni scripts. Lo que funciona: Playwright con
+`page.route('http://sitio.test/**', …)` que sirve los archivos desde el disco, y Google
+Maps respondido con una página vacía. Así se prueba el flujo completo (fechas → reservar
+→ checkout) en 320, 375 y 1440 px, se miran errores de consola y `scrollWidth`.

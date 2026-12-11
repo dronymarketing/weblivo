@@ -244,8 +244,16 @@ solo porque el razonamiento es correcto.**
 La sección se ancla y las imágenes se suceden mientras scrolleás.
 HBA tiene **8 secciones con pin** en la home (se ven como `pin-spacer`).
 
-El más caro en recorrido de scroll. En celular bajarlo a 90% de una pantalla;
-140% se hace eterno con el pulgar.
+El más caro en recorrido de scroll. **Medida validada (Santi, Hotel Urbano 12/12/2026):**
+0,45 de pantalla por foto en celular y 0,55 en escritorio, con un respiro de 0,15 al final.
+Con 0,9 por foto (lo que decía antes esta guía) Santi pidió «reducí el scroll»: se hace eterno
+con el pulgar. 140% ni pensarlo.
+
+- Si hay una barra fija abajo (barra de reserva, botón flotante), la galería anclada
+  reserva ese alto (`padding-bottom: calc(var(--barra-alto) + 16px)`): si no, la última
+  foto queda tapada.
+- La galería anclada no va en una sección donde hay que **comparar** (fichas de
+  habitaciones, planes, precios): anclarlas no deja verlas lado a lado.
 
 ---
 
@@ -265,6 +273,39 @@ Paleta HBA medida: `#F3EEEA` linen · `#091D1E` forest · `#B0B6B4` salvia ·
 `#2A2A2A` grafito.
 
 **Adoptalo aunque no adoptes ningún otro.**
+
+### Cómo se aplica en Livo (corrección de Santi, Hotel Urbano 12/12/2026)
+
+**No** se cambia el fondo de toda la página al cruzar el medio de la pantalla, como HBA:
+el corte de color queda flotando en cualquier lado, no en el borde de la sección, y Santi
+lo marcó como error («el corte de color no lo hace donde debería»). Se hace así:
+
+- **Cada sección pinta su propio fondo** con su `data-tema` (`lino`, `arena`, `petroleo`…).
+  El corte cae siempre justo en el borde entre una sección y otra.
+- **El nav toma el color de la sección que tiene debajo** (la que cruza
+  `y = alto del nav + 1`): fondo, texto y **logo** al tono (dos PNG/SVG, claro y oscuro,
+  y se muestra uno u otro). Sobre el hero va transparente o en vidrio.
+- **La barra de arriba de Android** (`theme-color`) sigue al nav.
+- **Toda barra fija de abajo** (barra de reserva, CTA flotante) toma el color de la
+  sección que tiene detrás (la que cruza `y = innerHeight - alto de la barra - 1`).
+  Santi lo pidió explícito: «el card de abajo debería cambiar de color».
+- Si el botón principal es del mismo color que la sección (botón petróleo sobre sección
+  petróleo), se invierte (pasa a lino) para no desaparecer.
+- Una sola función (`pintarBarras()`) mide las tres cosas en el mismo `requestAnimationFrame`
+  del scroll; los colores viven en un objeto `{ lino: '#F4F1EC', … }` igual a los tokens.
+- Transición de 300 ms en fondo y color del nav y la barra.
+
+```js
+function temaEn(y) {            // sección de .contenido que contiene la coordenada y
+  for (var i = 0; i < conTema.length; i++) {
+    var r = conTema[i].getBoundingClientRect();
+    if (r.top <= y && r.bottom > y) return conTema[i].dataset.tema;
+  }
+  return 'tinta';               // el hero / fuera de secciones
+}
+nav.dataset.tema   = temaEn(nav.offsetHeight + 1);
+barra.dataset.tema = temaEn(innerHeight - barra.offsetHeight - 1);
+```
 
 ---
 

@@ -17,6 +17,13 @@ Se revisa **a 375px de ancho**, una por una, antes de decir que está listo.
 5. Si son páginas separadas, ¿el nav está igual en **todos** los archivos?
    ¿Cada página tiene su propio `<title>`?
 
+6b. **Color por sección:** ¿el corte de color cae justo en el borde de la sección?
+    ¿El nav (fondo, texto y logo), el `theme-color` y la barra fija de abajo toman el
+    color de la sección que tienen detrás? Mirarlo en capturas en varios cortes.
+6c. ¿Alguna barra fija de abajo tapa contenido (sobre todo en galerías ancladas y al
+    final de la página)? ¿Se esconde cuando asoma el pie?
+6d. Galería anclada: ¿el recorrido es ≤ 0,45 pantalla por foto en celular?
+
 ## Hero
 
 6. ¿Usa `min-height` con `svh`, y no `height` ni `dvh`?

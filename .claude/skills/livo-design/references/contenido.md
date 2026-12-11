@@ -121,3 +121,11 @@ Y el `alt` describe lo que se ve de verdad, no "imagen de producto".
   Ejemplo: *"productos y precios de muestra, a reemplazar por el catálogo real"*.
 - Nunca inventar propiedades curativas, promesas de resultados ni reseñas
   atribuidas a personas.
+- **Excepción, borrador para presentar (Santi, Hotel Urbano 11/12/2026):** cuando Santi
+  dice «inventá igual, es un borrador para presentar», se pueden inventar datos
+  verosímiles que falten (tarifas, m², horarios, políticas) **sin cartel en pantalla**,
+  porque la web se va a mostrar al cliente. Cada dato inventado va con un comentario
+  `DE MUESTRA` en el código y en una lista del CONTEXTO.md para confirmar antes de
+  publicar. Las reseñas siguen sin inventarse: solo las reales.
+- **Antetítulo del hero corto:** Santi sacó «HOTEL 3 ESTRELLAS · MONTEVIDEO» y dejó solo
+  «MONTEVIDEO». Una palabra o lugar, no una ficha técnica.
