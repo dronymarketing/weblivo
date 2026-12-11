@@ -46,9 +46,13 @@
 
   /* ---------- Secciones: 40px arriba y abajo, como Rhodium ---------- */
   --sp-seccion: 40px;
+
+  /* Alto de la barra de reserva fija del celular (48 + 10 + 10) */
+  --barra-alto: calc(68px + env(safe-area-inset-bottom));
 }
 @media (min-width: 768px) {
   :root {
+    --barra-alto: 0px;
     --sp-seccion: 40px;
     --fs-display: clamp(72px, 7.4vw, 128px);
     --fs-h2: clamp(48px, 4.4vw, 72px);

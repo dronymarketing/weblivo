@@ -54,16 +54,16 @@ body { font-size: 17px; }
 .hero__titulo { max-width: 12ch; margin-bottom: 20px; }
 .hero__bajada { font-size: 19px; max-width: 40ch; margin-bottom: 32px; }
 .buscador {
-  grid-template-columns: 1fr 1fr 1.2fr auto;
-  max-width: 980px;
+  grid-template-columns: 1.5fr 1fr auto;
+  max-width: 900px;
 }
 .buscador__campo, .buscador__boton { min-height: 72px; }
 .buscador__campo { padding: 12px 20px; }
 .buscador__campo:hover { background: rgba(22, 19, 15, .55); }
-.buscador__campo--ancho { grid-column: auto; }
-.buscador__boton { grid-column: auto; padding: 0 32px; }
+.buscador__boton { padding: 0 32px; }
 .buscador__valor { font-size: 17px; }
 .cue { bottom: 28px; }
+.cue__texto { font-size: 13px; }
 
 /* ---------- Fotos a sangre: más apaisadas ---------- */
 .banda { margin: 16px 0 48px; }
@@ -162,11 +162,10 @@ body { font-size: 17px; }
 .btn--claro:hover { background: #fff; }
 
 /* ---------- Pie ---------- */
-.pie { padding-bottom: 48px; }
-.pie .contenedor { display: grid; grid-template-columns: 1fr 2fr; align-items: start; }
-.pie__logo { width: 160px; margin: 0; }
-.pie__cols { margin-bottom: 48px; }
-.pie__legal { grid-column: 1 / -1; text-align: left; }
+.pie { padding-top: 64px; }
+.pie__columnas { grid-template-columns: 1fr 1fr; column-gap: 64px; max-width: 920px; }
+.pie__secciones { grid-template-columns: 1fr 1fr; }
+.pie__logo { width: 120px; margin: 56px auto; }
 .pie a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---------- Barra de reserva: solo celular ---------- */

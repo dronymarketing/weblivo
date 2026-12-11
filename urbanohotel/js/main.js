@@ -32,6 +32,7 @@
   var nav = document.querySelector('.nav');
   var hero = document.querySelector('.hero');
   var barra = document.querySelector('.barra-reserva');
+  var pie = document.querySelector('.pie');
   var umbralSolido = Infinity;
 
   function medirUmbral() {
@@ -45,10 +46,12 @@
     nav.classList.toggle('es-tope', tope);
     nav.classList.toggle('es-solido', solido);
     nav.classList.toggle('es-glass', !tope && !solido);
+    if (typeof pintarBarras === 'function') pintarBarras();
 
     if (barra) {
-      var finPagina = y + window.innerHeight > document.documentElement.scrollHeight - 40;
-      var ver = solido && !finPagina;
+      /* se va cuando asoma el pie, para no taparlo */
+      var enPie = pie && pie.getBoundingClientRect().top < window.innerHeight;
+      var ver = solido && !enPie;
       if (ver !== barra.classList.contains('ver')) {
         barra.classList.toggle('ver', ver);
         barra.setAttribute('aria-hidden', ver ? 'false' : 'true');
@@ -90,6 +93,7 @@
     raiz.classList.add('menu-abierto');
     boton.setAttribute('aria-expanded', 'true');
     boton.setAttribute('aria-label', 'Cerrar menú');
+    pintarBarras();
     var primero = menu.querySelector('a');
     if (primero) setTimeout(function () { primero.focus({ preventScroll: true }); }, 60);
   }
@@ -97,6 +101,7 @@
     raiz.classList.remove('menu-abierto');
     boton.setAttribute('aria-expanded', 'false');
     boton.setAttribute('aria-label', 'Abrir menú');
+    pintarBarras();
     if (devolverFoco) boton.focus({ preventScroll: true });
   }
   boton.addEventListener('click', function () { menuAbierto() ? cerrarMenu(true) : abrirMenu(); });
@@ -153,11 +158,18 @@
   var metaTema = document.querySelector('meta[name="theme-color"]');
   var temaActual = contenido.getAttribute('data-tema-actual');
 
+  /* El nav, la barra de arriba de Android (theme-color) y la de abajo toman
+     el color de la sección que está al medio de la pantalla. Sobre el hero,
+     tinta: el nav es transparente o vidrio sobre una foto oscura. */
   function pintarBarras() {
-    /* Arriba siempre está el nav (tinta o vidrio sobre foto oscura) */
-    if (metaTema) metaTema.setAttribute('content', COLORES.tinta);
-    var abajo = (barra && barra.classList.contains('ver')) ? COLORES.tinta : (COLORES[temaActual] || COLORES.tinta);
-    if ((window.scrollY || 0) < umbralSolido) abajo = COLORES.tinta;
+    if (!temaActual) return;
+    var sobreHero = !nav.classList.contains('es-solido');
+    nav.setAttribute('data-tema', temaActual);
+    nav.classList.toggle('es-claro', temaActual === 'lino' || temaActual === 'arena');
+    var arriba = sobreHero ? COLORES.tinta : (COLORES[temaActual] || COLORES.tinta);
+    if (menuAbierto()) arriba = COLORES.tinta;
+    if (metaTema && metaTema.getAttribute('content') !== arriba) metaTema.setAttribute('content', arriba);
+    var abajo = (sobreHero || (barra && barra.classList.contains('ver'))) ? COLORES.tinta : (COLORES[temaActual] || COLORES.tinta);
     raiz.style.setProperty('--barra-inferior', abajo);
   }
 
@@ -174,7 +186,6 @@
     contenido.querySelectorAll('[data-tema]').forEach(function (s) { ioTema.observe(s); });
   }
   pintarBarras();
-  window.addEventListener('scroll', function () { requestAnimationFrame(pintarBarras); }, { passive: true });
 
   /* ----------------------------------------------------------
      APARICIONES — escalonado entre hermanos. Con GSAP van atadas
@@ -326,8 +337,7 @@
 
   function refrescar() {
     var n = noches();
-    mostrar('llegada', estado.llegada ? fechaCorta(estado.llegada) : 'Elegí fecha');
-    mostrar('salida', estado.salida ? fechaCorta(estado.salida) : 'Elegí fecha');
+    mostrar('fechas', n ? fechaCorta(estado.llegada) + ' — ' + fechaCorta(estado.salida) : 'Elegí las fechas');
     mostrar('huespedes', textoHuespedes());
     mostrar('rango', n ? rangoCompacto() + ' · ' + textoNoches(n) : 'Elegí las fechas');
     mostrar('rango-corto', n ? rangoCompacto() + ' · ' + textoNoches(n) : 'Elegí fechas');

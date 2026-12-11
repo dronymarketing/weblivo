@@ -11,7 +11,8 @@ Web actual: urbanomontevideo.com (Squarespace). De ahí salen los textos, precio
   Pedido de Santi: cosas estilo Booking (selector de fechas, fichas de habitación bien armadas)
   y ningún detalle que delate IA.
 - **Tipo:** una sola página con anclas. Menú = orden de las secciones:
-  01 El hotel · 02 Habitaciones · 03 Servicios · 04 Recorrido · 05 Ubicación · 06 Contacto.
+  01 Habitaciones · 02 El hotel · 03 Servicios · 04 Recorrido · 05 Ubicación · 06 Contacto
+  (Santi invirtió 01 y 02 el 11/12).
 - **Estética:** de cero. **Color:** cuantizado de las 34 fotos propias del hotel
   (`css/tokens-proyecto.css`): lino `#F4F1EC`, arena `#E6E0D6`, petróleo `#1E5C5E` (textiles),
   tinta `#16130F` (logo), roble `#A59077` solo en filetes.
@@ -23,6 +24,15 @@ Web actual: urbanomontevideo.com (Squarespace). De ahí salen los textos, precio
   H galerías con fundido (Splide) en las habitaciones. Apariciones con GSAP `scrub`.
   La galería anclada iba a ir en Habitaciones; se movió a Recorrido porque anclar las fichas no deja
   compararlas.
+- **Nav con el color de la sección (11/12):** sobre el hero va transparente o en vidrio; después
+  toma el fondo de la sección que está al medio de la pantalla (`data-tema` del nav), con texto y
+  logo al tono (logo negro sobre lino y arena, blanco sobre petróleo y tinta). La barra de arriba
+  de Android (`theme-color`) y la de abajo siguen el mismo color. Sobre petróleo, «Reservar» pasa a lino.
+- **Hero (11/12):** antetítulo solo «Montevideo»; buscador con un solo campo de fechas
+  (ícono de calendario, «Llegada — Salida», como Booking) + huéspedes; cue «Ver más» con círculo
+  y flecha, como Rhodium.
+- **Pie (11/12):** como Rhodium: Secciones en dos columnas + Contacto con íconos, logo centrado
+  chico y legal. La barra de reserva del celular se esconde cuando asoma el pie.
 - **Glass:** sí, solo sobre foto (nav sobre el hero, buscador, rótulos).
 - **Nav:** por defecto. Celular: logo + «Reservar» + hamburguesa con panel desde la derecha.
   Escritorio: links en línea.

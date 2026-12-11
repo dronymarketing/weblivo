@@ -25,12 +25,12 @@
 <link rel="preload" href="fonts/barlow-condensed-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/karla-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="lib/splide.min.css">
-<link rel="stylesheet" href="css/tokens.css?v=3">
-<link rel="stylesheet" href="css/tokens-proyecto.css?v=3">
-<link rel="stylesheet" href="css/fuentes.css?v=3">
-<link rel="stylesheet" href="css/base.css?v=3">
-<link rel="stylesheet" href="css/movil.css?v=3">
-<link rel="stylesheet" href="css/escritorio.css?v=3" media="(min-width: 768px)">
+<link rel="stylesheet" href="css/tokens.css?v=5">
+<link rel="stylesheet" href="css/tokens-proyecto.css?v=5">
+<link rel="stylesheet" href="css/fuentes.css?v=5">
+<link rel="stylesheet" href="css/base.css?v=5">
+<link rel="stylesheet" href="css/movil.css?v=5">
+<link rel="stylesheet" href="css/escritorio.css?v=5" media="(min-width: 768px)">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -85,12 +85,13 @@
 <!-- ===================== NAV ===================== -->
 <header class="nav es-tope">
   <a class="nav__logo" href="#inicio" aria-label="Hotel Urbano, ir al inicio">
-    <img src="img/logo-blanco.png" alt="Hotel Urbano" width="480" height="480">
+    <img class="nav__logo-claro" src="img/logo-blanco.png" alt="Hotel Urbano" width="480" height="480">
+    <img class="nav__logo-oscuro" src="img/logo-negro.png" alt="" width="480" height="480">
   </a>
 
   <nav class="nav__links" aria-label="Secciones">
-    <a href="#hotel" data-tipo="ancla">El hotel</a>
     <a href="#habitaciones" data-tipo="ancla">Habitaciones</a>
+    <a href="#hotel" data-tipo="ancla">El hotel</a>
     <a href="#servicios" data-tipo="ancla">Servicios</a>
     <a href="#recorrido" data-tipo="ancla">Recorrido</a>
     <a href="#ubicacion" data-tipo="ancla">Ubicación</a>
@@ -113,8 +114,8 @@
 <nav class="menu" id="menu" aria-label="Menú principal">
   <ul class="menu__lista">
     <li><a href="#inicio" data-tipo="ancla"><span class="menu__num">00</span>Inicio</a></li>
-    <li><a href="#hotel" data-tipo="ancla"><span class="menu__num">01</span>El hotel</a></li>
-    <li><a href="#habitaciones" data-tipo="ancla"><span class="menu__num">02</span>Habitaciones</a></li>
+    <li><a href="#habitaciones" data-tipo="ancla"><span class="menu__num">01</span>Habitaciones</a></li>
+    <li><a href="#hotel" data-tipo="ancla"><span class="menu__num">02</span>El hotel</a></li>
     <li><a href="#servicios" data-tipo="ancla"><span class="menu__num">03</span>Servicios</a></li>
     <li><a href="#recorrido" data-tipo="ancla"><span class="menu__num">04</span>Recorrido</a></li>
     <li><a href="#ubicacion" data-tipo="ancla"><span class="menu__num">05</span>Ubicación</a></li>
@@ -138,27 +139,20 @@
   </picture>
 
   <div class="hero__contenido">
-    <p class="antetitulo hero__ante">Hotel 3 estrellas · Montevideo</p>
+    <p class="antetitulo hero__ante">Montevideo</p>
     <h1 class="hero__titulo">Te vas a querer quedar</h1>
     <p class="hero__bajada">Frente al Teatro del Sodre, a pasos de la Plaza Independencia y la Ciudad Vieja.</p>
 
     <!-- Buscador estilo Booking: fechas y huéspedes -->
     <div class="buscador" role="group" aria-label="Buscá tu estadía">
-      <button class="buscador__campo" type="button" data-abrir="fechas">
-        <svg class="ico" aria-hidden="true"><use href="#i-log-in"/></svg>
+      <button class="buscador__campo buscador__campo--fechas" type="button" data-abrir="fechas">
+        <svg class="ico" aria-hidden="true"><use href="#i-calendar-days"/></svg>
         <span class="buscador__texto">
-          <span class="buscador__etiqueta">Llegada</span>
-          <span class="buscador__valor" data-muestra="llegada">Elegí fecha</span>
+          <span class="buscador__etiqueta">Llegada — Salida</span>
+          <span class="buscador__valor" data-muestra="fechas">Elegí las fechas</span>
         </span>
       </button>
-      <button class="buscador__campo" type="button" data-abrir="fechas">
-        <svg class="ico" aria-hidden="true"><use href="#i-log-out"/></svg>
-        <span class="buscador__texto">
-          <span class="buscador__etiqueta">Salida</span>
-          <span class="buscador__valor" data-muestra="salida">Elegí fecha</span>
-        </span>
-      </button>
-      <button class="buscador__campo buscador__campo--ancho" type="button" data-abrir="huespedes">
+      <button class="buscador__campo" type="button" data-abrir="huespedes">
         <svg class="ico" aria-hidden="true"><use href="#i-users"/></svg>
         <span class="buscador__texto">
           <span class="buscador__etiqueta">Huéspedes</span>
@@ -169,9 +163,11 @@
     </div>
   </div>
 
-  <a class="cue" href="#hotel">
-    <span>Bajá</span>
-    <svg class="ico" aria-hidden="true"><use href="#i-arrow-down"/></svg>
+  <a class="cue" href="#habitaciones" aria-label="Ver más">
+    <span class="cue__texto">Ver más</span>
+    <span class="cue__circulo" aria-hidden="true">
+      <svg class="ico" aria-hidden="true"><use href="#i-arrow-down"/></svg>
+    </span>
   </a>
 </section>
 
@@ -179,53 +175,12 @@
 <!-- ===================== CONTENIDO (pasa por encima del hero) =====================
      F: cada sección declara su color en data-tema y el fondo de <main>
      cambia al de la sección que cruza el medio de la pantalla. -->
-<main class="contenido" data-tema-actual="lino">
+<main class="contenido" data-tema-actual="arena">
 
-  <!-- ========== 01 · EL HOTEL ========== -->
-  <section class="seccion hotel" id="hotel" data-tema="lino">
-    <div class="contenedor">
-      <p class="antetitulo" data-reveal><span class="num">01</span>El hotel</p>
-      <h2 class="titulo" data-reveal>Céntrico y renovado</h2>
-      <p class="lead" data-reveal>Un hotel familiar y moderno, recién renovado, en una de las mejores ubicaciones del centro. La calidez y el buen trato son lo primero.</p>
-
-      <!-- Fila de datos: de borde a borde de la foto de abajo (ajustarFila en main.js) -->
-      <ul class="fila-datos" data-fila-datos data-reveal>
-        <li><strong>3</strong><span>estrellas</span></li>
-        <li><strong>24 h</strong><span>recepción</span></li>
-        <li><strong>USD 50</strong><span>desde, por noche</span></li>
-      </ul>
-    </div>
-
-    <!-- C: la foto se descubre atada al scroll -->
-    <figure class="banda" data-banda>
-      <div class="banda__marco">
-        <img src="img/lobby-1.jpg" alt="Lobby del hotel con sofá gris, mesa ratona de madera y cuadros geométricos" loading="lazy" width="1066" height="1600">
-        <img class="solo-escritorio" src="img/lobby-4.jpg" alt="Rincón del lobby con sillón, puf y fotos en blanco y negro de Montevideo" loading="lazy" width="1044" height="1566">
-      </div>
-      <figcaption class="rotulo">Lobby</figcaption>
-    </figure>
-
-    <div class="contenedor">
-      <div class="opiniones">
-        <p class="antetitulo antetitulo--chico">Lo que dicen los huéspedes</p>
-        <!-- Reseñas reales, tomadas de urbanomontevideo.com -->
-        <blockquote class="opinion" data-reveal>
-          <p>“La ubicación del hotel era excelente. Pude caminar a todas partes y disfrutar del teatro en la esquina del hotel.”</p>
-          <footer>Carlos G.</footer>
-        </blockquote>
-        <blockquote class="opinion" data-reveal>
-          <p>“Definitivamente recomendaría el hotel. El personal muy atento y servicial.”</p>
-          <footer>Graciela A.</footer>
-        </blockquote>
-      </div>
-    </div>
-  </section>
-
-
-  <!-- ========== 02 · HABITACIONES ========== -->
+  <!-- ========== 01 · HABITACIONES ========== -->
   <section class="seccion habitaciones" id="habitaciones" data-tema="arena">
     <div class="contenedor">
-      <p class="antetitulo" data-reveal><span class="num">02</span>Habitaciones</p>
+      <p class="antetitulo" data-reveal><span class="num">01</span>Habitaciones</p>
       <h2 class="titulo" data-reveal>Elegí tu habitación</h2>
 
       <!-- Resumen de la búsqueda: se cambia desde acá sin volver arriba -->
@@ -423,6 +378,47 @@
   </section>
 
 
+  <!-- ========== 02 · EL HOTEL ========== -->
+  <section class="seccion hotel" id="hotel" data-tema="lino">
+    <div class="contenedor">
+      <p class="antetitulo" data-reveal><span class="num">02</span>El hotel</p>
+      <h2 class="titulo" data-reveal>Céntrico y renovado</h2>
+      <p class="lead" data-reveal>Un hotel familiar y moderno, recién renovado, en una de las mejores ubicaciones del centro. La calidez y el buen trato son lo primero.</p>
+
+      <!-- Fila de datos: de borde a borde de la foto de abajo (ajustarFila en main.js) -->
+      <ul class="fila-datos" data-fila-datos data-reveal>
+        <li><strong>3</strong><span>estrellas</span></li>
+        <li><strong>24 h</strong><span>recepción</span></li>
+        <li><strong>USD 50</strong><span>desde, por noche</span></li>
+      </ul>
+    </div>
+
+    <!-- C: la foto se descubre atada al scroll -->
+    <figure class="banda" data-banda>
+      <div class="banda__marco">
+        <img src="img/lobby-1.jpg" alt="Lobby del hotel con sofá gris, mesa ratona de madera y cuadros geométricos" loading="lazy" width="1066" height="1600">
+        <img class="solo-escritorio" src="img/lobby-4.jpg" alt="Rincón del lobby con sillón, puf y fotos en blanco y negro de Montevideo" loading="lazy" width="1044" height="1566">
+      </div>
+      <figcaption class="rotulo">Lobby</figcaption>
+    </figure>
+
+    <div class="contenedor">
+      <div class="opiniones">
+        <p class="antetitulo antetitulo--chico">Lo que dicen los huéspedes</p>
+        <!-- Reseñas reales, tomadas de urbanomontevideo.com -->
+        <blockquote class="opinion" data-reveal>
+          <p>“La ubicación del hotel era excelente. Pude caminar a todas partes y disfrutar del teatro en la esquina del hotel.”</p>
+          <footer>Carlos G.</footer>
+        </blockquote>
+        <blockquote class="opinion" data-reveal>
+          <p>“Definitivamente recomendaría el hotel. El personal muy atento y servicial.”</p>
+          <footer>Graciela A.</footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+
   <!-- ========== 03 · SERVICIOS ========== -->
   <section class="seccion servicios" id="servicios" data-tema="petroleo">
     <div class="contenedor">
@@ -582,29 +578,27 @@
   <!-- ===================== PIE ===================== -->
   <footer class="pie" data-tema="tinta">
     <div class="contenedor">
-      <img class="pie__logo" src="img/logo-blanco.png" alt="Hotel Urbano, Montevideo" width="480" height="480" loading="lazy">
-      <div class="pie__cols">
-        <div>
-          <p class="antetitulo antetitulo--chico">Secciones</p>
-          <ul>
-            <li><a href="#hotel">El hotel</a></li>
-            <li><a href="#habitaciones">Habitaciones</a></li>
-            <li><a href="#servicios">Servicios</a></li>
-            <li><a href="#recorrido">Recorrido</a></li>
-            <li><a href="#ubicacion">Ubicación</a></li>
-          </ul>
+      <div class="pie__columnas">
+        <div class="pie__secciones">
+          <p class="pie__titulo">Secciones</p>
+          <a href="#habitaciones">Habitaciones</a>
+          <a href="#hotel">El hotel</a>
+          <a href="#servicios">Servicios</a>
+          <a href="#recorrido">Recorrido</a>
+          <a href="#ubicacion">Ubicación</a>
+          <a href="#contacto">Contacto</a>
         </div>
-        <div>
-          <p class="antetitulo antetitulo--chico">Hotel Urbano</p>
-          <ul>
-            <li>Andes 1491 esq. Av. Uruguay</li>
-            <li><a href="tel:+59829020482">2902 0482</a></li>
-            <li><a href="https://wa.me/59896402276" target="_blank" rel="noopener">WhatsApp</a></li>
-            <li><a href="https://www.instagram.com/hotelurbano_montevideo/" target="_blank" rel="noopener">Instagram</a></li>
-          </ul>
+        <div class="pie__contacto">
+          <p class="pie__titulo">Contacto</p>
+          <a href="https://maps.google.com/?q=Andes+1491,+Montevideo,+Uruguay" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-map-pin"/></svg>Andes 1491 esq. Av. Uruguay</a>
+          <a href="tel:+59829020482"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>2902 0482</a>
+          <a href="https://wa.me/59896402276" target="_blank" rel="noopener"><svg class="ico-marca" aria-hidden="true"><use href="#i-whatsapp"/></svg>096 402 276</a>
+          <a href="mailto:Infourbanohotel@gmail.com"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>Infourbanohotel@gmail.com</a>
+          <a href="https://www.instagram.com/hotelurbano_montevideo/" target="_blank" rel="noopener"><svg class="ico-marca" aria-hidden="true"><use href="#i-instagram"/></svg>@hotelurbano_montevideo</a>
         </div>
       </div>
-      <p class="pie__legal">© 2026 Hotel Urbano · Montevideo, Uruguay</p>
+      <img class="pie__logo" src="img/logo-blanco.png" alt="Hotel Urbano, Montevideo" width="480" height="480" loading="lazy">
+      <p class="pie__legal">© 2026 Hotel Urbano · Montevideo</p>
     </div>
   </footer>
 </main>
@@ -682,6 +676,6 @@
 <script src="lib/splide.min.js"></script>
 <script src="lib/gsap.min.js"></script>
 <script src="lib/ScrollTrigger.min.js"></script>
-<script src="js/main.js?v=3"></script>
+<script src="js/main.js?v=5"></script>
 </body>
 </html>
