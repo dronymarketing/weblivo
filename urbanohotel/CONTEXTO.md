@@ -23,7 +23,8 @@ Web actual: urbanomontevideo.com (Squarespace). De ahí salen los textos, precio
   E galería anclada en Recorrido · F color por sección (`data-tema`) ·
   H galerías con fundido (Splide) en las habitaciones. Apariciones con GSAP `scrub`.
   La galería anclada iba a ir en Habitaciones; se movió a Recorrido porque anclar las fichas no deja
-  compararlas.
+  compararlas. El 12/12 se acortó su recorrido a la mitad (Santi: «reducí el scroll»): 0,45 de pantalla
+  por foto en celular y 0,55 en escritorio.
 - **Color por sección (12/12):** cada sección pinta su propio fondo, así el corte de color cae justo
   en el borde entre una y otra (antes cambiaba el fondo de toda la página a mitad de pantalla y el
   corte quedaba en cualquier lado). El nav toma el color de la sección que tiene debajo, con texto y

@@ -240,14 +240,14 @@
     if (fotos.length > 1) {
       pila.classList.add('pila-activa');
       var altoNav = function () { return nav ? nav.offsetHeight : 0; };
-      var tramo = function () { return window.innerHeight * (window.innerWidth < 768 ? 0.9 : 1); };
+      var tramo = function () { return window.innerHeight * (window.innerWidth < 768 ? 0.45 : 0.55); };
       var tl = gsap.timeline({
         defaults: { ease: 'none' },
         scrollTrigger: {
           refreshPriority: 1,
           trigger: pila,
           start: function () { return 'top ' + altoNav() + 'px'; },
-          end: function () { return '+=' + tramo() * (fotos.length - 1 + 0.3); },
+          end: function () { return '+=' + tramo() * (fotos.length - 1 + 0.15); },
           pin: true,
           scrub: 0.6,
           anticipatePin: 1,
@@ -258,7 +258,7 @@
         tl.fromTo(fotos[f], { yPercent: 105 }, { yPercent: 0, duration: 1 }, f - 1);
         tl.to(fotos[f - 1], { scale: 0.94, '--apagado': 0.55, duration: 1 }, f - 1);
       }
-      tl.to({}, { duration: 0.3 });   // respiro con la última foto antes de soltar
+      tl.to({}, { duration: 0.15 });  // respiro con la última foto antes de soltar
     }
   }
 
