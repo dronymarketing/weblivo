@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es-UY">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Tu reserva · Hotel Urbano Montevideo</title>
+<meta name="description" content="Completá tus datos y pagá tu estadía en Hotel Urbano, frente al Teatro del Sodre, en el centro de Montevideo.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#16130F">
+<link rel="icon" href="img/favicon.png">
+
+<!-- Vista previa al compartir (tarjeta de WhatsApp) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hotel Urbano">
+<meta property="og:title" content="Tu reserva · Hotel Urbano">
+<meta property="og:description" content="Completá tus datos y pagá tu estadía en Hotel Urbano, en el centro de Montevideo.">
+<meta property="og:url" content="https://livo.com.uy/urbanohotel/reserva.html">
+<meta property="og:image" content="https://livo.com.uy/urbanohotel/img/og-blanco.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="1200">
+<meta property="og:image:alt" content="Logo de Hotel Urbano sobre fondo blanco">
+<meta property="og:locale" content="es_UY">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://livo.com.uy/urbanohotel/img/og-blanco.jpg">
+
+<link rel="preload" href="fonts/barlow-condensed-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/karla-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/tokens.css?v=7">
+<link rel="stylesheet" href="css/tokens-proyecto.css?v=7">
+<link rel="stylesheet" href="css/fuentes.css?v=7">
+<link rel="stylesheet" href="css/base.css?v=7">
+<link rel="stylesheet" href="css/movil.css?v=7">
+<link rel="stylesheet" href="css/escritorio.css?v=7" media="(min-width: 768px)">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="pagina-reserva">
+
+<!-- ============ SPRITE DE ÍCONOS · Lucide ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+<!-- Lucide (ISC) -->
+<symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/> <path d="M19 12H5"/></symbol>
+<symbol id="i-calendar-days" viewBox="0 0 24 24"><path d="M8 2v3"/> <path d="M16 2v3"/> <rect x="3" y="3" width="18" height="18" rx="2"/> <path d="M3 9h18"/> <path d="M8 13h.01"/> <path d="M12 13h.01"/> <path d="M16 13h.01"/> <path d="M8 17h.01"/> <path d="M12 17h.01"/> <path d="M16 17h.01"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/> <path d="M16 3.128a4 4 0 0 1 0 7.744"/> <path d="M22 21v-2a4 4 0 0 0-3-3.87"/> <circle cx="9" cy="7" r="4"/></symbol>
+<symbol id="i-bed-double" viewBox="0 0 24 24"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/> <path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/> <path d="M12 4v6"/> <path d="M2 18h20"/></symbol>
+<symbol id="i-coffee" viewBox="0 0 24 24"><path d="M10 2v2"/> <path d="M14 2v2"/> <path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/> <path d="M6 2v2"/></symbol>
+<symbol id="i-log-in" viewBox="0 0 24 24"><path d="m10 17 5-5-5-5"/> <path d="M15 12H3"/> <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/></symbol>
+<symbol id="i-log-out" viewBox="0 0 24 24"><path d="m16 17 5-5-5-5"/> <path d="M21 12H9"/> <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/> <path d="M12 16v-4"/> <path d="M12 8h.01"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/> <path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+<symbol id="i-credit-card" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2"/> <line x1="2" x2="22" y1="10" y2="10"/> <path d="M6 14h2"/></symbol>
+<symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/> <path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/> <rect x="2" y="4" width="20" height="16" rx="2"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/> <circle cx="12" cy="7" r="4"/></symbol>
+</defs>
+</svg>
+
+<header class="nav nav--reserva es-solido" data-tema="tinta">
+  <a class="nav__logo" href="index.html" aria-label="Hotel Urbano, volver al inicio">
+    <img class="nav__logo-claro" src="img/logo-blanco.png" alt="Hotel Urbano" width="480" height="480">
+  </a>
+  <a class="nav__volver" href="index.html#habitaciones">
+    <svg class="ico" aria-hidden="true"><use href="#i-arrow-left"/></svg>
+    Volver
+  </a>
+</header>
+
+<main class="reserva" data-tema="lino">
+  <div class="contenedor">
+
+    <!-- Pasos -->
+    <ol class="pasos" aria-label="Pasos de la reserva">
+      <li class="pasos__item es-actual" data-paso-ind="1"><span>1</span>Tus datos</li>
+      <li class="pasos__item" data-paso-ind="2"><span>2</span>Pago</li>
+      <li class="pasos__item" data-paso-ind="3"><span>3</span>Confirmación</li>
+    </ol>
+
+    <div class="reserva__grilla">
+
+      <!-- ===== Resumen de la estadía ===== -->
+      <aside class="resumen-reserva" aria-labelledby="resumen-titulo">
+        <h2 class="solo-lectores" id="resumen-titulo">Resumen de tu estadía</h2>
+        <div class="resumen-reserva__hab">
+          <img data-r="foto" src="img/matrimonial-1.jpg" alt="" width="1600" height="1067">
+          <div>
+            <p class="resumen-reserva__ante">Hotel Urbano · Montevideo</p>
+            <p class="resumen-reserva__nombre" data-r="hab">Habitación</p>
+            <p class="resumen-reserva__plan" data-r="plan"></p>
+          </div>
+        </div>
+
+        <dl class="resumen-reserva__fechas">
+          <div>
+            <dt><svg class="ico" aria-hidden="true"><use href="#i-log-in"/></svg>Llegada</dt>
+            <dd><strong data-r="llegada">—</strong><small>Desde las 15 h</small></dd>
+          </div>
+          <div>
+            <dt><svg class="ico" aria-hidden="true"><use href="#i-log-out"/></svg>Salida</dt>
+            <dd><strong data-r="salida">—</strong><small>Hasta las 11:30 h</small></dd>
+          </div>
+        </dl>
+
+        <ul class="resumen-reserva__datos">
+          <li><svg class="ico" aria-hidden="true"><use href="#i-calendar-days"/></svg><span data-r="noches">—</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg><span data-r="huespedes">—</span></li>
+        </ul>
+
+        <dl class="resumen-reserva__precio">
+          <div><dt data-r="detalle">—</dt><dd data-r="subtotal">—</dd></div>
+          <div class="resumen-reserva__total"><dt>Total</dt><dd data-r="total">—</dd></div>
+        </dl>
+        <p class="resumen-reserva__nota">Precio final en dólares. Cancelación gratis hasta 48 h antes de la llegada.</p>
+        <a class="resumen-reserva__cambiar" href="index.html#habitaciones">Cambiar fechas o habitación</a>
+      </aside>
+
+      <!-- ===== Paso 1 · Tus datos ===== -->
+      <section class="paso" id="paso-1" data-paso="1" aria-labelledby="paso-1-titulo">
+        <h1 class="titulo paso__titulo" id="paso-1-titulo">Tus datos</h1>
+        <p class="paso__bajada">Los usamos para tu reserva y para mandarte la confirmación.</p>
+
+        <form class="form" id="form-datos" novalidate>
+          <div class="form__fila form__fila--dos">
+            <div class="campo">
+              <label for="f-nombre">Nombre</label>
+              <input id="f-nombre" name="nombre" type="text" autocomplete="given-name" required>
+              <p class="campo__error" id="e-nombre"></p>
+            </div>
+            <div class="campo">
+              <label for="f-apellido">Apellido</label>
+              <input id="f-apellido" name="apellido" type="text" autocomplete="family-name" required>
+              <p class="campo__error" id="e-apellido"></p>
+            </div>
+          </div>
+
+          <div class="campo">
+            <label for="f-email">Email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required>
+            <p class="campo__ayuda">Te llega la confirmación a este mail.</p>
+            <p class="campo__error" id="e-email"></p>
+          </div>
+
+          <div class="campo">
+            <label for="f-telefono">Teléfono</label>
+            <div class="campo__telefono">
+              <select id="f-prefijo" name="prefijo" aria-label="Código de país" autocomplete="tel-country-code">
+                <option value="+598" selected>UY +598</option>
+                <option value="+54">AR +54</option>
+                <option value="+55">BR +55</option>
+                <option value="+56">CL +56</option>
+                <option value="+595">PY +595</option>
+                <option value="+1">US +1</option>
+                <option value="+34">ES +34</option>
+              </select>
+              <input id="f-telefono" name="telefono" type="tel" autocomplete="tel-national" inputmode="tel" required>
+            </div>
+            <p class="campo__error" id="e-telefono"></p>
+          </div>
+
+          <div class="form__fila form__fila--dos">
+            <div class="campo">
+              <label for="f-pais">País de residencia</label>
+              <select id="f-pais" name="pais" autocomplete="country-name" required>
+                <option value="Uruguay" selected>Uruguay</option>
+                <option>Argentina</option>
+                <option>Brasil</option>
+                <option>Chile</option>
+                <option>Paraguay</option>
+                <option>Estados Unidos</option>
+                <option>España</option>
+                <option>Otro</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label for="f-doc">Documento</label>
+              <div class="campo__doc">
+                <select id="f-tipodoc" name="tipodoc" aria-label="Tipo de documento">
+                  <option value="CI" selected>CI</option>
+                  <option value="DNI">DNI</option>
+                  <option value="Pasaporte">Pasaporte</option>
+                </select>
+                <input id="f-doc" name="documento" type="text" autocomplete="off" required>
+              </div>
+              <p class="campo__error" id="e-doc"></p>
+            </div>
+          </div>
+
+          <div class="campo">
+            <label for="f-hora">Hora estimada de llegada <span class="campo__opcional">(opcional)</span></label>
+            <select id="f-hora" name="hora">
+              <option value="">Todavía no sé</option>
+              <option>15 a 16 h</option>
+              <option>16 a 17 h</option>
+              <option>17 a 18 h</option>
+              <option>18 a 19 h</option>
+              <option>19 a 20 h</option>
+              <option>20 a 22 h</option>
+              <option>Después de las 22 h</option>
+              <option>Antes de las 15 h (sujeto a disponibilidad)</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="f-pedidos">Pedidos especiales <span class="campo__opcional">(opcional)</span></label>
+            <textarea id="f-pedidos" name="pedidos" rows="3" placeholder="Por ejemplo: traslado desde el aeropuerto o cama extra"></textarea>
+          </div>
+
+          <label class="check">
+            <input type="checkbox" name="condiciones" id="f-condiciones" required>
+            <span>Acepto las condiciones de la reserva y la política de cancelación.</span>
+          </label>
+          <p class="campo__error" id="e-condiciones"></p>
+
+          <button class="btn btn--petroleo btn--bloque" type="submit">
+            Continuar al pago
+          </button>
+          <p class="form__seguro">En el paso siguiente elegís cómo pagar.</p>
+        </form>
+      </section>
+
+      <!-- ===== Paso 2 · Pago ===== -->
+      <section class="paso" id="paso-2" data-paso="2" aria-labelledby="paso-2-titulo" hidden>
+        <h1 class="titulo paso__titulo" id="paso-2-titulo" tabindex="-1">Pago</h1>
+        <p class="paso__bajada">Revisá tus datos y pagá para confirmar la reserva.</p>
+
+        <div class="huesped">
+          <div class="huesped__cabeza">
+            <p class="huesped__titulo"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg>Huésped</p>
+            <button class="huesped__editar" type="button" data-volver-paso="1">Editar</button>
+          </div>
+          <p data-g="nombre"></p>
+          <p class="huesped__dato"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg><span data-g="email"></span></p>
+          <p class="huesped__dato"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><span data-g="telefono"></span></p>
+        </div>
+
+        <!-- PASARELA DE PAGO — PENDIENTE: definir proveedor (Mercado Pago, dLocal, Plexo, etc.).
+             Este bloque se reemplaza por el formulario o la redirección de la pasarela.
+             El total a cobrar tiene que recalcularse en el servidor, nunca tomarse de la URL. -->
+        <div class="pasarela">
+          <p class="pasarela__titulo"><svg class="ico" aria-hidden="true"><use href="#i-credit-card"/></svg>Medio de pago</p>
+          <div class="pasarela__espacio">
+            <svg class="ico" aria-hidden="true"><use href="#i-shield-check"/></svg>
+            <p><strong>Acá va la pasarela de pago</strong>Tarjeta de crédito o débito y otros medios, según el proveedor que se elija.</p>
+          </div>
+        </div>
+
+        <button class="btn btn--petroleo btn--bloque" type="button" disabled aria-describedby="pago-nota">
+          <svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg>
+          <span data-r="pagar">Pagar</span>
+        </button>
+        <p class="form__seguro" id="pago-nota">El pago se habilita cuando se conecte la pasarela.</p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="pie pie--reserva" data-tema="tinta">
+  <div class="contenedor">
+    <p class="pie__legal">© 2026 Hotel Urbano · Andes 1491 esq. Av. Uruguay, Montevideo · <a href="tel:+59829020482">2902 0482</a></p>
+  </div>
+</footer>
+
+<script src="js/reserva.js?v=7"></script>
+</body>
+</html>

@@ -191,3 +191,19 @@ body { font-size: 17px; }
 .cal__dias-semana, .cal { padding-left: 28px; padding-right: 28px; }
 .hoja__pie, .contador, .detalle__cuerpo, .detalle__accion { padding-left: 28px; padding-right: 28px; }
 .cal__dia:not(:disabled):hover > span { box-shadow: inset 0 0 0 1px var(--petroleo); }
+
+/* ---------- Checkout: datos a la izquierda, resumen fijo a la derecha ---------- */
+.reserva { padding-top: calc(var(--nav-alto) + 40px); }
+.reserva .contenedor { max-width: 1180px; }
+.pasos { max-width: 640px; margin-bottom: 40px; }
+.reserva__grilla {
+  grid-template-columns: minmax(0, 1fr) 380px;
+  column-gap: 56px;
+  align-items: start;
+}
+.resumen-reserva { grid-column: 2; grid-row: 1; position: sticky; top: calc(var(--nav-alto) + 24px); padding: 20px; }
+.paso { grid-column: 1; grid-row: 1; }
+.form__fila--dos { grid-template-columns: 1fr 1fr; }
+.reserva .btn--bloque { max-width: 360px; }
+.form__seguro { justify-content: flex-start; text-align: left; }
+.reserva__vacia { grid-column: 1 / -1; }

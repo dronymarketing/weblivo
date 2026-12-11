@@ -20,14 +20,16 @@ Web actual: urbanomontevideo.com (Squarespace). De ahí salen los textos, precio
 - **Tipografía:** Barlow Condensed 500 en mayúsculas (títulos, repite la letra del logo) + Karla.
   Locales en `fonts/`.
 - **Movimiento: paquete «HBA».** D hero fijo (sticky) · C reveal atado al scroll en las fotos a sangre ·
-  E galería anclada en Recorrido · F fondo de toda la página que cambia con la sección (`data-tema`) ·
+  E galería anclada en Recorrido · F color por sección (`data-tema`) ·
   H galerías con fundido (Splide) en las habitaciones. Apariciones con GSAP `scrub`.
   La galería anclada iba a ir en Habitaciones; se movió a Recorrido porque anclar las fichas no deja
   compararlas.
-- **Nav con el color de la sección (11/12):** sobre el hero va transparente o en vidrio; después
-  toma el fondo de la sección que está al medio de la pantalla (`data-tema` del nav), con texto y
-  logo al tono (logo negro sobre lino y arena, blanco sobre petróleo y tinta). La barra de arriba
-  de Android (`theme-color`) y la de abajo siguen el mismo color. Sobre petróleo, «Reservar» pasa a lino.
+- **Color por sección (12/12):** cada sección pinta su propio fondo, así el corte de color cae justo
+  en el borde entre una y otra (antes cambiaba el fondo de toda la página a mitad de pantalla y el
+  corte quedaba en cualquier lado). El nav toma el color de la sección que tiene debajo, con texto y
+  logo al tono (logo negro sobre lino y arena, blanco sobre petróleo y tinta), igual que la barra de
+  arriba de Android (`theme-color`). La barra de reserva del celular toma el color de la sección que
+  tiene detrás. Sobre petróleo, los botones pasan a lino. Lógica en `pintarBarras()` de main.js.
 - **Hero (11/12):** antetítulo solo «Montevideo»; buscador con un solo campo de fechas
   (ícono de calendario, «Llegada — Salida», como Booking) + huéspedes; cue «Ver más» con círculo
   y flecha, como Rhodium.
@@ -36,16 +38,32 @@ Web actual: urbanomontevideo.com (Squarespace). De ahí salen los textos, precio
 - **Glass:** sí, solo sobre foto (nav sobre el hero, buscador, rótulos).
 - **Nav:** por defecto. Celular: logo + «Reservar» + hamburguesa con panel desde la derecha.
   Escritorio: links en línea.
-- **Acción principal:** reservar por WhatsApp +598 96 402 276.
+- **Acción principal:** reservar online (checkout propio, ver abajo). WhatsApp +598 96 402 276 queda
+  solo para consultas (Contacto, pie).
 
 ## Reserva (estilo Booking)
 
 - El hotel no tiene motor de reservas: no hay disponibilidad real. El buscador (hero, resumen de
   Habitaciones y barra fija del celular) guarda llegada, salida, adultos y niños.
-- Cada ficha calcula noches × tarifa y el botón «Reservar» abre WhatsApp con el pedido escrito
-  (habitación, plan, fechas, noches, huéspedes, total estimado). Sin fechas, abre el calendario.
+- Cada ficha calcula noches × tarifa y el botón «Reservar» lleva a `reserva.html` con la elección
+  en la URL (hab, plan, precio, foto, llegada, salida, adultos, ninos). Sin fechas, abre el calendario.
 - Capacidad: Matrimonial y Twin hasta 2 adultos, Triple hasta 3. Si no entran, la ficha lo dice.
-- En pantalla se aclara: «Tu pedido llega por WhatsApp y te confirmamos la disponibilidad».
+- En pantalla se aclara: «Reservás online en dos pasos: tus datos y el pago».
+
+## Checkout (`reserva.html` + `js/reserva.js`, 12/12)
+
+- Santi pidió que la reserva no sea por WhatsApp sino con pasarela de pago (todavía sin definir).
+- Paso 1 «Tus datos»: nombre, apellido, email, teléfono con prefijo, país, documento (CI/DNI/pasaporte),
+  hora estimada de llegada, pedidos especiales, aceptar condiciones. Validación en español en el
+  navegador; los datos se guardan en `sessionStorage` para no perderlos al volver.
+- Paso 2 «Pago»: repaso del huésped (con «Editar») + espacio reservado para la pasarela y botón
+  «Pagar» deshabilitado. Paso 3 «Confirmación» figura en los pasos, sin pantalla todavía.
+- Resumen de la estadía a la derecha en escritorio (fijo al bajar), arriba en celular.
+- Si la URL viene incompleta, muestra «Elegí tu estadía» con botón a Habitaciones.
+- **PENDIENTE:** elegir proveedor (Mercado Pago, dLocal, Stripe, etc.) e integrarlo en `.pasarela`.
+  El precio viaja en la URL: el servidor de la pasarela tiene que recalcular el total con sus propias
+  tarifas y no confiar en lo que manda el navegador. Falta también la pantalla de confirmación y el
+  aviso por mail al hotel y al huésped.
 - «Ver detalles» abre una hoja (desde abajo en celular, ventana centrada en escritorio) armada con el
   contenido de la ficha (`<template class="hab__detalle">`): el texto vive una sola vez en el HTML.
 
@@ -66,7 +84,7 @@ Web actual: urbanomontevideo.com (Squarespace). De ahí salen los textos, precio
 - Qué fotos son de cada tipo de habitación: se repartieron a ojo entre las de la web actual.
 - Foto horizontal del lobby en buena resolución (en escritorio se usan dos verticales lado a lado).
 - Logo en SVG (el que hay es PNG de la web actual, `img/logo-blanco.png`).
-- Caché: cada vez que cambian CSS o JS, subir el `?v=` en index.html.
+- Caché: cada vez que cambian CSS o JS, subir el `?v=` en index.html y reserva.html.
 
 ## Fotos descartadas de la web actual
 

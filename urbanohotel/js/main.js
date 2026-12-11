@@ -1,15 +1,14 @@
 /* ============================================================
    HOTEL URBANO — BORRADOR
    Scroll nativo. GSAP solo para lo atado al scroll (C, E y apariciones).
-   La reserva no consulta disponibilidad: arma el pedido y lo manda
-   por WhatsApp a la recepción.
+   «Reservar» lleva al checkout (reserva.html): datos del huésped y
+   pago con la pasarela que se defina.
    ============================================================ */
 (function () {
   'use strict';
 
   var raiz = document.documentElement;
   var reducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var WHATSAPP = '59896402276';
 
   /* ----------------------------------------------------------
      ALTO REAL DE PANTALLA — Chrome Android no siempre respeta
@@ -149,41 +148,40 @@
   }
 
   /* ----------------------------------------------------------
-     TEMAS POR SECCIÓN (F) — el fondo de <main> toma el color de la
-     sección que cruza el medio de la pantalla. Barras del sistema
-     al tono.
+     COLOR POR SECCIÓN (F) — cada sección pinta su fondo (data-tema) y el
+     corte cae donde empieza la siguiente. El nav y la barra de arriba de
+     Android toman el color de la sección que tienen debajo; la barra de
+     reserva y la barra de abajo, el de la sección que tocan abajo.
   ---------------------------------------------------------- */
-  var contenido = document.querySelector('.contenido');
   var COLORES = { lino: '#F4F1EC', arena: '#E6E0D6', petroleo: '#1E5C5E', tinta: '#16130F' };
   var metaTema = document.querySelector('meta[name="theme-color"]');
-  var temaActual = contenido.getAttribute('data-tema-actual');
+  var conTema = document.querySelectorAll('.contenido [data-tema]');
 
-  /* El nav, la barra de arriba de Android (theme-color) y la de abajo toman
-     el color de la sección que está al medio de la pantalla. Sobre el hero,
-     tinta: el nav es transparente o vidrio sobre una foto oscura. */
-  function pintarBarras() {
-    if (!temaActual) return;
-    var sobreHero = !nav.classList.contains('es-solido');
-    nav.setAttribute('data-tema', temaActual);
-    nav.classList.toggle('es-claro', temaActual === 'lino' || temaActual === 'arena');
-    var arriba = sobreHero ? COLORES.tinta : (COLORES[temaActual] || COLORES.tinta);
-    if (menuAbierto()) arriba = COLORES.tinta;
-    if (metaTema && metaTema.getAttribute('content') !== arriba) metaTema.setAttribute('content', arriba);
-    var abajo = (sobreHero || (barra && barra.classList.contains('ver'))) ? COLORES.tinta : (COLORES[temaActual] || COLORES.tinta);
-    raiz.style.setProperty('--barra-inferior', abajo);
+  function temaEn(y) {
+    for (var k = 0; k < conTema.length; k++) {
+      var r = conTema[k].getBoundingClientRect();
+      if (r.top <= y && r.bottom > y) return conTema[k].getAttribute('data-tema');
+    }
+    return 'tinta';   // el hero
   }
 
-  if ('IntersectionObserver' in window) {
-    raiz.classList.add('temas');
-    var ioTema = new IntersectionObserver(function (entradas) {
-      entradas.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        temaActual = en.target.getAttribute('data-tema');
-        contenido.setAttribute('data-tema-actual', temaActual);
-        pintarBarras();
-      });
-    }, { rootMargin: '-50% 0px -50% 0px' });
-    contenido.querySelectorAll('[data-tema]').forEach(function (s) { ioTema.observe(s); });
+  function pintarBarras() {
+    if (!nav || !conTema) return;
+    var sobreHero = !nav.classList.contains('es-solido');
+    var arriba = temaEn(nav.offsetHeight + 1);
+    nav.setAttribute('data-tema', arriba);
+    nav.classList.toggle('es-claro', arriba === 'lino' || arriba === 'arena');
+    var colorArriba = (sobreHero || menuAbierto()) ? COLORES.tinta : COLORES[arriba];
+    if (metaTema && metaTema.getAttribute('content') !== colorArriba) metaTema.setAttribute('content', colorArriba);
+
+    var barraVisible = barra && barra.classList.contains('ver');
+    var yAbajo = window.innerHeight - (barraVisible ? barra.offsetHeight : 0) - 1;
+    var abajo = temaEn(Math.max(0, yAbajo));
+    if (barra) {
+      barra.setAttribute('data-tema', abajo);
+      barra.classList.toggle('es-claro', abajo === 'lino' || abajo === 'arena');
+    }
+    raiz.style.setProperty('--barra-inferior', COLORES[temaEn(window.innerHeight - 1)] || COLORES.tinta);
   }
   pintarBarras();
 
@@ -385,22 +383,20 @@
       abrirHoja('fechas', origen);
       return;
     }
+    /* Al checkout (reserva.html) con la estadía en la URL */
     var t = tarifaDe(hab);
-    var n = noches();
-    var nombre = hab.getAttribute('data-hab');
-    var msg = [
-      'Hola, quiero reservar en Hotel Urbano.',
-      '',
-      'Habitación: ' + nombre + ' (' + t.plan + ')',
-      'Llegada: ' + fechaLarga(estado.llegada),
-      'Salida: ' + fechaLarga(estado.salida),
-      'Noches: ' + n,
-      'Huéspedes: ' + textoHuespedes().replace(' · ', ' y '),
-      'Total estimado: USD ' + (t.precio * n),
-      '',
-      '¿Tienen disponibilidad?'
-    ].join('\n');
-    window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+    var iso = function (d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); };
+    var params = new URLSearchParams({
+      hab: hab.getAttribute('data-hab'),
+      plan: t.plan,
+      precio: t.precio,
+      foto: hab.querySelector('.hab__galeria img').getAttribute('src'),
+      llegada: iso(estado.llegada),
+      salida: iso(estado.salida),
+      adultos: estado.adultos,
+      ninos: estado.ninos
+    });
+    location.href = 'reserva.html?' + params.toString();
   }
 
   /* ==========================================================
