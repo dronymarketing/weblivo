@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es-UY">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Seguí tu pedido | La Cucha</title>
+<meta name="description" content="Mirá en qué estado está tu pedido: recibido, preparando, en camino o entregado.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0B4F55">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="La Cucha Pet Shop">
+<meta property="og:title" content="Seguí tu pedido | La Cucha">
+<meta property="og:description" content="Mirá en qué estado está tu pedido: recibido, preparando, en camino o entregado.">
+<meta property="og:url" content="https://livo.com.uy/lacucha/pedido.html">
+<meta property="og:image" content="https://livo.com.uy/lacucha/img/og-blanco.jpg?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="1200">
+<meta property="og:image:alt" content="La Cucha Pet Shop sobre fondo blanco">
+<meta property="og:locale" content="es_UY">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://livo.com.uy/lacucha/img/og-blanco.jpg?v=1">
+<link rel="icon" type="image/png" href="img/favicon.png?v=1">
+<link rel="apple-touch-icon" href="img/favicon.png?v=1">
+<link rel="stylesheet" href="css/tienda/tokens.css?v=1">
+<link rel="stylesheet" href="css/tienda/tokens-proyecto.css?v=1">
+<link rel="stylesheet" href="css/tienda/base.css?v=1">
+<link rel="stylesheet" href="css/tienda/movil.css?v=1">
+<link rel="stylesheet" href="css/tienda/escritorio.css?v=1" media="(min-width: 768px)">
+<link rel="stylesheet" href="css/tienda/leaflet.css?v=1">
+<link rel="stylesheet" href="css/tienda/seguimiento.css?v=1">
+<link rel="stylesheet" href="css/tienda/seguimiento-escritorio.css?v=1" media="(min-width: 768px)">
+</head>
+<body data-pagina="pedido">
+<script src="js/tienda-iconos.js?v=1"></script>
+<noscript><p class="sinjs">La tienda necesita JavaScript para mostrar los productos.</p></noscript>
+
+<main class="cont pag pag--angosta">
+  <form class="seguir" id="form-seguir" novalidate>
+    <h1 class="pag__t">Seguí tu pedido</h1>
+    <p>Escribí el número que te dimos al confirmar y el celular con el que lo hiciste.</p>
+    <label class="campo"><span>Número de pedido</span><input name="num" inputmode="numeric" placeholder="1001" required></label>
+    <label class="campo"><span>Celular</span><input name="tel" type="tel" inputmode="tel" placeholder="099 123 456" required></label>
+    <p class="aviso-caja aviso-caja--error" id="seg-error" role="alert" hidden></p>
+    <button class="btn btn--ancho" type="submit">Ver mi pedido</button>
+  </form>
+  <section class="seg" id="seguimiento" aria-live="polite" hidden></section>
+</main>
+
+<script src="js/config.js?v=1"></script>
+<script src="js/catalogo.js?v=1"></script>
+<script src="js/leaflet.js?v=1"></script>
+<script src="js/datos.js?v=1"></script>
+
+<script src="js/web.js?v=1"></script>
+<script src="js/tienda.js?v=1"></script>
+</body>
+</html>

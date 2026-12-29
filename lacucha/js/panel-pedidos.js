@@ -1,0 +1,230 @@
+/* ============================================================
+   LA CUCHA — panel · PEDIDOS WEB (en vivo)
+   Tablero para atender lo que entra por la tienda: mapa del domicilio, hora,
+   productos, pago y los botones de cada paso (preparar → reparto → entregado).
+   Para dejar de recibir está el interruptor «Recibiendo pedidos».
+   Se carga después de panel.js y antes de panel-gestion.js.
+   ============================================================ */
+(function () {
+  'use strict';
+  if (!window.PANEL) return;
+  var P = window.PANEL, A = LE.web, $ = UI.$, esc = UI.esc, F = P.F, ico = UI.ico, MIN = 60000;
+
+  /* ---------- Utilidades ---------- */
+  function pedido(id) { return A.get().pedidos.filter(function (x) { return x.id === id; })[0]; }
+  function pagoDe(p) { return p.pago || { medio: 'mercadopago', estado: 'pagado' }; }
+  function viaje(p) { return A.trayecto(A.get().negocio, p.cliente); }
+  function ubic(p) { return p.cliente.lat != null ? p.cliente : A.ubicar(A.LOCAL, p.cliente.direccion); }
+  function primero(n) { return String(n || '').split(' ')[0]; }
+  function cuando(p, estado) { var h = p.historial.filter(function (x) { return x.estado === estado; })[0]; return h ? h.ts : null; }
+  function hhmm(ts) { return F.hora(ts); }
+  function mmss(ms) { ms = Math.max(0, ms); var s = Math.floor(ms / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+  var BADGE_MEDIO = { mercadopago: 'credit-card' };
+
+  /* Cuenta regresiva (o de espera) de cada pedido. k: esp = espera sin empezar a preparar · prep = hasta que esté listo · ruta = hasta que llega */
+  function calcTiempo(k, t) {
+    var d = Date.now() - t;
+    if (k === 'esp') return { txt: 'Esperando ' + mmss(d), cls: d > 4 * MIN ? 'rojo' : d > 2 * MIN ? 'ambar' : 'nuevo' };
+    var rest = -d, m = Math.ceil(Math.abs(rest) / MIN);
+    if (k === 'prep') return rest >= 0 ? { txt: 'Listo en ' + m + ' min', cls: m <= 4 ? 'ambar' : 'ok' } : { txt: 'Atrasado ' + m + ' min', cls: 'rojo' };
+    return rest >= 0 ? { txt: 'Llega en ' + m + ' min', cls: m <= 3 ? 'ambar' : 'ok' } : { txt: 'Demorado ' + m + ' min', cls: 'rojo' };
+  }
+  function chipTiempo(p) {
+    var k, t;
+    if (p.estado === 'nuevo') { k = 'esp'; t = p.ts; }
+    else if (p.estado === 'preparando') { k = 'prep'; t = (p.aceptado || p.ts) + (p.prep || 25) * MIN; }
+    else if (p.estado === 'en_camino') { k = 'ruta'; t = (cuando(p, 'en_camino') || Date.now()) + viaje(p).min * MIN; }
+    else return '';
+    var c = calcTiempo(k, t);
+    return '<span class="tiempo tiempo--' + c.cls + '" data-k="' + k + '" data-t="' + t + '">' + ico('clock') + '<b>' + c.txt + '</b></span>';
+  }
+  function tick() {
+    if (P.actual !== 'pedidos' || document.hidden) return;
+    UI.$$('.tiempo[data-k]').forEach(function (e) {
+      var c = calcTiempo(e.dataset.k, +e.dataset.t); e.className = 'tiempo tiempo--' + c.cls;
+      var b = e.querySelector('b'); if (b && b.textContent !== c.txt) b.textContent = c.txt;
+    });
+  }
+  setInterval(tick, 1000);
+
+  /* ---------- Piezas de la tarjeta ---------- */
+  function mapaPedido(p, asp, pie) {
+    var v = viaje(p);
+    return UI.mapa({ b: ubic(p), aspecto: asp, pie: pie !== false ? ico('bike') + v.km.toString().replace('.', ',') + ' km · ' + v.min + ' min' : '' });
+  }
+  function bloqueCliente(p, completo) {
+    var c = p.cliente, msg = 'Hola ' + primero(c.nombre) + ', te escribimos de La Cucha por tu pedido #' + p.num + '.';
+    var enMapa = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent((ubic(p).lat) + ',' + (ubic(p).lng));
+    return '<div class="ped__cliente"><span class="avatar">' + esc(UI.iniciales(c.nombre)) + '</span>' +
+      '<div class="ped__datos"><strong>' + esc(c.nombre) + '</strong><span class="ped__dir">' + ico('map-pin') + esc(c.direccion) + ' · ' + esc(c.zonaNombre) + '</span>' +
+      (c.referencia ? '<span class="ped__ref">' + ico('notebook-pen') + esc(c.referencia) + '</span>' : '') + '</div>' +
+      '<div class="ped__contacto"><a class="btn btn--chico btn--linea" href="tel:' + esc(c.tel) + '" aria-label="Llamar a ' + esc(primero(c.nombre)) + '">' + ico('phone') + 'Llamar</a>' +
+      '<a class="btn btn--chico btn--linea" href="' + A.waLink(c.tel, msg) + '" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">' + UI.marca('whatsapp') + 'WhatsApp</a>' +
+      (completo ? '<a class="btn btn--chico btn--linea" href="' + enMapa + '" target="_blank" rel="noopener" aria-label="Cómo llegar">' + ico('navigation') + 'Cómo llegar</a>' : '') + '</div></div>';
+  }
+  function filaItem(i) {
+    return '<li class="ped__item"><span class="ped__cant">' + (i.unidad === 'kg' ? A.cant(i.cant, 'kg') : i.cant + '×') + '</span>' + UI.foto(A.producto(i.id), 'foto--mini') + '<span class="ped__item-n">' + esc(i.nombre) + '</span><span class="num">' + F.din(i.subtotal) + '</span></li>';
+  }
+  function bloqueItems(p, todos) {
+    var it = p.items, ver = todos ? it : it.slice(0, 3), mas = todos ? [] : it.slice(3);
+    return '<ul class="ped__items">' + ver.map(filaItem).join('') + '</ul>' +
+      (mas.length ? '<details class="ped__mas"><summary>Ver ' + mas.length + (mas.length === 1 ? ' producto más' : ' productos más') + '</summary><ul class="ped__items">' + mas.map(filaItem).join('') + '</ul></details>' : '');
+  }
+  /* Cómo pagó el cliente (toda la compra es web, siempre pago online) */
+  function bloquePago(p) {
+    var g = pagoDe(p), tot = F.din(p.total), icono = ico(BADGE_MEDIO[g.medio] || 'credit-card');
+    var tit, sub, cls, pill;
+    cls = 'mp ok'; tit = 'Mercado Pago'; sub = g.muestra ? 'Pago de prueba: todavía no se cobra de verdad' : 'No cobrar nada al cliente'; pill = 'Pagado';
+    return '<div class="ped__pago ped__pago--' + cls + '"><span class="ped__pago-ic">' + icono + '</span><div class="ped__pago-t"><strong>' + tit + '</strong><small>' + sub + '</small></div><span class="ped__pago-pill">' + pill + '</span></div>';
+  }
+  function bloqueTotales(p) {
+    return '<dl class="ped__tot"><div><dt>Productos</dt><dd>' + F.din(p.subtotal) + '</dd></div><div><dt>Envío</dt><dd>' + (p.envio ? F.din(p.envio) : 'Gratis') + '</dd></div><div class="ped__tot-t"><dt>Total</dt><dd>' + F.din(p.total) + '</dd></div></dl>';
+  }
+
+  /* ---------- La tarjeta del tablero ---------- */
+  function tarjeta(p, S) {
+    var v = viaje(p), id = ' data-id="' + p.id + '"', acc = '';
+    if (p.estado === 'nuevo') {
+      acc = '<div class="ped__botones ped__botones--uno"><button type="button" class="btn btn--grande ped__aceptar" data-acc="avanzar"' + id + '>' + ico('package') + 'Empezar a preparar</button></div>';
+    } else if (p.estado === 'preparando') {
+      acc = '<div class="ped__botones"><button type="button" class="btn btn--linea" data-acc="mas-prep"' + id + '>' + ico('plus') + '5 min</button><button type="button" class="btn btn--grande ped__sale" data-acc="avanzar"' + id + '>' + ico('bike') + 'Listo · sale a reparto</button></div>';
+    } else if (p.estado === 'en_camino') {
+      acc = '<div class="ped__botones"><a class="btn btn--linea" href="tel:' + esc(p.cliente.tel) + '">' + ico('phone') + 'Llamar</a><button type="button" class="btn btn--grande ped__entregado" data-acc="avanzar"' + id + '>' + ico('circle-check') + 'Marcar entregado</button></div>';
+    }
+    return '<article class="ped ped--' + p.estado + '"' + id + '>' +
+      '<header class="ped__cab"><div class="ped__num"><strong>#' + p.num + '</strong><span class="ped__fase ped__fase--' + p.estado + '">' + ({ nuevo: 'Nuevo', preparando: 'Preparando', en_camino: 'En camino' }[p.estado] || '') + '</span></div>' +
+      '<div class="ped__hora"><strong>' + hhmm(p.ts) + '</strong><small>' + A.hace(p.ts) + '</small></div>' + chipTiempo(p) + '</header>' +
+      mapaPedido(p, 1.95) + bloqueCliente(p) + bloqueItems(p) + bloquePago(p) + bloqueTotales(p) +
+      (p.estado === 'en_camino' && p.cadete ? '<div class="ped__cadete">' + ico('bike') + '<span>Lo lleva <strong>' + esc(p.cadete) + '</strong></span></div>' : '') +
+      acc + '<button type="button" class="ped__detalle" data-acc="pedido"' + id + '>' + ico('receipt') + 'Ver detalle del pedido' + ico('chevron-right') + '</button></article>';
+  }
+  /* ============================ PEDIDOS (tablero en vivo) ============================ */
+  var COLS = [
+    { k: 'nuevo', t: 'Nuevos', ic: 'bell', vacio: 'No hay pedidos nuevos. Cuando entre uno, suena el aviso.' },
+    { k: 'curso', t: 'En curso', ic: 'package', vacio: 'No hay pedidos en preparación ni en reparto.' }
+  ];
+  function limite(p) { return p.estado === 'preparando' ? (p.aceptado || p.ts) + (p.prep || 25) * MIN : (cuando(p, 'en_camino') || 0) + viaje(p).min * MIN; }
+  function grupos() {
+    var E = A.get(), g = { nuevo: [], curso: [] };
+    E.pedidos.forEach(function (p) {
+      if (p.estado === 'entregado' || p.estado === 'cancelado') return;
+      if (p.estado === 'nuevo') g.nuevo.push(p); else g.curso.push(p);
+    });
+    g.nuevo.sort(function (a, b) { return a.ts - b.ts; });
+    /* en curso: primero lo que se está preparando (el que antes tiene que salir arriba), después lo que ya va en camino */
+    g.curso.sort(function (a, b) { return (a.estado === b.estado ? 0 : a.estado === 'preparando' ? -1 : 1) || limite(a) - limite(b); });
+    return g;
+  }
+  P.rutas.pedidos = {
+    titulo: 'Pedidos web',
+    entrar: function () {
+      var cfg = A.get().config;
+      P.cab('Pedidos web', '<span class="vivo"><i></i>En vivo</span>',
+        '<button type="button" class="pausa' + (cfg.pausada ? ' pausa--si' : '') + '" data-acc="pausar" aria-pressed="' + !!cfg.pausada + '"><span class="pausa__sw"><i></i></span><span class="pausa__t"><strong>' + (cfg.pausada ? 'Pedidos pausados' : 'Recibiendo pedidos') + '</strong><small>' + (cfg.pausada ? 'Tocá para reanudar' : 'Tocá para pausar') + '</small></span></button>');
+      $('#vista').classList.add('cuerpo--tablero');
+      P.rutas.pedidos.pintar();
+    },
+    pintar: function () {
+      var E = A.get(), S = P.est('pedidos', { col: null, prep: {} }), g = grupos(), pausada = E.config.pausada, h = '';
+      $('#vista').classList.add('cuerpo--tablero');
+      /* botón de pausa: se actualiza en su lugar */
+      var bp = $('.pausa'); if (bp) { bp.classList.toggle('pausa--si', !!pausada); bp.setAttribute('aria-pressed', !!pausada); bp.querySelector('strong').textContent = pausada ? 'Pedidos pausados' : 'Recibiendo pedidos'; bp.querySelector('small').textContent = pausada ? 'Tocá para reanudar' : 'Tocá para pausar'; }
+      if (!S.col || !g[S.col]) S.col = g.nuevo.length || !g.curso.length ? 'nuevo' : 'curso';
+      /* aviso grande de pedidos nuevos */
+      if (pausada) h += '<div class="aviso-ped aviso-ped--pausa" role="status">' + ico('ban') + '<div><strong>La tienda no está recibiendo pedidos</strong><span>Los clientes ven un cartel de que están pausados. Los que ya entraron los podés seguir atendiendo.</span></div><button type="button" class="btn btn--grande" data-acc="pausar">Reanudar</button></div>';
+      if (g.nuevo.length) {
+        h += '<div class="aviso-ped" role="status">' + ico('bell', 'aviso-ped__campana') + '<div><strong>' + g.nuevo.length + (g.nuevo.length === 1 ? ' pedido nuevo esperando' : ' pedidos nuevos esperando') + '</strong></div></div>';
+      }
+      /* pestañas (celular y tablet) */
+      h += '<div class="tabs-ped" role="tablist">' + COLS.map(function (c) { return '<button type="button" class="tab-ped tab-ped--' + c.k + '" role="tab" data-acc="col" data-id="' + c.k + '" aria-selected="' + (S.col === c.k) + '">' + ico(c.ic) + '<span>' + c.t + '</span><b>' + g[c.k].length + '</b></button>'; }).join('') + '</div>';
+      h += '<div class="tablero">' + COLS.map(function (c) {
+        var l = g[c.k];
+        return '<section class="col col--' + c.k + (S.col === c.k ? ' is-activa' : '') + '" data-col="' + c.k + '"><header class="col__cab">' + ico(c.ic) + '<h2>' + c.t + '</h2><b>' + l.length + '</b></header>' +
+          '<div class="col__lista">' + (l.length ? l.map(function (p) { return tarjeta(p, S); }).join('') : '<div class="col__vacio">' + ico(c.ic) + '<p>' + c.vacio + '</p></div>') + '</div></section>';
+      }).join('') + '</div>';
+      P.zona(h);
+    },
+    ver: function (id) { P.verPedido(id); }
+  };
+
+  P.acciones.col = function (id) {
+    var S = P.est('pedidos'); S.col = id;
+    UI.$$('.tab-ped').forEach(function (b) { b.setAttribute('aria-selected', b.dataset.id === id); });
+    UI.$$('.col').forEach(function (c) { c.classList.toggle('is-activa', c.dataset.col === id); });
+  };
+  P.acciones['mas-prep'] = function (id) {
+    var p = pedido(id); if (!p) return;
+    UI.hacer(function () { return A.sumarPrep(id, 5); }, 'Pedido #' + p.num + ': 5 minutos más de preparación.'); P.refrescar();
+  };
+  P.acciones.avanzar = function (id) {
+    var p = pedido(id), sig = p && { nuevo: 'preparando', preparando: 'en_camino', en_camino: 'entregado' }[p.estado]; if (!sig) return;
+    var txt = { preparando: 'en preparación', en_camino: 'sale a reparto', entregado: 'entregado' }[sig];
+    var cds = A.get().config.cadetes || [];
+    if (sig === 'en_camino' && cds.length) {
+      UI.modal({
+        titulo: 'Sale a reparto · #' + p.num,
+        cuerpo: '<p class="suave" style="margin-bottom:12px">Elegí quién lo lleva. El cliente lo ve en su celular y empieza a seguirlo en el mapa.</p><div class="motivos motivos--azul">' +
+          cds.map(function (c, i) { return '<label class="motivo"><input type="radio" name="cadete" value="' + esc(c) + '"' + (i === 0 ? ' checked' : '') + '><span>' + esc(c) + '</span></label>'; }).join('') + '</div>',
+        acciones: [{ texto: 'Volver', clase: 'btn--linea' }, { texto: 'Sale a reparto', clase: 'btn--tinta', icono: 'bike', cerrar: false, accion: function (ctl) {
+          var c = (ctl.$('input[name=cadete]:checked') || {}).value || '';
+          UI.hacer(function () { return A.cambiarEstado(id, sig, { cadete: c }); }, 'Pedido #' + p.num + ': ' + txt + (c ? ' con ' + c : '') + '.'); ctl.cerrar(); P.refrescar(); return false;
+        } }]
+      });
+      return;
+    }
+    UI.hacer(function () { return A.cambiarEstado(id, sig); }, 'Pedido #' + p.num + ': ' + txt + '.'); P.refrescar();
+  };
+  P.acciones.pedido = function (id) { P.verPedido(id); };
+  P.acciones.pausar = function () {
+    var cfg = A.get().config, nuevo = !cfg.pausada;
+    function hacer() { UI.hacer(function () { return A.pausar(nuevo); }, nuevo ? 'La tienda dejó de recibir pedidos.' : 'La tienda vuelve a recibir pedidos.'); P.rutas.pedidos.pintar(); P.pintarNav(); }
+    if (!nuevo) return hacer();
+    UI.confirmar('Pausar los pedidos', 'La tienda va a mostrar que no está tomando pedidos hasta que la reanudes. Los pedidos que ya entraron siguen igual.', { ok: 'Pausar', cancelar: 'Seguir recibiendo', peligro: true }).then(function (si) { if (si) hacer(); });
+  };
+  var MOTIVOS = ['No tenemos algún producto', 'El cliente pidió cancelar', 'No se pudo entregar', 'Dirección incorrecta', 'Otro motivo'];
+  P.rechazar = function (id) {
+    var p = pedido(id); if (!p) return;
+    UI.modal({
+      titulo: 'Cancelar el pedido #' + p.num, cuerpo: '<p class="suave" style="margin-bottom:12px">El pedido ya está pagado: si lo cancelás, hay que devolverle el dinero al cliente. El stock vuelve a la tienda y queda anotado a tu nombre.</p><div class="motivos">' +
+        MOTIVOS.map(function (m, i) { return '<label class="motivo"><input type="radio" name="motivo" value="' + esc(m) + '"' + (i === 0 ? ' checked' : '') + '><span>' + esc(m) + '</span></label>'; }).join('') + '</div>',
+      acciones: [{ texto: 'Volver', clase: 'btn--linea' }, { texto: 'Cancelar pedido', clase: 'btn--peligro', cerrar: false, accion: function (ctl) {
+        var m = (ctl.$('input[name=motivo]:checked') || {}).value || 'Otro motivo';
+        UI.hacer(function () { return A.cambiarEstado(id, 'cancelado', { motivo: m }); }, 'Pedido #' + p.num + ' cancelado.'); ctl.cerrar(); P.refrescar(); return false;
+      } }]
+    });
+  };
+
+  /* Recibido, en preparación, en camino, entregado: hora de cada paso y cuánto tardó */
+  function tiemposPedido(p) {
+    function min(a, b) { return Math.max(1, Math.round((b - a) / MIN)); }
+    var pasos = [['nuevo', 'Recibido y pagado', p.ts], ['preparando', 'Empezó a prepararse', cuando(p, 'preparando')], ['en_camino', 'Salió a reparto' + (p.cadete ? ' con ' + esc(p.cadete) : ''), cuando(p, 'en_camino')], [p.estado === 'cancelado' ? 'cancelado' : 'entregado', p.estado === 'cancelado' ? 'Cancelado' : 'Entregado', cuando(p, p.estado === 'cancelado' ? 'cancelado' : 'entregado')]];
+    var li = pasos.filter(function (x) { return x[2]; }).map(function (x) { return '<li><span>' + x[1] + '</span><small>' + hhmm(x[2]) + '</small></li>'; }).join('');
+    var fin = cuando(p, 'entregado'), prep = cuando(p, 'preparando'), sal = cuando(p, 'en_camino');
+    var datos = [];
+    if (prep && sal) datos.push(['Preparación', min(prep, sal) + ' min']);
+    if (sal && fin) datos.push(['Reparto', min(sal, fin) + ' min']);
+    if (fin) datos.push(['Total', min(p.ts, fin) + ' min']);
+    return '<ul class="hist">' + li + '</ul>' + (datos.length ? '<dl class="ped__tot" style="padding-inline:0">' + datos.map(function (d) { return '<div><dt>' + d[0] + '</dt><dd>' + d[1] + '</dd></div>'; }).join('') + '</dl>' : '');
+  }
+
+  /* ---------- Detalle completo (desde Pedidos y desde Ventas) ---------- */
+  P.verPedido = function (id) {
+    var p = pedido(id); if (!p) return;
+    var sig = { nuevo: ['preparando', 'Empezar a preparar'], preparando: ['en_camino', 'Sale a reparto'], en_camino: ['entregado', 'Marcar entregado'] }[p.estado];
+    var acc = [{ texto: 'Cerrar', clase: 'btn--linea' }];
+    if (sig) acc.push({ texto: sig[1], clase: 'btn--tinta', cerrar: false, accion: function (ctl) { ctl.cerrar(); P.acciones.avanzar(p.id); return false; } });
+    if (p.estado !== 'cancelado' && p.estado !== 'entregado') acc.unshift({ texto: 'Cancelar pedido', clase: 'btn--peligro', cerrar: false, accion: function (ctl) { ctl.cerrar(); P.rechazar(p.id); return false; } });
+    var g = pagoDe(p);
+    UI.modal({
+      titulo: 'Pedido #' + p.num, ancha: true, acciones: acc,
+      cuerpo: '<div class="det-cab"><span>' + A.fecha(p.ts) + '</span>' + P.badgePedido(p.estado) + chipTiempo(p) + '</div>' +
+        mapaPedido(p, 2.3) +
+        '<section class="det-sec det-sec--c"><h3>Cliente y domicilio</h3>' + bloqueCliente(p, true) + '</section>' +
+        '<section class="det-sec"><h3>Productos</h3>' + bloqueItems(p, true) + bloqueTotales(p) + '</section>' +
+        '<section class="det-sec"><h3>Pago</h3>' + bloquePago(p) + '</section>' +
+        '<section class="det-sec"><h3>Tiempos</h3>' + tiemposPedido(p) + '</section>' +
+        '<section class="det-sec"><h3>Historial</h3><ul class="hist">' + p.historial.map(function (x) { return '<li><span>' + A.ESTADO_TXT[x.estado] + (x.motivo ? ' · ' + esc(x.motivo) : '') + '</span><small>' + A.fecha(x.ts) + ' · ' + esc(x.quien) + '</small></li>'; }).join('') + '</ul></section>'
+    });
+  };
+
+})();

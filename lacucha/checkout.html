@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es-UY">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Tu pedido | La Cucha</title>
+<meta name="description" content="Completá tus datos, elegí tu zona y confirmá el pedido. Te lo llevamos a tu casa.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0B4F55">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="La Cucha Pet Shop">
+<meta property="og:title" content="Tu pedido | La Cucha">
+<meta property="og:description" content="Completá tus datos, elegí tu zona y confirmá el pedido. Te lo llevamos a tu casa.">
+<meta property="og:url" content="https://livo.com.uy/lacucha/checkout.html">
+<meta property="og:image" content="https://livo.com.uy/lacucha/img/og-blanco.jpg?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="1200">
+<meta property="og:image:alt" content="La Cucha Pet Shop sobre fondo blanco">
+<meta property="og:locale" content="es_UY">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://livo.com.uy/lacucha/img/og-blanco.jpg?v=1">
+<link rel="icon" type="image/png" href="img/favicon.png?v=1">
+<link rel="apple-touch-icon" href="img/favicon.png?v=1">
+<link rel="stylesheet" href="css/tienda/tokens.css?v=1">
+<link rel="stylesheet" href="css/tienda/tokens-proyecto.css?v=1">
+<link rel="stylesheet" href="css/tienda/base.css?v=1">
+<link rel="stylesheet" href="css/tienda/movil.css?v=1">
+<link rel="stylesheet" href="css/tienda/escritorio.css?v=1" media="(min-width: 768px)">
+</head>
+<body data-pagina="checkout">
+<script src="js/tienda-iconos.js?v=1"></script>
+<noscript><p class="sinjs">La tienda necesita JavaScript para mostrar los productos.</p></noscript>
+
+<main class="cont pag">
+  <h1 class="pag__t">Tu pedido</h1>
+
+  <div class="vacio vacio--ancho" id="vacio" hidden>
+    <svg class="icon icon--xl" aria-hidden="true"><use href="#i-shopping-bag"/></svg>
+    <p><strong>El carrito está vacío.</strong></p>
+    <p>Elegí productos en la tienda para armar el pedido.</p>
+    <a class="btn" href="tienda.html">Ir a la tienda</a>
+  </div>
+
+  <div class="pago" id="checkout">
+    <form class="pago__f" id="form-pedido" novalidate>
+      <fieldset>
+        <legend><span class="legend__n">1</span>Tus datos</legend>
+        <div class="fila2">
+          <label class="campo"><span>Nombre</span><input name="nombre" autocomplete="name" required></label>
+          <label class="campo"><span>Celular</span><input name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="099 123 456" required><small>Te avisamos por acá cuando salga el pedido.</small></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend><span class="legend__n">2</span>Dónde te lo llevamos</legend>
+        <div class="fila2">
+          <label class="campo"><span>Zona</span><select name="zona" id="zona" required></select></label>
+          <label class="campo"><span>Calle y número</span><input name="direccion" autocomplete="street-address" required></label>
+        </div>
+        <label class="campo"><span>Apartamento o referencia (opcional)</span><input name="referencia" placeholder="Apto 4, portón negro"></label>
+      </fieldset>
+      <fieldset>
+        <legend><span class="legend__n">3</span>Pago</legend>
+        <div class="pago__mp">
+          <svg class="icon icon--g" aria-hidden="true"><use href="#i-credit-card"/></svg>
+          <div><p><strong>Mercado Pago</strong></p><p class="suave">Es una prueba: al confirmar no se cobra nada y el pedido entra directo al panel del local.</p></div>
+        </div>
+      </fieldset>
+      <p class="aviso-caja aviso-caja--error" id="form-error" role="alert" hidden></p>
+      <button class="btn btn--acento btn--ancho btn--grande" id="btn-pagar" type="submit">Pagar</button>
+    </form>
+
+    <aside class="res" aria-label="Resumen del pedido">
+      <h2>Resumen</h2>
+      <ul class="res__items" id="res-items"></ul>
+      <dl class="res__tot">
+        <div><dt>Subtotal</dt><dd class="num" id="res-sub"></dd></div>
+        <div><dt>Envío</dt><dd class="num" id="res-env"></dd></div>
+        <div class="res__total"><dt>Total</dt><dd class="num" id="res-total"></dd></div>
+      </dl>
+      <p class="aviso-caja" id="res-aviso" hidden></p>
+    </aside>
+  </div>
+</main>
+
+<script src="js/config.js?v=1"></script>
+<script src="js/catalogo.js?v=1"></script>
+<script src="js/datos.js?v=1"></script>
+
+<script src="js/web.js?v=1"></script>
+<script src="js/tienda.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+/* ============================================================
+   LA CUCHA — panel · PEDIDOS y VENTAS · escritorio (≥768 px)
+   ============================================================ */
+.tabs-ped { display: inline-flex; gap: 8px; }
+.tab-ped { flex-direction: row; min-height: 52px; padding: 0 20px; gap: 10px; border-radius: 999px; }
+.tab-ped span { font-size: 15px; font-weight: 700; }
+.tab-ped:hover:not([aria-selected="true"]) { border-color: var(--hover); color: var(--hover); }
+.tab-ped b { position: static; min-width: 26px; height: 26px; border-radius: 13px; font-size: 14px; }
+.col__lista { grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); align-items: start; }
+.ped__detalle:hover { background: var(--acento-suave); }
+:is(.ped, .aviso-ped) .btn--grande:hover { filter: brightness(1.08); }
+.ped__aceptar:hover, .ped__entregado:hover, .ped__sale:hover { color: #fff; }
+.pausa:hover { border-color: var(--hover); }
+.pausa--si:hover { border-color: var(--error); }
+.kpis--ventas { grid-template-columns: 1fr 1fr; }
+.kpis--ventas .kpi--grande, .kpis--ventas .kpi--pagos { grid-column: auto; }
+.kpis--ventas .kpi--pagos { grid-column: 1 / -1; }
+.kpis--ventas .kpi--grande .kpi__valor { font-size: 52px; }
+.filtros__fila--rueda { flex-wrap: wrap; overflow: visible; margin-inline: 0; padding-inline: 0; }
+.filtros__fila .entrada, .filtros .filtros__fila .entrada { width: 280px; flex: 0 0 280px; }
+
+@media (min-width: 1100px) {
+  .tabs-ped { display: none; }
+  .tablero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr); gap: 20px; align-items: start; }
+  .col { display: block; padding: 14px; background: var(--t); border: 1px solid var(--c); border-radius: 22px; }
+  .col__lista { grid-template-columns: 1fr; }
+  .col--curso .col__lista { grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); }
+  .col__cab { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; padding: 12px 16px; border-radius: 14px; background: var(--c); color: #fff; }
+  .col__cab .icon { width: 22px; height: 22px; color: #fff; }
+  .col__cab h2 { font-size: 17px; font-weight: 750; letter-spacing: -.02em; color: #fff; }
+  .col__cab b { margin-left: auto; min-width: 30px; height: 30px; padding: 0 9px; display: grid; place-items: center; border-radius: 15px; background: #fff; color: var(--c); font-size: 15px; font-weight: 800; }
+  .kpis--ventas { grid-template-columns: 1.25fr 1fr 1fr 1.6fr; }
+  .kpis--ventas .kpi--pagos { grid-column: auto; }
+}
+
+.pausa { min-height: 48px; gap: 12px; padding: 6px 16px 6px 8px; }
+.pausa__sw { width: 46px; height: 28px; }
+.pausa__sw i { top: 3px; left: 21px; width: 22px; height: 22px; }
+.pausa__t strong { font-size: 14.5px; max-width: none; }
+.pausa__t small { display: block; }
+.pausa--si .pausa__sw i { left: 3px; }
+.tabla tbody tr.fila-abre:hover { background: var(--superficie-2); }
+.mini-kpis--3 { grid-template-columns: repeat(3, 1fr); }
+.mini-kpis--3 .mini-kpi:last-child { grid-column: auto; }
