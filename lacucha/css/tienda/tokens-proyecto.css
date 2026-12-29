@@ -1,6 +1,6 @@
 /* ============================================================
    LA CUCHA (tienda) — paleta y tipografía de este proyecto
-   Petróleo dominante y naranja de acento. Contrastes medidos.
+   Todo en turquesa: la jerarquía la da la luminosidad (profundo, marca, vivo, claro). Contrastes medidos.
    Pisa a tokens.css. El panel usa los mismos colores (css/tokens-proyecto.css).
    ============================================================ */
 
@@ -12,30 +12,30 @@
 
 :root {
   /* Marca */
-  --marca:         #0B4F55;   /* 9,2:1 sobre blanco */
-  --marca-oscura:  #0A3338;   /* pie, precios y fondos de foto */
-  --marca-clara:   #E3F0F0;   /* fondo de círculos y píldoras */
-  --marca-viva:    #0B7A83;   /* foco y detalles; 5,1:1 sobre blanco */
-  --acento:        #FF8A3D;   /* SOLO como fondo, con texto oscuro (5,8:1). Nunca como letra sobre blanco */
-  --acento-hover:  #F5772A;
-  --acento-claro:  #FFEBDD;
-  --acento-borde:  #F0B48D;
-  --acento-letra:  #FFBE92;   /* el naranja cuando es letra sobre petróleo: 5,6:1 */
+  --marca:         #007B78;   /* barra de arriba y botones; 5,1:1 con blanco */
+  --marca-oscura:  #064A47;   /* pie, precios y fondos de foto */
+  --marca-clara:   #DDF5F1;   /* fondo de círculos y píldoras */
+  --marca-viva:    #007D7A;   /* foco y detalles */
+  --acento:        #2FD3C0;   /* turquesa vivo: SOLO como fondo, con texto oscuro. Nunca como letra sobre blanco */
+  --acento-hover:  #1FC0AD;
+  --acento-claro:  #D5F8F2;
+  --acento-borde:  #8FE3D7;
+  --acento-letra:  #D2FBF3;   /* letra clara sobre turquesa de marca */
 
   /* Neutros */
-  --texto:         #12292B;
-  --texto-suave:   #4B5E60;
-  --texto-apagado: #5F6F71;
+  --texto:         #0D2F2D;
+  --texto-suave:   #46605E;
+  --texto-apagado: #58706E;
   --fondo:         #FFFFFF;
-  --marco:         #F1F4F3;
-  --linea:         #D6DEDD;
-  --linea-suave:   #E6ECEB;
+  --marco:         #F0F6F5;
+  --linea:         #D2E1DF;
+  --linea-suave:   #E3EDEB;
 
   /* Estados (texto sobre fondo tintado, todos con 4,5:1 o más) */
-  --ok:            #1F7A4D;   --ok-fondo:    #E4F3EA;
+  --ok:            #2F7A32;   --ok-fondo:    #E7F4E5;
   --aviso:         #8A5A00;   --aviso-fondo: #FFF4D6;
   --error:         #B3261E;   --error-fondo: #FBE9E7;
-  --info:          #0B4F55;   --info-fondo:  #E3F0F0;
+  --info:          #0A6E68;   --info-fondo:  #DDF5F1;
 
   /* franja de marca, en tramos desparejos */
   --rayas: linear-gradient(90deg, var(--acento) 0 14%, var(--marca) 14% 22%, var(--marca-viva) 22% 49%, var(--acento) 49% 57%, var(--marca) 57% 79%, var(--acento) 79% 86%, var(--marca-viva) 86% 100%);

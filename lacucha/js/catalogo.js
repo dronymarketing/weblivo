@@ -7,9 +7,9 @@
 window.LC_CATALOGO = {
   categorias: ["Alimento para perros", "Alimento para gatos", "Snacks y premios", "Higiene y baño", "Arena sanitaria", "Juguetes", "Paseo y transporte", "Camas y comederos", "Otras mascotas"],
   proveedores: [
-    ["v1", "Distribuidora Mascotas del Este", "Contacto de ejemplo", "", "", "Alimento y snacks"],
-    ["v2", "Higiene Animal Sur", "Contacto de ejemplo", "", "", "Higiene, arena y accesorios de baño"],
-    ["v3", "Importadora Patitas", "Contacto de ejemplo", "", "", "Juguetes, camas y paseo"]
+    ["v1", "Distribuidora Mascotas del Este", "", "", "", "Alimento y snacks"],
+    ["v2", "Higiene Animal Sur", "", "", "", "Higiene, arena y accesorios de baño"],
+    ["v3", "Importadora Patitas", "", "", "", "Juguetes, camas y paseo"]
   ],
   productos: [
     ["Alimento para perros", "Friskies Active perro 4 kg", "u", 720, 1090, 22, 6, "v1", "", "perro", 1, 949, "3010470154490"],

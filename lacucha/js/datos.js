@@ -12,7 +12,9 @@
 
   // Modo conectado: si js/config.js tiene la dirección y la clave de Supabase, los datos viven en la nube
   var NUBE = !!(window.LE_CONFIG && window.LE_CONFIG.url && window.LE_CONFIG.clave);
-  var KEY = NUBE ? 'lacucha_nube_v1' : 'lacucha_v1';
+  // La tienda guarda su copia aparte: no pisa la de la caja o el panel si se abren en el mismo aparato
+  var TIENDA = !/\/(caja|panel|ingreso)(\/|$)/.test(location.pathname);
+  var KEY = NUBE ? (TIENDA ? 'lacucha_tienda_v1' : 'lacucha_nube_v1') : 'lacucha_v1';
   var KEY_SESION = 'lacucha_sesion_v1';
   var KEY_PERFIL = 'lacucha_perfil_v1';
   var DIA = 86400000, HORA = 3600000;
@@ -128,7 +130,7 @@
   // Modo conectado: arranca sin nada; todo lo trae el servidor
   function estadoVacio() {
     var e = nuevoEstado();
-    e.usuarios = []; e.categorias = []; e.proveedores = []; e.outbox = []; e.rechazadas = []; e.mensual = []; e.sinCargar = []; e.codigosCola = []; e.ultAct = null; e.offline = false;
+    e.usuarios = []; e.zonas = []; e.banners = []; e.config.cadetes = []; e.clientesWeb = []; e.categorias = []; e.proveedores = []; e.outbox = []; e.rechazadas = []; e.mensual = []; e.sinCargar = []; e.codigosCola = []; e.ultAct = null; e.offline = false;
     return e;
   }
 

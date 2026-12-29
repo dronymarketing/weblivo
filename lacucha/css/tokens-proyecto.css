@@ -3,12 +3,12 @@
    Pisa a tokens.css.
 
    Método (cada cosa con un solo trabajo):
-   · Dominante  → la tinta petróleo: títulos, cifras, botón principal secundario, marca.
+   · Dominante  → la tinta turquesa profunda: títulos, cifras, botón principal secundario, marca.
    · Fondo      → tres blancos en capas: marco (lo que rodea), superficie (bandas y
                   cabeceras) y pieza (tarjetas, campos): la jerarquía se ve por capa,
                   no por rayas.
-   · Acento     → el petróleo es el color principal (botones, foco, enlaces, lo seleccionado), en gotas;
-                  el coral (variables --rosa) queda como segundo color: destaca UNA tarjeta y es la segunda serie de los gráficos.
+   · Acento     → el turquesa es el color principal (botones, foco, enlaces, lo seleccionado), en gotas;
+                  el turquesa oscuro sobre agua clara (variables --rosa) es el segundo tono: destaca UNA tarjeta y es la segunda serie de los gráficos.
    · Texto      → cuatro escalones de la misma tinta (t1 títulos y cifras, t2 cuerpo,
                   t3 rótulos y apoyo, t4 solo decorativo).
    · Estados    → verde, ámbar y rojo apagados, en píldoras de fondo tintado.
@@ -24,62 +24,62 @@
 
 :root {
   /* Capas de blanco (la misma familia fría, de más sombra a más luz) */
-  --marco:        #F2F6F6;
-  --superficie-2: #F9FBFB;
+  --marco:        #EFF6F5;
+  --superficie-2: #F8FBFB;
   --superficie:   #FFFFFF;
   --fondo:        var(--marco);
-  --velo:         rgba(11, 79, 85, .045);      /* apretar/hover sobre una pieza */
-  --velo-fuerte:  rgba(11, 79, 85, .08);
+  --velo:         rgba(6, 74, 71, .045);      /* apretar/hover sobre una pieza */
+  --velo-fuerte:  rgba(6, 74, 71, .08);
 
   /* Tinta y escalones de texto */
-  --tinta:        #0A3C41;
-  --texto:        #0A3C41;
-  --texto-2:      #33565A;
-  --texto-suave:  #4F6C70;
-  --texto-muy-suave: #7F989B;
+  --tinta:        #073F3C;
+  --texto:        #073F3C;
+  --texto-2:      #2E5956;
+  --texto-suave:  #48706D;
+  --texto-muy-suave: #7A9B98;
   --texto-fino:   var(--texto-suave);
 
   /* Acento: gotas, no superficies */
-  --primario:     #0B4F55;
-  --acento:       #0B4F55;
+  --primario:     #007B78;
+  --acento:       #007B78;
   --sobre-acento: #FFFFFF;
-  --acento-suave: #E3F1F1;
-  --acento-hover: #083C41;
-  --rosa:         #B8481B;
-  --rosa-suave:   #FBEAE1;
-  /* Violeta apagado: lo que NO está seleccionado (menú, pestañas, fichas, medios de pago). 5.6:1 sobre blanco */
-  --apagado:        #4F6C70;
-  --apagado-icono:  #7F989B;
-  --apagado-borde:  #C9D9DA;
-  --apagado-velo:   #F0F6F6;
-  /* Hover y toque: el color secundario (rosa) */
+  --acento-suave: #DDF5F1;
+  --acento-hover: #064A47;
+  --rosa:         #08635E;
+  --rosa-suave:   #CDF5EE;
+  /* Turquesa apagado: lo que NO está seleccionado (menú, pestañas, fichas, medios de pago). 5.6:1 sobre blanco */
+  --apagado:        #48706D;
+  --apagado-icono:  #7A9B98;
+  --apagado-borde:  #C3DBD8;
+  --apagado-velo:   #EDF7F5;
+  /* Hover y toque: el segundo tono */
   --hover:        var(--rosa);
   --hover-suave:  var(--rosa-suave);
-  --hover-velo:   rgba(184, 72, 27, .06);
+  --hover-velo:   rgba(47, 211, 192, .12);
 
   /* Estados (apagados) con su píldora tintada */
-  --ok:           #2E7656;
-  --ok-suave:     #E6EFEB;
-  --ok-texto:     #2E7656;
+  --ok:           #2F7A32;
+  --ok-suave:     #E7F1E5;
+  --ok-texto:     #2F7A32;
   --alerta:       #8D5F10;
   --alerta-suave: #F1ECE2;
   --alerta-texto: #8D5F10;
   --error:        #B03A36;
   --error-suave:  #F6E7E7;
   --error-texto:  #B03A36;
-  --info-suave:   #EAF1F1;
+  --info-suave:   #E6F3F1;
 
   /* Líneas */
-  --linea:        rgba(11, 79, 85, .08);
-  --linea-fuerte: rgba(11, 79, 85, .16);
+  --linea:        rgba(6, 74, 71, .08);
+  --linea-fuerte: rgba(6, 74, 71, .16);
   --borde:        1px solid var(--linea);
   --borde-claro:  1px solid rgba(255, 255, 255, .18);
-  --grilla:       rgba(11, 79, 85, .07);
+  --grilla:       rgba(6, 74, 71, .07);
 
   /* Sombras teñidas con la tinta: un halo muy suave en dos capas */
-  --sombra:       0 0 0 1px rgba(11, 79, 85, .04), 0 0 12px 1px rgba(11, 79, 85, .045), 0 0 26px 2px rgba(11, 79, 85, .03);
-  --sombra-alta:  0 0 0 1px rgba(11, 79, 85, .05), 0 6px 18px -4px rgba(11, 79, 85, .12), 0 0 36px 2px rgba(11, 79, 85, .06);
-  --sombra-cta:   0 1px 2px rgba(11, 79, 85, .24), 0 6px 14px -6px rgba(8, 60, 65, .5);
+  --sombra:       0 0 0 1px rgba(6, 74, 71, .04), 0 0 12px 1px rgba(6, 74, 71, .045), 0 0 26px 2px rgba(6, 74, 71, .03);
+  --sombra-alta:  0 0 0 1px rgba(6, 74, 71, .05), 0 6px 18px -4px rgba(6, 74, 71, .12), 0 0 36px 2px rgba(6, 74, 71, .06);
+  --sombra-cta:   0 1px 2px rgba(6, 74, 71, .24), 0 6px 14px -6px rgba(6, 74, 71, .5);
 
   --radio:        14px;
   --radio-chico:  10px;
@@ -95,11 +95,11 @@
   --mono:   ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", Menlo, Consolas, monospace;
 
   /* Gráficos: paleta categórica validada, en este orden */
-  --serie-1: #0B7A83;
-  --serie-2: #C9551F;
+  --serie-1: #0FA396;
+  --serie-2: #064A47;
   --serie-3: #4A63B8;
   --serie-4: #A87F14;
   --serie-5: #8E4A9E;
-  --naranja: #FF8A3D;                         /* el naranja de la tienda: solo de fondo, con texto oscuro */
+  --naranja: #2FD3C0;                         /* el turquesa vivo de la tienda: solo de fondo, con texto oscuro */
   --amarillo-suave: var(--alerta-suave);
 }

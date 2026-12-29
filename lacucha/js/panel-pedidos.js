@@ -74,7 +74,7 @@
   function bloquePago(p) {
     var g = pagoDe(p), tot = F.din(p.total), icono = ico(BADGE_MEDIO[g.medio] || 'credit-card');
     var tit, sub, cls, pill;
-    cls = 'mp ok'; tit = 'Mercado Pago'; sub = g.muestra ? 'Pago de prueba: todavía no se cobra de verdad' : 'No cobrar nada al cliente'; pill = 'Pagado';
+    cls = 'mp ok'; tit = 'Mercado Pago'; sub = g.muestra ? 'Confirmá el cobro antes de entregar' : 'No cobrar nada al cliente'; pill = g.muestra ? 'A confirmar' : 'Pagado';
     return '<div class="ped__pago ped__pago--' + cls + '"><span class="ped__pago-ic">' + icono + '</span><div class="ped__pago-t"><strong>' + tit + '</strong><small>' + sub + '</small></div><span class="ped__pago-pill">' + pill + '</span></div>';
   }
   function bloqueTotales(p) {

@@ -13,7 +13,7 @@
   var esc = A.esc, pesos = A.pesos;
   var pagina = document.body.getAttribute('data-pagina') || '';
   if (pagina === 'tienda') { var mq = new URLSearchParams(location.search).get('m'); if (mq === 'perro' || mq === 'gato') pagina = mq; }   // marca la pestaña que corresponde
-  var N = A.negocio();
+  var N = null;
 
   function ic(id, cls) { return '<svg class="icon ' + (cls || '') + '" aria-hidden="true"><use href="#i-' + id + '"/></svg>'; }
   function ib(id) { return '<svg class="icon-brand" aria-hidden="true"><use href="#b-' + id + '"/></svg>'; }
@@ -58,7 +58,7 @@
 
   /* ---------- encabezado, barra inferior, carrito, pie ---------- */
   function logo(extra) {
-    return '<span class="logo' + (extra || '') + '"><span class="logo__m">' + ic('paw-print-fill') + '</span><span class="logo__b">La Cucha</span></span>';
+    return '<span class="logo' + (extra || '') + '"><svg class="logo__svg" viewBox="0 0 4580 1000" aria-hidden="true"><use href="#lc-logo"/></svg></span>';
   }
   function chrome() {
     var lnk = function (h, t, k) { return '<a href="' + h + '"' + (pagina === k ? ' aria-current="page"' : '') + '>' + t + '</a>'; };
@@ -125,7 +125,7 @@
       (N.whatsapp ? '<a href="' + A.waLink(N.whatsapp, 'Hola, quiero hacer una consulta.') + '" target="_blank" rel="noopener">' + ib('whatsapp') + 'WhatsApp</a>' : '') +
       (N.instagram ? '<a href="https://instagram.com/' + esc(N.instagram.replace(/^@/, '')) + '" target="_blank" rel="noopener">' + ib('instagram') + '@' + esc(N.instagram.replace(/^@/, '')) + '</a>' : '') + '</div>' : '') + '</div></div>' +
       '<div class="pie__logo">' + logo() + '</div>' +
-      '<div class="pie__legal"><p>Tienda de muestra: productos, precios, zonas y fotos son de ejemplo.</p><p><a href="ingreso/">Acceso del equipo</a></p></div></div>';
+      '<div class="pie__legal"><p><a href="ingreso/">Acceso del equipo</a></p></div></div>';
     document.body.appendChild(pie);
 
   }
@@ -154,7 +154,6 @@
       campoC('nombre', 'Nombre', p && p.nombre, 'autocomplete="name"') + campoC('tel', 'Celular', p && p.tel ? A.fmtCel(p.tel) : '', 'type="tel" inputmode="tel" placeholder="099 123 456" autocomplete="tel"') +
       campoC('direccion', 'Calle y número', p && p.direccion, 'autocomplete="street-address"') +
       '<label class="campo"><span>Zona</span><select name="zona"><option value="">Elegí tu zona</option>' + A.zonas().filter(function (z) { return z.activa; }).map(function (z) { return '<option value="' + z.id + '"' + (p && p.zona === z.id ? ' selected' : '') + '>' + esc(z.nombre) + '</option>'; }).join('') + '</select></label>' +
-      '<p class="aviso-caja">' + ic('info') + 'Por ahora tus datos quedan en este navegador. Cuando se conecte la base real vas a poder ingresar con tu mail y tu contraseña desde cualquier aparato.</p>' +
       '<p class="aviso-caja aviso-caja--error" id="cuenta-error" role="alert" hidden></p><button class="btn btn--ancho" type="submit">Guardar mis datos</button></form>';
   }
   function pintarCuenta(editar) {
@@ -214,7 +213,7 @@
     $$('.hoja__lista a, .hoja__fila, .hoja__mundos a, .hoja__envio, .dest').forEach(function (a) { a.addEventListener('click', function () { var h = a.closest('.hoja'); if (h) cerrar(h); }); });
     /* al corregir un dato, su error se va */
     ['input', 'change'].forEach(function (ev) { document.addEventListener(ev, function (e) { var c = e.target.closest && e.target.closest('.campo--error'); if (!c) return; c.classList.remove('campo--error'); var er = $('.error', c); if (er) er.remove(); var f = c.closest('form'), av = f && $('.aviso-caja--error', f); if (av && !$('.campo--error', f)) av.hidden = true; }); });
-    A.suscribir(function () { pintarCarrito(); pintarAcciones(document); marcarPerfil(); if (window.__refrescar) window.__refrescar(); });
+    A.suscribir(function (o) { pintarCarrito(); pintarAcciones(document); marcarPerfil(); if (window.__refrescar) window.__refrescar(o); });
   }
   /* ---------- Categorías en escritorio: se abre al pasar el mouse, sin trabar el scroll ni cambiar el ancho ---------- */
   function conMouse() { return matchMedia('(min-width: 768px) and (hover: hover)').matches; }
@@ -370,7 +369,7 @@
     document.addEventListener('click', function (e) { if (e.target.closest('#ver-todo')) { estado.q = ''; estado.cat = ''; estado.m = ''; $('#mascota').value = ''; estado.oferta = false; $('#q').value = ''; $('#solo-ofertas').checked = false; pintarChips(); pintar(); } });
     $('#form-busca').addEventListener('submit', function (e) { e.preventDefault(); estado.q = $('#q').value; pintar(); });
     var busc = $('#q'); busc.addEventListener('input', function () { estado.q = busc.value; pintar(); });
-    window.__refrescar = function () { pintarAcciones(lista); };
+    window.__refrescar = function (o) { if (o === 'nube') { pintarChips(); pintar(); } else pintarAcciones(lista); };
     pintar();
   }
 
@@ -400,7 +399,9 @@
       e.preventDefault();
       $$('.campo--error', form).forEach(function (c) { c.classList.remove('campo--error'); var er = $('.error', c); if (er) er.remove(); });
       var d = { nombre: form.nombre.value, tel: form.tel.value, direccion: form.direccion.value, referencia: form.referencia.value, zona: form.zona.value };
-      var r = A.crearPedido(d);
+      var btn = $('#btn-pagar'); if (btn.disabled) return; btn.disabled = true;
+      Promise.resolve(A.crearPedido(d)).catch(function (x) { return { ok: false, error: x.message }; }).then(function (r) {
+      btn.disabled = false;
       if (!r.ok) {
         $('#form-error').textContent = r.error; $('#form-error').hidden = false;
         Object.keys(r.campos || {}).forEach(function (k) { var campo = form[k] && form[k].closest('.campo'); if (campo) { campo.classList.add('campo--error'); campo.insertAdjacentHTML('beforeend', '<span class="error">' + esc(r.campos[k]) + '</span>'); } });
@@ -409,6 +410,7 @@
       }
       try { sessionStorage.setItem('lacucha_ultimo', JSON.stringify({ n: r.pedido.num, t: r.pedido.cliente.tel })); } catch (x) { }
       location.href = 'pedido.html?n=' + r.pedido.num;
+      });
     });
     pintar();
   }
@@ -458,7 +460,7 @@
     function dibujarRuta(p) {
       if (!mapa) return;
       if (lineaRuta) { mapa.removeLayer(lineaRuta); lineaRuta = null; }
-      var r = ptoRuta; lineaRuta = L.layerGroup([L.polyline(r, { color: '#fff', weight: 10, opacity: .95, lineCap: 'round', lineJoin: 'round' }), L.polyline(r, { color: '#0B4F55', weight: 5, opacity: 1, lineCap: 'round', lineJoin: 'round' })]).addTo(mapa);
+      var r = ptoRuta; lineaRuta = L.layerGroup([L.polyline(r, { color: '#fff', weight: 10, opacity: .95, lineCap: 'round', lineJoin: 'round' }), L.polyline(r, { color: '#007B78', weight: 5, opacity: 1, lineCap: 'round', lineJoin: 'round' })]).addTo(mapa);
       mapa.fitBounds(L.latLngBounds(r), { padding: [52, 52], animate: false });
     }
     function iniciarMapa(p) {
@@ -528,7 +530,7 @@
       var cadH = '<section class="cad' + (p.cadete ? '' : ' cad--espera') + '"><span class="cad__av">' + (p.cadete ? esc(iniciales(p.cadete)) : ic('motorcycle')) + '</span>' +
         '<div class="cad__t"><strong>' + (p.cadete ? esc(p.cadete) : 'Tu reparto') + '</strong><small>' + (est === 'entregado' ? 'Entregó tu pedido' : (ec ? 'Reparto de La Cucha' : 'Lo asignamos cuando tu pedido sale del local')) + '</small></div></section>';
       var tl = '<section class="seg__bloque"><h2>Seguimiento</h2><ol class="tl">' +
-        paso('nuevo', 'Pedido recibido', (p.pago && p.pago.muestra ? 'Pago de prueba: no se cobró nada' : 'Pago confirmado con Mercado Pago'), hh(p.ts), p) +
+        paso('nuevo', 'Pedido recibido', (p.pago && p.pago.muestra ? 'Ya lo tiene el local' : 'Pago confirmado con Mercado Pago'), hh(p.ts), p) +
         paso('preparando', 'Preparando tu pedido', est === 'preparando' ? 'Listo en unos ' + Math.max(1, Math.round(((p.aceptado || ultimo(p, 'preparando')) + (p.prep || 25) * MINUTO - Date.now()) / MINUTO)) + ' min' : (act > 1 ? 'Armado en el local' : 'Arrancamos en cuanto lo veamos'), hh(ultimo(p, 'preparando')), p) +
         paso('en_camino', 'En camino', p.cadete ? 'Lo lleva ' + esc(p.cadete) + '' : 'Sale con el reparto', hh(ultimo(p, 'en_camino')), p) +
         paso('entregado', 'Entregado', est === 'entregado' ? 'Que lo disfrutes' : 'Llegada estimada ' + hh(A.llegada(p)), hh(ultimo(p, 'entregado')), p) + '</ol></section>';
@@ -538,7 +540,7 @@
           '<div class="its__t"><strong>' + esc(i.nombre) + '</strong><small class="num">' + (i.unidad === 'kg' ? A.cant(i.cant, 'kg') : i.cant + (i.cant === 1 ? ' unidad' : ' unidades')) + '</small></div><span class="num its__p">' + pesos(i.subtotal) + '</span></li>';
       }).join('') + '</ul><dl class="res__tot"><div><dt>Subtotal</dt><dd class="num">' + pesos(p.subtotal) + '</dd></div><div><dt>Envío</dt><dd class="num">' + (p.envio ? pesos(p.envio) : 'Gratis') + '</dd></div><div class="res__total"><dt>Total</dt><dd class="num">' + pesos(p.total) + '</dd></div></dl></section>';
       var donde = '<section class="seg__bloque"><h2>Entrega y pago</h2><div class="dato">' + ic('map-pin') + '<div><strong>' + esc(p.cliente.direccion) + '</strong><small>' + esc(p.cliente.zonaNombre) + (p.cliente.referencia ? ' · ' + esc(p.cliente.referencia) : '') + '</small></div></div>' +
-        '<div class="dato dato--ok">' + ic('check-circle') + '<div><strong>' + (p.pago && p.pago.muestra ? 'Pago de prueba' : 'Pagado con Mercado Pago') + '</strong><small>' + pesos(p.total) + (p.pago && p.pago.muestra ? ' · no se cobró nada' : ' · no tenés que pagar nada al recibirlo') + '</small></div></div></section>';
+        '<div class="dato dato--ok">' + ic('check-circle') + '<div><strong>' + (p.pago && p.pago.muestra ? 'Mercado Pago' : 'Pagado con Mercado Pago') + '</strong><small>' + pesos(p.total) + (p.pago && p.pago.muestra ? '' : ' · no tenés que pagar nada al recibirlo') + '</small></div></div></section>';
       caja.innerHTML = cab + '<div class="seg__g"><div class="seg__izq">' + estado + mapaH + cadH + '</div><div class="seg__der">' + tl + items + donde +
         '<div class="seg__acc">' + contacto('btn--borde btn--ancho') + '<button class="btn btn--borde btn--ancho" id="otro-pedido">Buscar otro pedido</button></div></div></div>';
       enlazar();
@@ -548,20 +550,38 @@
       var o = $('#otro-pedido'); if (o) o.addEventListener('click', function () { actual = null; firmaVista = ''; if (mapa) { mapa.remove(); mapa = null; } caja.hidden = true; form.hidden = false; main.classList.remove('pag--ancha'); history.replaceState(null, '', 'pedido.html'); });
     }
     function buscar(n, t) {
-      var p = A.buscarPedido(n, t);
+      Promise.resolve(A.buscarPedido(n, t)).then(function (p) {
       if (!p) { $('#seg-error').textContent = 'No encontramos ese pedido. Revisá el número y el celular con el que lo hiciste.'; $('#seg-error').hidden = false; return; }
       $('#seg-error').hidden = true; mostrar(p);
+      }, function (x) { $('#seg-error').textContent = x.message; $('#seg-error').hidden = false; });
     }
-    function refrescar() { if (actual) { var p = A.buscarPedido(actual.num, actual.cliente.tel); if (p) mostrar(p); } }
+    var pidiendo = false, ultimaVez = 0;
+    function refrescar() {
+      if (!actual || pidiendo) return; vivo();
+      if (LE.nubeActiva) { if (actual.estado === 'cancelado' || Date.now() - ultimaVez < (actual.estado === 'entregado' ? 60000 : 8000)) return; }   // conectado, se consulta cada 8 segundos
+      pidiendo = true; ultimaVez = Date.now(); var de = actual.num;
+      Promise.resolve(A.buscarPedido(actual.num, actual.cliente.tel)).then(function (p) { pidiendo = false; if (p && actual && actual.num === de) mostrar(p); }, function () { pidiendo = false; });
+    }
     form.addEventListener('submit', function (e) { e.preventDefault(); buscar(form.num.value, form.tel.value); });
-    window.__refrescar = refrescar;
+    window.__refrescar = LE.nubeActiva ? null : refrescar;
     setInterval(function () { if (!document.hidden) refrescar(); }, 2000);
     var P = qs(), ult = null; try { ult = JSON.parse(sessionStorage.getItem('lacucha_ultimo')); } catch (e) { }
     if (P.n) { form.num.value = P.n; if (ult && String(ult.n) === P.n) buscar(ult.n, ult.t); }
   }
 
   /* ---------- arranque ---------- */
-  chrome(); cabecera(); eventos(); pintarCarrito(); marcarPerfil();
-  ({ inicio: inicio, tienda: catalogo, perro: catalogo, gato: catalogo, checkout: checkout, pedido: pedido }[pagina] || function () { })();
-  reveal();
+  function arrancar() {
+    N = A.negocio(); document.documentElement.classList.remove('cargando');
+    chrome(); cabecera(); eventos(); pintarCarrito(); marcarPerfil();
+    ({ inicio: inicio, tienda: catalogo, perro: catalogo, gato: catalogo, checkout: checkout, pedido: pedido }[pagina] || function () { })();
+    reveal();
+  }
+  if (!LE.nubeActiva) { arrancar(); return; }
+  /* Conectado: primero se piden los datos. Si no hay internet, se muestra lo último que se vio. */
+  document.documentElement.classList.add('cargando');
+  A.cargar().then(arrancar, function () {
+    if (A.get().productos.length) return arrancar();
+    document.documentElement.classList.remove('cargando');
+    $('main').innerHTML = '<div class="vacio vacio--ancho">' + ic('warning-circle', 'icon--xl') + '<p><strong>No pudimos cargar la tienda.</strong></p><p>Revisá tu conexión y probá de nuevo.</p><button class="btn" type="button" onclick="location.reload()">Reintentar</button></div>';
+  });
 })();

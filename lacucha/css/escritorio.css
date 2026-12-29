@@ -13,6 +13,7 @@
 
 /* Barra superior: accesos a la vista, sin hamburguesa */
 .btn-menu { display: none; }
+.barra .marca__svg { width: auto; aspect-ratio: 451 / 100; }
 .barra .marca__texto, .barra__chips .txt-red { display: inline; }
 .menu-inline { display: flex; align-items: center; gap: 8px; }
 
@@ -24,10 +25,10 @@
 .ingreso__nota { margin: 18px 0 0; max-width: 46ch; }
 .ingreso__roles { grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 0; max-width: 620px; }
 .rol { background: var(--superficie); padding: 16px; border-radius: var(--radio); box-shadow: var(--sombra); }
-.ingreso__panel { background: var(--superficie); box-shadow: -1px 0 0 var(--linea), -28px 0 56px -36px rgba(11, 79, 85, .16); display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 48px clamp(32px, 4vw, 72px); }
+.ingreso__panel { background: var(--superficie); box-shadow: -1px 0 0 var(--linea), -28px 0 56px -36px rgba(6, 74, 71, .16); display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 48px clamp(32px, 4vw, 72px); }
 .ingreso__panel > * { width: 100%; max-width: 400px; }
 .usuario { background: var(--superficie-2); box-shadow: 0 0 0 1px var(--linea); }
-.usuario:not([disabled]):hover { background: var(--superficie); box-shadow: 0 0 0 1.5px var(--acento), 0 10px 24px -14px rgba(8, 60, 65, .5); }
+.usuario:not([disabled]):hover { background: var(--superficie); box-shadow: 0 0 0 1.5px var(--acento), 0 10px 24px -14px rgba(6, 74, 71, .5); }
 .usuario:not([disabled]):hover .usuario__ir { color: var(--acento); transform: translateX(3px); }
 
 /* ---------- Caja (POS): una pantalla sin scroll; el ticket es una tarjeta a la derecha ---------- */
@@ -175,7 +176,7 @@
 
 /* ---------- Hover = el color secundario (rosa) ---------- */
 .btn:hover { border-color: var(--hover); color: var(--hover); background: var(--hover-suave); }
-.btn--acento:hover, .btn--tinta:hover { background: var(--hover); color: #fff; border-color: transparent; box-shadow: 0 1px 2px rgba(90, 35, 10, .25), 0 6px 14px -6px rgba(184, 72, 27, .5); }
+.btn--acento:hover, .btn--tinta:hover { background: var(--hover); color: #fff; border-color: transparent; box-shadow: 0 1px 2px rgba(6, 74, 71, .25), 0 6px 14px -6px rgba(15, 163, 150, .5); }
 .btn--peligro:hover { border-color: var(--error); color: var(--error-texto); background: var(--error-suave); }
 .btn[disabled]:hover, .btn.is-off:hover { background: var(--superficie); }
 .chip:hover { border-color: var(--hover); color: var(--hover); }
@@ -187,18 +188,18 @@
 .menu__link[aria-current="page"]:hover { background: var(--marco); color: var(--texto); }
 .menu__link[aria-current="page"]:hover .icon { color: var(--acento); }
 .menu-inline .btn:hover { background: var(--hover-suave); color: var(--hover); }
-.usuario:not([disabled]):hover { box-shadow: 0 0 0 1.5px var(--hover), 0 10px 24px -14px rgba(184, 72, 27, .5); }
+.usuario:not([disabled]):hover { box-shadow: 0 0 0 1.5px var(--hover), 0 10px 24px -14px rgba(15, 163, 150, .5); }
 .usuario:not([disabled]):hover .usuario__ir { color: var(--hover); }
-.prod:hover { box-shadow: 0 0 0 1.5px rgba(184, 72, 27, .55), var(--sombra-alta); }
-.kpi--link:hover { box-shadow: 0 0 0 1.5px rgba(184, 72, 27, .45), var(--sombra-alta); }
-.tile:hover { box-shadow: 0 0 0 1.5px rgba(184, 72, 27, .3), var(--sombra-alta); }
+.prod:hover { box-shadow: 0 0 0 1.5px rgba(15, 163, 150, .55), var(--sombra-alta); }
+.kpi--link:hover { box-shadow: 0 0 0 1.5px rgba(15, 163, 150, .45), var(--sombra-alta); }
+.tile:hover { box-shadow: 0 0 0 1.5px rgba(15, 163, 150, .3), var(--sombra-alta); }
 .tile:hover::before { background: var(--hover); }
 .tile:hover .tile__ir, .ver:hover { color: var(--hover); }
 .tabla tbody tr:hover td { background: var(--hover-velo); }
 .ult a:hover { background: var(--hover-velo); }
 a.pop-aviso:hover { background: var(--hover-velo); }
-.medio:hover { box-shadow: 0 0 0 1.5px rgba(184, 72, 27, .45), var(--sombra); }
-.medio[aria-pressed="true"]:hover { box-shadow: 0 0 0 1.5px var(--acento), 0 6px 16px -8px rgba(8, 60, 65, .4); }
+.medio:hover { box-shadow: 0 0 0 1.5px rgba(15, 163, 150, .45), var(--sombra); }
+.medio[aria-pressed="true"]:hover { box-shadow: 0 0 0 1.5px var(--acento), 0 6px 16px -8px rgba(6, 74, 71, .4); }
 
 .entrada:hover, .campo input:hover, .campo select:hover, .campo textarea:hover { border-color: var(--hover); }
 .entrada:focus:hover, .campo input:focus:hover, .campo select:focus:hover, .campo textarea:focus:hover { border-color: var(--acento); }

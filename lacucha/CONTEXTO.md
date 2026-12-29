@@ -37,7 +37,9 @@ Se entra al sistema por `/lacucha/ingreso/`. PIN de muestra: Administración `12
 
 ## Colores
 
-Petróleo `#0B4F55` dominante, `#0A3338` oscuro, naranja `#FF8A3D` solo como fondo con texto oscuro. Letra Figtree en la tienda,
+Todo en turquesa, por luminosidad: profundo `#064A47` (pie, precios), marca `#007B78` (barra, botones), vivo `#2FD3C0` (acento: solo de
+fondo, con texto oscuro), claro `#DDF5F1`. Rojo y ámbar solo para errores y avisos. Logo real calcado a vector: `img/logo.svg`,
+`img/isotipo.svg` y `js/logo.js` (el que usan las pantallas). **Nunca carteles de «muestra» en pantalla** (pedido de Santi). Letra Figtree en la tienda,
 Inter Tight en el sistema.
 
 ## Es de muestra
@@ -50,21 +52,15 @@ conectar la base, los datos viven en cada navegador: un pedido hecho en un celul
 - Teléfono, WhatsApp, horario e Instagram: vacíos en Ajustes; la tienda los oculta hasta que se carguen.
 - **Confirmar la dirección**: «Avenida del Parque 502, Parque Carrasco» sale de un directorio de calles y coincide con las
   coordenadas del local, pero no la confirmó el negocio.
-- Logo real (hoy: huella de librería y nombre escrito), fotos propias, lista de productos y precios.
+- Fotos propias, lista de productos y precios.
 - Zonas y costos de envío, nombres del equipo y del reparto.
 - Medio de cobro en línea y situación de facturación (el ticket sale como comprobante interno).
 
-## Último paso: Supabase
+## Supabase
 
-`js/nube.js` ya sabe trabajar conectado para la caja y el panel (viene de La Estrella) y está apagado: `js/config.js` va vacío.
-Al conectarlo:
+Código y base listos y probados contra un PostgreSQL local; **falta crear el proyecto y pegar los dos datos en `js/config.js`**. Guía: `supabase/LEEME.md`.
+Mientras `config.js` esté vacío, todo funciona con los datos del navegador.
 
-1. Proyecto **propio** de La Cucha. No reutilizar el de La Estrella.
-2. Partir de `laestrella/supabase/` y sumar lo que allá no existe: `pedidos` (con ítems e historial), `zonas`, `banners`, clientes de la
-   web, y en productos `oferta`, `mascota` y `destacado`; en ventas, el canal.
-3. Crear el pedido con una función del servidor que tome precios, stock y envío de la base, nunca del navegador.
-4. Permisos: el público solo lee productos activos, zonas y banners, y ve un pedido con número y celular. Los costos no se exponen.
-5. Cargar `lib/supabase.min.js` y la conexión también en las páginas de la tienda, y conectar ahí `js/web.js`.
-6. Recién después, el cobro en línea, con la confirmación recibida por el servidor.
-
-Créditos de las fotos: `img/productos/CREDITOS.md`.
+- `supabase/esquema.sql` (se puede repetir) y `supabase/semilla-ejemplo.sql`.
+- `js/nube.js`: caja y panel. `js/nube-tienda.js`: la tienda, sin cuenta; guarda su copia aparte (`lacucha_tienda_v1`).
+- El pago queda con `muestra: true`: no se cobra nada. Falta Mercado Pago y la subida de fotos de productos desde el panel.

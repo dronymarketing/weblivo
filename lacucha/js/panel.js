@@ -366,7 +366,7 @@
       var ctl = UI.modal({
         titulo: nuevo ? 'Nuevo producto' : 'Editar producto', ancha: true,
         cuerpo: (nuevo ? '<div class="escanear">' + ico('scan-barcode', 'icon--g') + '<div><strong>Escaneá el producto</strong><small>Pasalo por el lector: si ya está cargado te lo muestro y, si no, completo lo que se pueda. Después solo falta el precio.</small></div></div>' + CODIGO_HTML(p, true) + '<div id="f-aviso" class="nota" hidden></div>' : '') +
-          (p.foto ? '<div class="foto-form">' + UI.foto(p, 'foto--grande') + '<small class="suave">Foto de ejemplo del producto</small></div>' : '') + '<label class="campo"><span>Nombre (máx. 28 letras, para que entre en el ticket)</span><input name="nombre" class="entrada" maxlength="28" value="' + esc(p.nombre) + '"></label>' +
+          (p.foto ? '<div class="foto-form">' + UI.foto(p, 'foto--grande') + '<small class="suave">Foto del producto</small></div>' : '') + '<label class="campo"><span>Nombre (máx. 28 letras, para que entre en el ticket)</span><input name="nombre" class="entrada" maxlength="28" value="' + esc(p.nombre) + '"></label>' +
           '<div class="fila-campos"><label class="campo"><span>Categoría</span><select name="cat" class="entrada">' + UI.opciones(LE.categorias(), p.cat) + '<option value="__nueva"' + (LE.categorias().length ? '' : ' selected') + '>Otra categoría…</option></select></label>' +
           '<label class="campo"><span>Se vende por</span><select name="unidad" class="entrada"><option value="u"' + (p.unidad === 'u' ? ' selected' : '') + '>Unidad</option><option value="kg"' + (p.unidad === 'kg' ? ' selected' : '') + '>Peso (kg)</option></select></label></div>' +
           '<label class="campo" id="f-catnueva" hidden><span>Nombre de la categoría nueva</span><input name="catNueva" class="entrada" maxlength="40" placeholder="Ej.: Acuarios"></label>' +
@@ -481,9 +481,9 @@
   document.addEventListener('le:datos', function () { if (!UI.hayModal() && P.actual && !escribiendo()) { P.alActualizar = true; try { P.refrescar(); } finally { P.alActualizar = false; } } });
   $('#bar-avatar').textContent = UI.iniciales(usuario.nombre); $('#bar-nombre').textContent = usuario.nombre; $('#pie-nombre').textContent = usuario.nombre; $('#pie-rol').textContent = 'Administración · control total';
   /* Pedido nuevo de la tienda: suena y avisa, esté en la pantalla que esté */
-  var ultPed = LE.estado.contador.pedido;
+  var ultPed = LE.nubeActiva ? null : LE.estado.contador.pedido;   // conectado, la primera carga solo marca desde dónde contar
   document.addEventListener('le:datos', function () {
-    var n = LE.estado.contador.pedido; if (!(n > ultPed)) { ultPed = n; return; }
+    var n = LE.estado.contador.pedido; if (ultPed == null || !(n > ultPed)) { ultPed = n; return; }
     ultPed = n; var p = LE.estado.pedidos[LE.estado.pedidos.length - 1]; if (!p) return;
     UI.beep(true); setTimeout(function () { UI.beep(true); }, 220); UI.toast('Pedido web nuevo #' + p.num + ' de ' + p.cliente.nombre + ': ' + F.din(p.total), 'ok');
   });

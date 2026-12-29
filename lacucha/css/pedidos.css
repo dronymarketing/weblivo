@@ -6,12 +6,12 @@
    grande para el paso que sigue.
    ============================================================ */
 :root {
-  --ped-nuevo: #B8481B;          /* fase 1 · coral: lo que hay que atender */
-  --ped-nuevo-suave: #FBEAE1;
-  --ped-nuevo-texto: #B8481B;
-  --ped-curso: #0B6E77;          /* fase 2 · petróleo: lo que ya se está haciendo */
-  --ped-curso-suave: #E3F1F1;
-  --ped-curso-texto: #0B4F55;
+  --ped-nuevo: #007F7C;          /* fase 1 · turquesa: lo que hay que atender */
+  --ped-nuevo-suave: #CDF5EE;
+  --ped-nuevo-texto: #08635E;
+  --ped-curso: #064A47;          /* fase 2 · turquesa profundo: lo que ya se está haciendo */
+  --ped-curso-suave: #E3EFEE;
+  --ped-curso-texto: #064A47;
 }
 
 /* ---------- Cabecera ---------- */
@@ -24,7 +24,7 @@
 .cuerpo--tablero .pagina__acciones { width: auto; flex: 0 0 auto; margin-top: 2px; }
 .pausa { display: inline-flex; align-items: center; gap: 12px; min-height: 48px; padding: 6px 16px 6px 8px; background: var(--superficie); border: 1px solid var(--apagado-borde); border-radius: 999px; cursor: pointer; font: inherit; color: var(--texto); text-align: left; transition: border-color .15s, background .15s; }
 .pausa__sw { position: relative; width: 46px; height: 28px; border-radius: 999px; background: #1FB26B; flex-shrink: 0; transition: background .2s; }
-.pausa__sw i { position: absolute; top: 3px; left: 21px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(11, 79, 85, .3); transition: left .2s; }
+.pausa__sw i { position: absolute; top: 3px; left: 21px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(6, 74, 71, .3); transition: left .2s; }
 .pausa__t strong { display: block; font-size: 14.5px; font-weight: 700; line-height: 1.15; }
 .pausa__t small { display: block; font-size: 12px; color: var(--texto-suave); font-weight: 500; }
 .pausa--si { border-color: var(--error); background: var(--error-suave); }
@@ -33,7 +33,7 @@
 .pausa--si .pausa__t strong { color: var(--error-texto); }
 
 /* ---------- Aviso grande ---------- */
-.aviso-ped { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; padding: 18px 20px; border-radius: 18px; color: #fff; background: var(--ped-nuevo); box-shadow: 0 8px 24px rgba(184, 72, 27, .24); }
+.aviso-ped { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; padding: 18px 20px; border-radius: 18px; color: #fff; background: var(--ped-nuevo); box-shadow: 0 8px 24px rgba(15, 163, 150, .24); }
 .aviso-ped > .icon { width: 34px; height: 34px; flex-shrink: 0; }
 .aviso-ped__campana { animation: ped-campana 1.6s ease-in-out infinite; transform-origin: 50% 8%; }
 @keyframes ped-campana { 0%, 55%, 100% { transform: rotate(0); } 10% { transform: rotate(14deg); } 20% { transform: rotate(-12deg); } 30% { transform: rotate(9deg); } 40% { transform: rotate(-6deg); } }
@@ -74,9 +74,9 @@
 .col__vacio p { max-width: 26ch; font-size: 14.5px; line-height: 1.4; }
 
 /* ---------- Tarjeta de pedido ---------- */
-.ped { display: flex; flex-direction: column; background: var(--superficie); border-radius: 18px; border: 1px solid var(--c, var(--apagado-borde)); box-shadow: 0 2px 10px rgba(11, 79, 85, .06); overflow: hidden; }
+.ped { display: flex; flex-direction: column; background: var(--superficie); border-radius: 18px; border: 1px solid var(--c, var(--apagado-borde)); box-shadow: 0 2px 10px rgba(6, 74, 71, .06); overflow: hidden; }
 .ped--nuevo { animation: ped-aro 2.2s ease-in-out infinite; }
-@keyframes ped-aro { 0%, 100% { box-shadow: 0 0 0 0 rgba(184, 72, 27, 0), 0 2px 10px rgba(11, 79, 85, .06); } 50% { box-shadow: 0 0 0 5px rgba(184, 72, 27, .22), 0 2px 10px rgba(11, 79, 85, .06); } }
+@keyframes ped-aro { 0%, 100% { box-shadow: 0 0 0 0 rgba(15, 163, 150, 0), 0 2px 10px rgba(6, 74, 71, .06); } 50% { box-shadow: 0 0 0 5px rgba(15, 163, 150, .22), 0 2px 10px rgba(6, 74, 71, .06); } }
 .ped__cab { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 14px 16px 12px; }
 .ped__num strong { display: block; font-size: 28px; font-weight: 800; letter-spacing: -.035em; line-height: 1; }
 .ped__num span { display: inline-flex; align-items: center; gap: 4px; margin-top: 4px; font-size: 12px; font-weight: 650; color: var(--texto-suave); }
@@ -103,9 +103,9 @@
 .mapa__fondo .icon { width: 34px; height: 34px; }
 .mapa iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; pointer-events: none; }
 .mapa__a { position: absolute; inset: 0; z-index: 3; }
-.mapa__pie { position: absolute; left: 10px; bottom: 10px; z-index: 4; display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; background: var(--tinta); color: #fff; font-size: 13px; font-weight: 700; box-shadow: 0 2px 8px rgba(11, 79, 85, .3); pointer-events: none; }
+.mapa__pie { position: absolute; left: 10px; bottom: 10px; z-index: 4; display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; background: var(--tinta); color: #fff; font-size: 13px; font-weight: 700; box-shadow: 0 2px 8px rgba(6, 74, 71, .3); pointer-events: none; }
 .mapa__pie .icon { width: 16px; height: 16px; color: #fff; }
-.mapa__abrir { position: absolute; right: 10px; bottom: 10px; z-index: 4; display: inline-flex; align-items: center; gap: 5px; padding: 7px 12px; border-radius: 999px; background: #fff; color: var(--acento); font-size: 12.5px; font-weight: 700; box-shadow: 0 2px 8px rgba(11, 79, 85, .25); pointer-events: none; }
+.mapa__abrir { position: absolute; right: 10px; bottom: 10px; z-index: 4; display: inline-flex; align-items: center; gap: 5px; padding: 7px 12px; border-radius: 999px; background: #fff; color: var(--acento); font-size: 12.5px; font-weight: 700; box-shadow: 0 2px 8px rgba(6, 74, 71, .25); pointer-events: none; }
 .mapa__abrir .icon { width: 14px; height: 14px; }
 
 /* Cliente */

@@ -48,7 +48,8 @@ Se revisa **a 375px de ancho**, una por una, antes de decir que está listo.
 16. ¿Alguna tarjeta tiene el texto en más líneas que sus hermanas?
 17. ¿Aparecen puntos suspensivos por recorte en algún lado?
 18. ¿Hay alguna imagen rota o que pese menos de 20 KB?
-19. ¿Lo que es de muestra está declarado **en pantalla**, no solo en el código?
+19. ¿Quedó algún cartel de «muestra», «ejemplo», «prueba», «demo» o «borrador» **en pantalla**?
+    Buscarlo con `grep` en HTML y JS y borrarlo: va solo en el código y en `CONTEXTO.md`.
 20. ¿Quedó algún `PENDIENTE` sin avisar en la lista final?
 21. ¿Hay alguna foto de banco de una persona presentada como alguien real
     del negocio?

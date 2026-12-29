@@ -258,7 +258,7 @@ galería o subida de fotos si aplica.
 ubicación · WhatsApp.
 
 **Catálogo** — productos en tarjetas · lista acumulable · botón que abre
-WhatsApp con el pedido escrito · aclaración de qué es muestra.
+WhatsApp con el pedido escrito · sin carteles de «muestra» en pantalla.
 
 **Institucional** — hero · quiénes somos · áreas · equipo · contacto.
 
@@ -306,8 +306,16 @@ Simple Icons para marcas. Siempre en sprite inline.
 **Fotos de banco descargadas al proyecto.** Nunca enlazadas por URL.
 Nunca una foto de persona presentada como alguien real del negocio.
 
-**Nada de contenido inventado que se confunda con real.** Si un producto,
-precio o reseña es de muestra, se dice en pantalla.
+**NUNCA carteles de «muestra» en pantalla** (regla de Santi, 29/12/2026, ya la
+repitió muchas veces). Prohibido en cualquier web o sistema, en cualquier lugar
+visible (pie, checkout, panel, avisos, `alt`, `title`): «Tienda de muestra…»,
+«precios de ejemplo», «es una prueba», «demo», «borrador», «datos ficticios»,
+«se guarda en este navegador», «cuando se conecte la base…» o cualquier texto que
+explique cómo está hecho el sitio. Los textos en pantalla le hablan al cliente
+final, nada más. Lo que sea de muestra se marca `DE MUESTRA` en un comentario del
+código y en el `CONTEXTO.md`, y se le avisa a Santi por el chat al entregar.
+Tampoco se escribe algo falso en su lugar: si algo todavía no funciona (un cobro,
+por ejemplo), va un texto neutro, no «Pagado». Las reseñas no se inventan.
 
 **Nada de promesas de salud ni de resultados.**
 

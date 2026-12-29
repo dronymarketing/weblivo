@@ -53,9 +53,10 @@
     var cola0 = (E.outbox || []).map(function (o) { return o.id; });   // lo que estaba en la cola al pedir los datos
     cargando = Promise.all([rpc('snap_base'), rpc('snap_ventas', { p_desde: completo ? null : E.ultAct, p_dias: 35 })]).then(function (r) {
       var b = r[0];
-      ['negocio', 'categorias', 'productos', 'usuarios', 'proveedores', 'compras', 'turnos', 'movCaja', 'asistencias', 'movStock', 'auditoria', 'mensual', 'sinCargar', 'deudores', 'pagosDeuda', 'avisosDeuda'].forEach(function (k) { if (b[k] != null) E[k] = b[k]; });
+      ['negocio', 'categorias', 'productos', 'usuarios', 'proveedores', 'compras', 'turnos', 'movCaja', 'asistencias', 'movStock', 'auditoria', 'mensual', 'sinCargar', 'deudores', 'pagosDeuda', 'avisosDeuda', 'pedidos', 'zonas', 'banners', 'clientesWeb'].forEach(function (k) { if (b[k] != null) E[k] = b[k]; });
       var local = (E.ventas || []).reduce(function (a, v) { return Math.max(a, v.num || 0); }, 0);
-      E.contador = { venta: Math.max(b.contador.venta, local), compra: b.contador.compra };
+      E.contador = { venta: Math.max(b.contador.venta, local), compra: b.contador.compra, pedido: b.contador.pedido || 1000 };
+      if (b.config) { E.config.pausada = b.config.pausada; E.config.cadetes = b.config.cadetes; }   // el sonido es de cada aparato
       aplicarVentas(r[1], completo);
       // Lo hecho acá y todavía sin enviar (ventas a cuenta y cobros de deudas) se suma otra vez a los saldos del servidor
       (E.ventas || []).forEach(function (v) { if (v.sync === false && v.fiado) { var dd = E.deudores.filter(function (x) { return x.id === v.deudor; })[0]; if (dd) dd.saldo = (dd.saldo || 0) + v.total; } });
@@ -168,6 +169,7 @@
   LE.anularVenta = function (id, motivo) { return hacer('anular_venta', { p_id: id, p_motivo: motivo }); };
   LE.guardarProducto = function (d) {
     var p = { id: esUuid(d.id) ? d.id : null, nombre: d.nombre, cat: d.cat, unidad: d.unidad, codigo: d.codigo || '', plu: d.plu || '', costo: d.costo, precio: d.precio, iva: +d.iva, minimo: d.minimo || 0, prov: d.prov || null, stockInicial: d.stockInicial || 0 };
+    ['oferta', 'mascota', 'destacado'].forEach(function (k) { if (d[k] != null) p[k] = d[k]; });
     return hacer('guardar_producto', { p: p }, function (r) { return LE.producto(r.id); });
   };
   LE.ajustarMinimo = function (id, minimo) {
@@ -185,6 +187,23 @@
     return hacer('guardar_usuario', { p: { id: d.id, nombre: d.nombre, rol: d.rol, activo: !!d.activo } });
   };
   LE.marcarAsistencia = function () { return hacer('marcar_asistencia', {}, function (r) { return { estado: r.estado, a: { entrada: r.entrada, salida: r.salida } }; }); };
+  /* ---------- Tienda web: pedidos, zonas y banners ---------- */
+  if (LE.web) {
+    var W = LE.web, clientesLocal = W.clientes;
+    W.cambiarEstado = function (id, estado, extra) { return hacer('pedido_estado', { p_id: id, p_estado: estado, p_extra: extra || {} }); };
+    W.sumarPrep = function (id, min) { return hacer('pedido_sumar_prep', { p_id: id, p_min: min }); };
+    W.pausar = function (si) { return hacer('tienda_pausar', { p_si: !!si }); };
+    W.cadetes = function (lista) { return hacer('tienda_cadetes', { p_lista: lista }); };
+    W.guardarZona = function (d) { return hacer('guardar_zona', { p: d }); };
+    W.borrarZona = function (id) { return hacer('borrar_zona', { p_id: id }); };
+    W.guardarBanner = function (d) { return hacer('guardar_banner', { p: d }); };
+    W.borrarBanner = function (id) { return hacer('borrar_banner', { p_id: id }); };
+    /* Los totales de cada cliente los suma el servidor (acá solo están los pedidos de los últimos 35 días) */
+    W.clientes = function () {
+      var rec = {}; clientesLocal().forEach(function (c) { rec[c.tel] = c.lista; });
+      return (E.clientesWeb || []).map(function (c) { return Object.assign({ lista: rec[c.tel] || [] }, c); }).sort(function (a, b) { return b.ultimo - a.ultimo; });
+    };
+  }
   LE.guardarNegocio = function (d) { return hacer('guardar_negocio', { p: d }); };
   /* Asistente de WhatsApp: celulares habilitados para consultarlo (no cambian el snapshot, van directo) */
   LE.asistenteEstado = function () { return rpc('asistente_estado', {}); };
